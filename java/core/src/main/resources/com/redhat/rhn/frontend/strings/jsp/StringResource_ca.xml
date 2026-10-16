@@ -5432,7 +5432,7 @@ Secció "Roles" de la pestanya "Detalls" en els perfils dels usuaris individuals
       </trans-unit>
       <trans-unit id="ssm.overview.misc.scap" xml:space="preserve">
         <source>&lt;a href="/rhn/manager/systems/ssm/audit/schedule-scap-scan"&gt;Audit&lt;/a&gt; systems with OpenSCAP</source>
-        <target state="needs-adaptation">lt;a href""/rhn/systems/ssm/audit/ScheduleXccdf.do"gt;Auditlt;/agt; sistemes amb OpenSCAP</target>
+        <target state="translated">&lt;a href="/rhn/manager/systems/ssm/audit/schedule-scap-scan"&gt;Audita&lt;/a&gt; els sistemes amb OpenSCAP</target>
         <context-group name="ctx">
           <context context-type="sourcefile">/rhn/ssm/Index.do</context>
         </context-group>
