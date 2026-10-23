@@ -3,12 +3,16 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
+#: ../html/src/components/input/range/Range.tsx:52
+#: ../html/src/components/input/range/Range.tsx:53
+#: ../html/src/components/input/range/Range.tsx:65
+#: ../html/src/components/input/range/Range.tsx:66
 #: ../html/src/core/intl/index.test.tsx:11
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-02 11:40+0200\n"
+"POT-Creation-Date: 2026-10-23 15:51+0200\n"
 "PO-Revision-Date: 2026-10-03 13:13+0000\n"
 "Last-Translator: Ferdinand Galko <galko.ferdinand@gmail.com>\n"
 "Language-Team: Slovak <https://l10n.opensuse.org/projects/uyuni/web-5-2/sk/>\n"
@@ -19,71 +23,61 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Generator: Weblate 2026.10\n"
 
-#: ../html/javascript/spacewalk-essentials.js:416
+#: ../html/javascript/spacewalk-essentials.js:425
 msgid "remaining"
 msgstr "zostávajúce"
 
-#: ../html/javascript/spacewalk-essentials.js:435
+#: ../html/javascript/spacewalk-essentials.js:444
 msgid "The browser Internet Explorer is not supported. Try using Firefox, Chrome or Edge"
 msgstr "Prehliadač Internet Explorer nie je podporovaný. Skúste použiť Firefox, Chrome, alebo Edge"
 
-#: ../html/src/components/CoCoScansList.tsx:78
-#: ../html/src/components/package/PackageListActionScheduler.tsx:84
-#: ../html/src/components/product-migration/utils.tsx:95
-#: ../html/src/manager/appstreams/appstreams.tsx:61
-#: ../html/src/manager/state/highstate.tsx:63
-#: ../html/src/manager/systems/appstreams/ssm-appstreams-configure.tsx:60
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:71
-msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
-msgstr "Akcia bola úspešne pridaná do reťazca akcií <link>\"{name}\"</link>."
-
-#: ../html/src/components/CoCoScansList.tsx:85
-#: ../html/src/components/package/PackageListActionScheduler.tsx:91
+#: ../html/src/components/CoCoScansList.tsx:87
+#: ../html/src/components/package/PackageListActionScheduler.tsx:94
 #: ../html/src/components/product-migration/utils.tsx:102
 #: ../html/src/manager/minion/details/support-data.tsx:78
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:78
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:80
 msgid "The action has been <link>scheduled</link>."
 msgstr "Akcia bola <link>naplánovaná</link>."
 
-#: ../html/src/components/CoCoScansList.tsx:100
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:90
+#: ../html/src/components/CoCoScansList.tsx:102
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:92
 msgid "Unable to schedule action. Please check the server logs for detailed information."
 msgstr "Nie je možné naplánovať akciu. Prosím, skontrolujte záznamy servera, aby ste získali podrobné informácie."
 
-#: ../html/src/components/CoCoScansList.tsx:132
+#: ../html/src/components/CoCoScansList.tsx:134
 msgid "Confirm Attestation Execution"
 msgstr "Potvrdiť vykonanie atestácie"
 
-#: ../html/src/components/CoCoScansList.tsx:140
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:162
+#: ../html/src/components/CoCoScansList.tsx:142
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:164
 #: ../html/src/manager/admin/hub/hub-details.tsx:45
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:40
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:60
 #: ../html/src/manager/maintenance/ssm/schedule-picker.tsx:126
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:157
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:159
 #: ../html/src/manager/minion/details/support-data.tsx:145
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:250
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:112
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:274
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:116
 msgid "Schedule"
 msgstr "Plán"
 
-#: ../html/src/components/CoCoScansList.tsx:147
-#: ../html/src/components/CoCoScansList.tsx:200
-#: ../html/src/components/package/PackageListActionScheduler.tsx:191
+#: ../html/src/components/CoCoScansList.tsx:149
+#: ../html/src/components/CoCoScansList.tsx:204
+#: ../html/src/components/package/PackageListActionScheduler.tsx:194
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:43
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:260
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:284
 msgid "Back to list"
 msgstr "Späť na zoznam"
 
-#: ../html/src/components/CoCoScansList.tsx:163
+#: ../html/src/components/CoCoScansList.tsx:167
 msgid "Confidential Computing Attestations"
 msgstr "Atestácie dôveryhodného používania počítača"
 
-#: ../html/src/components/CoCoScansList.tsx:173
+#: ../html/src/components/CoCoScansList.tsx:177
 msgid "Schedule Attestation"
 msgstr "Naplánovať atestáciu"
 
-#: ../html/src/components/CoCoScansList.tsx:195
+#: ../html/src/components/CoCoScansList.tsx:199
 msgid "Attestation Report details"
 msgstr "Podrobnosti atestačnej správy"
 
@@ -94,10 +88,6 @@ msgstr "Žiadne skenovania"
 #: ../html/src/components/FormulaForm.tsx:24
 msgid "Formula saved. Applying the highstate is not needed for this formula."
 msgstr "Vzorec bol uložený. Pre tento vzorec nie je potrebné použiť highstate."
-
-#: ../html/src/components/FormulaForm.tsx:136
-msgid "Multiple Group formulas detected. Only one formula for \"{name}\" can be used on each system!"
-msgstr "Bolo zistené viacnásobné skupinové vzorce. V každom systéme je možné použiť iba jeden vzorec pre \"{name}\"!"
 
 #: ../html/src/components/FormulaForm.tsx:167
 msgid "Please input required fields: {fields}"
@@ -127,142 +117,154 @@ msgstr "Bez názvu"
 msgid "Search by formula's group name"
 msgstr "Hľadať podľa názvu skupiny vzorca"
 
-#: ../html/src/components/action-schedule.tsx:49
+#: ../html/src/components/action-schedule.test.tsx:71
+#: ../html/src/components/action-schedule.tsx:318
+msgid "Comment / Reason:"
+msgstr ""
+
+#: ../html/src/components/action-schedule.tsx:51
 msgid "new action chain"
 msgstr "nový reťazec akcií"
 
-#: ../html/src/components/action-schedule.tsx:210
+#: ../html/src/components/action-schedule.tsx:212
 msgid "There are multiple maintenance schedules for selected systems. Make sure that systems in the set use at most 1 maintenance schedule if you want to schedule by date or maintenance window."
 msgstr "Pre vybrané systémy existuje viacero plánov údržby. Ak chcete plánovať podľa dátumu alebo okna údržby, uistite sa, že systémy v sade používajú najviac 1 plán údržby."
 
-#: ../html/src/components/action-schedule.tsx:217
+#: ../html/src/components/action-schedule.tsx:219
 msgid "No upcoming maintenance windows"
 msgstr "Žiadne nadchádzajúce okná údržby"
 
-#: ../html/src/components/action-schedule.tsx:262
+#: ../html/src/components/action-schedule.tsx:264
 msgid "Earliest:"
 msgstr "Najskôr:"
 
-#: ../html/src/components/action-schedule.tsx:262
+#: ../html/src/components/action-schedule.tsx:264
 msgid "Maintenance Window:"
 msgstr "Okno údržby:"
 
-#: ../html/src/components/action-schedule.tsx:292
+#: ../html/src/components/action-schedule.tsx:294
 msgid "Add to:"
 msgstr "Pridať k:"
 
-#: ../html/src/components/action-schedule.tsx:310
+#: ../html/src/components/action-schedule.tsx:326
+#, fuzzy
+#| msgid "e.g. 12345"
+msgid "e.g. Ticket #12345"
+msgstr "napr. 12345"
+
+#: ../html/src/components/action-schedule.tsx:338
 msgid "Loading the scheduler..."
 msgstr "Načítava sa plánovač..."
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:147
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:149
 msgid "SCAP scan has been "
 msgstr "Skenovanie SCAP bolo "
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:148
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:311
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:150
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:317
+#: ../html/src/manager/systems/details/snapshots.tsx:88
 msgid "scheduled."
 msgstr "naplánované."
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:171
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:173
 msgid "Schedule New XCCDF Scan"
 msgstr "Naplánovať nové skenovanie XCCDF"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:180
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:182
 #: ../html/src/components/policies-picker.tsx:117
 msgid "SCAP Policy"
 msgstr "Pravidlá SCAP"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:184
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:186
 msgid "No Policy Selected"
 msgstr "Neboli vybrané žiadne pravidlá"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:194
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:196
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:175
 #: ../html/src/manager/audit/scap/list-scap-content.tsx:111
 msgid "SCAP Content"
 msgstr "Obsah SCAP"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:198
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:200
 msgid "SCAP Content is required."
 msgstr "Vyžaduje sa obsah SCAP."
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:227
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:229
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:196
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:325
 msgid "XCCDF Profile"
 msgstr "Profil XCCDF"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:231
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:233
 msgid "XCCDF Profile is required."
 msgstr "Vyžaduje sa profil XCCDF."
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:238
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:240
 msgid "Select XCCDF profile..."
 msgstr "Vybrať profil XCCDF..."
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:253
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:255
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:212
 msgid "Tailoring File"
 msgstr "Súbor prispôsobenia"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:257
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:259
 msgid "Select Tailoring file..."
 msgstr "Vybrať súbor prispôsobenia..."
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:276
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:278
 msgid "Profile from Tailoring File"
 msgstr "Profil zo súboru prispôsobenia"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:281
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:283
 msgid "Select profile..."
 msgstr "Vybrať profil..."
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:292
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:294
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:248
 msgid "Advanced Arguments"
 msgstr "Pokročilé argumenty"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:296
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:298
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:252
 msgid "e.g: --rule <rule_id> --remediate"
 msgstr "napr.: --rule <id_pravidla> --remediate"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:297
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:299
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:253
 msgid "Additional command-line arguments for oscap"
 msgstr "Ďalšie argumenty príkazového riadku pre oscap"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:302
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:304
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:258
 msgid "OVAL Files"
 msgstr "Súbory OVAL"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:306
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:308
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:262
 msgid "e.g: /usr/share/xml/scap/suse-sles15-cve.xml"
 msgstr "napr.: /usr/share/xml/scap/suse-sles15-cve.xml"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:307
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:309
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:263
 msgid "Comma-separated list of OVAL files"
 msgstr "Čiarkami oddelený zoznam súborov OVAL"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:310
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:312
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:266
 msgid "Note: Paths to local OVAL definitions on target system (comma separated)"
 msgstr "Poznámka: Cesty k lokálnym definíciám OVAL na cieľovom systéme (oddelené čiarkami)"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:316
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:318
 msgid "Fetch Remote Content"
 msgstr "Načítať vzdialený obsah"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:332
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:334
 msgid "This requires internet and a lot of memory, make sure this minion has enough memory available!"
 msgstr "Na to je potrebné pripojenie k internetu a veľa pamäte, uistite sa, že tento minion má k dispozícii dostatok pamäte!"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:357
-#: ../html/src/manager/state/highstate.tsx:142
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:361
+#: ../html/src/manager/state/highstate.tsx:144
 msgid "Create Recurring"
 msgstr "Vytvoriť opakovanie sa"
 
@@ -296,7 +298,7 @@ msgstr "Priezvisko"
 #: ../html/src/manager/content-management/list-filters/list-filters.tsx:198
 #: ../html/src/manager/content-management/list-projects/list-projects.tsx:97
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:139
-#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:28
+#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:26
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-form.tsx:21
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-view.tsx:37
 #: ../html/src/manager/images/image-view.tsx:701
@@ -312,10 +314,6 @@ msgstr "Názov"
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:32
 msgid "Attestations"
 msgstr "Atestácie"
-
-#: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:41
-msgid "No attestation report available. Schedule an execution to create one."
-msgstr "K dispozícii nie je žiadna atestačná správa. Naplánujte vykonanie, aby ste ho vytvorili."
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:48
 msgid "Attestation"
@@ -338,7 +336,7 @@ msgstr "Atestácia #{identifier} vykonaná dňa {date} o {time}"
 #: ../html/src/manager/systems/all-list.tsx:94
 #: ../html/src/manager/systems/list-filter.tsx:43
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:78
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:770
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:774
 msgid "System"
 msgstr "Systém"
 
@@ -360,7 +358,7 @@ msgstr "Naposledy zmenené"
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:97
 #: ../html/src/manager/admin/list-payg/list-payg.tsx:84
-#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:18
+#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:16
 #: ../html/src/manager/admin/task-engine-status/taskotop.tsx:231
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:391
 #: ../html/src/manager/audit/scap/scap-policy-details.tsx:259
@@ -368,8 +366,8 @@ msgstr "Naposledy zmenené"
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:57
 #: ../html/src/manager/images/image-view-runtime.tsx:138
 #: ../html/src/manager/images/image-view.tsx:729
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:165
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:780
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:171
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:784
 #: ../html/src/manager/systems/virtual-list.tsx:93
 msgid "Status"
 msgstr "Stav"
@@ -410,7 +408,7 @@ msgstr "Akcie"
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:52
 #: ../html/src/manager/recurring/recurring-actions-list.tsx:205
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:386
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:163
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:169
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:77
 msgid "Details"
 msgstr "Podrobnosti"
@@ -546,7 +544,7 @@ msgstr "Vybrať plán"
 #: ../html/src/manager/minion/ansible/edit-ansible-path.tsx:15
 #: ../html/src/manager/minion/ansible/edit-ansible-vars-modal.tsx:98
 #: ../html/src/manager/minion/ansible/new-ansible-path.tsx:33
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:172
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:174
 #: ../html/src/manager/minion/packages/package-states.tsx:193
 msgid "Save"
 msgstr "Uložiť"
@@ -567,7 +565,7 @@ msgstr "N/A"
 msgid "Create {label}"
 msgstr "Vytvoriť {label}"
 
-#: ../html/src/components/config-channels.tsx:38
+#: ../html/src/components/config-channels.tsx:39
 msgid "Configuration Channels"
 msgstr "Konfiguračné kanály"
 
@@ -609,7 +607,7 @@ msgstr "Naozaj chcete {action} vybrané položky {name}? ({count} položiek {nam
 #: ../html/src/components/steps-progress-bar.tsx:62
 #: ../html/src/manager/admin/access-control/access-group-tab-container.tsx:48
 #: ../html/src/manager/admin/setup/proxy/proxy.tsx:56
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:62
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:64
 #: ../html/src/manager/content-management/list-filters/filter-edit.tsx:205
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:127
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:106
@@ -707,7 +705,7 @@ msgstr "Zaškrtávacie pole"
 #: ../html/src/components/formik/Form.example.tsx:39
 #: ../html/src/components/hub/RegisterPeripheralForm.tsx:181
 #: ../html/src/components/input/password/Password.example.tsx:23
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:77
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:75
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:25
 #: ../html/src/manager/admin/setup/proxy/proxy.tsx:74
 #: ../html/src/manager/images/image-store-edit.tsx:180
@@ -933,7 +931,7 @@ msgid "Sync"
 msgstr "Synchronizácia"
 
 #: ../html/src/components/hub/ChannelSelectorTable.tsx:134
-#: ../html/src/components/states-picker.tsx:501
+#: ../html/src/components/states-picker.tsx:522
 msgid "Channel Name"
 msgstr "Názov kanála"
 
@@ -1045,12 +1043,12 @@ msgid "There are no ISSv1 slaves to migrate."
 msgstr "Neexistujú žiadne podriadené ISSv1 na migráciu."
 
 #: ../html/src/components/hub/MigrateSlavesForm.tsx:209
-#: ../html/src/components/states-picker.tsx:408
+#: ../html/src/components/states-picker.tsx:415
 #: ../html/src/manager/maintenance/details/maintenance-windows-details.tsx:28
 #: ../html/src/manager/maintenance/details/maintenance-windows-details.tsx:30
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:52
 #: ../html/src/manager/minion/ansible/ansible-var-yaml-editor.tsx:269
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:149
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:151
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:235
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:237
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:105
@@ -1260,7 +1258,7 @@ msgstr "Registrovať"
 #: ../html/src/manager/images/image-import.tsx:313
 #: ../html/src/manager/images/image-profile-edit.tsx:485
 #: ../html/src/manager/images/image-store-edit.tsx:201
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:442
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:443
 #: ../html/src/manager/proxy/container-config.tsx:384
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:416
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:178
@@ -1403,10 +1401,10 @@ msgstr "Filtrovať podľa názvu"
 #: ../html/src/components/hub/SyncOrgsToPeripheralChannels.tsx:234
 #: ../html/src/components/hub/SyncOrgsToPeripheralChannels.tsx:270
 #: ../html/src/manager/audit/scap/list-tailoring-files.tsx:120
-#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:38
+#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:36
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:39
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-form.tsx:27
-#: ../html/src/manager/images/image-build.tsx:283
+#: ../html/src/manager/images/image-build.tsx:293
 #: ../html/src/manager/images/image-profile-edit.tsx:530
 #: ../html/src/manager/images/image-profiles.tsx:177
 #: ../html/src/manager/images/image-store-edit.tsx:256
@@ -1448,15 +1446,15 @@ msgid "You are about to make the following changes:"
 msgstr "Chystáte sa vykonať nasledujúce zmeny:"
 
 #: ../html/src/components/hub/SyncOrgsToPeripheralChannels.tsx:302
-#: ../html/src/components/package/PackageListActionScheduler.tsx:182
-#: ../html/src/components/states-picker.tsx:410
-#: ../html/src/components/states-picker.tsx:612
+#: ../html/src/components/package/PackageListActionScheduler.tsx:185
+#: ../html/src/components/states-picker.tsx:417
+#: ../html/src/components/states-picker.tsx:633
 #: ../html/src/manager/admin/setup/products/products.tsx:1163
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:66
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:68
 #: ../html/src/manager/maintenance/edit/calendar-edit.tsx:198
 #: ../html/src/manager/maintenance/shared/cancel-actions-dialog.tsx:14
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1134
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:688
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1149
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:690
 msgid "Confirm"
 msgstr "Potvrdiť"
 
@@ -1499,22 +1497,22 @@ msgid "Valid"
 msgstr "Platné"
 
 #: ../html/src/components/hub/TokenTable.tsx:77
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:90
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:96
 #: ../html/src/manager/audit/scap/scap-policy-details.tsx:176
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:120
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:124
 #: ../html/src/manager/systems/coco/ssm-settings.tsx:66
 #: ../html/src/manager/systems/list-filter.tsx:38
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:126
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:132
 msgid "Yes"
 msgstr "Áno"
 
 #: ../html/src/components/hub/TokenTable.tsx:77
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:90
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:96
 #: ../html/src/manager/audit/scap/scap-policy-details.tsx:176
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:120
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:124
 #: ../html/src/manager/systems/coco/ssm-settings.tsx:66
 #: ../html/src/manager/systems/list-filter.tsx:39
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:126
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:132
 msgid "No"
 msgstr "Nie"
 
@@ -1700,8 +1698,8 @@ msgstr "Žiadne možnosti"
 #: ../html/src/manager/minion/ansible/ansible-path-content.tsx:76
 #: ../html/src/manager/minion/ptf/ptf-overview.renderer.tsx:56
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:104
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:645
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:646
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:647
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:648
 msgid "Loading..."
 msgstr "Načítava sa..."
 
@@ -1759,22 +1757,22 @@ msgstr "Potvrdiť vymazanie"
 msgid "Paste the data"
 msgstr "Vložiť dáta"
 
-#: ../html/src/components/package/PackageListActionScheduler.tsx:105
+#: ../html/src/components/package/PackageListActionScheduler.tsx:108
 msgid "Unable to clear selection"
 msgstr "Nie je možné vymazať výber"
 
-#: ../html/src/components/package/PackageListActionScheduler.tsx:109
+#: ../html/src/components/package/PackageListActionScheduler.tsx:112
 msgid "Unable to perform action."
 msgstr "Nie je možné vykonať akciu."
 
-#: ../html/src/components/package/PackageListActionScheduler.tsx:210
-#: ../html/src/components/package/PackageListActionScheduler.tsx:243
+#: ../html/src/components/package/PackageListActionScheduler.tsx:213
+#: ../html/src/components/package/PackageListActionScheduler.tsx:248
 #: ../html/src/manager/packages/list.tsx:144
 msgid "Filter by package name"
 msgstr "Filtrovať podľa názvu balíka"
 
-#: ../html/src/components/package/PackageListActionScheduler.tsx:216
-#: ../html/src/components/package/PackageListActionScheduler.tsx:248
+#: ../html/src/components/package/PackageListActionScheduler.tsx:219
+#: ../html/src/components/package/PackageListActionScheduler.tsx:253
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:158
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:167
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:177
@@ -1788,18 +1786,6 @@ msgstr "Názov balíka"
 #: ../html/src/components/pagination.tsx:109
 msgid "Items {from} - {to} of {total}"
 msgstr "Položky {from} - {to} z {total}"
-
-#: ../html/src/components/pagination.tsx:139
-msgid ""
-"{total, plural,\n"
-"            one {<dropdown></dropdown> of # page}\n"
-"            other {<dropdown></dropdown> of # pages}\n"
-"        }"
-msgstr ""
-"{total, plural,\n"
-"            one {<dropdown></dropdown> z # strany}\n"
-"            other {<dropdown></dropdown> z # strán}\n"
-"        }"
 
 #: ../html/src/components/picker/recurring-event-picker.tsx:56
 msgid "Sunday"
@@ -1865,10 +1851,6 @@ msgstr "Dni sú obmedzené na 28, aby bol k dispozícii opakujúci sa plán pre 
 msgid "Custom Quartz format:"
 msgstr "Vlastný formát Quartz:"
 
-#: ../html/src/components/picker/recurring-event-picker.tsx:491
-msgid "e.g. \"0 15 2 ? * 7\""
-msgstr "napr. \"0 15 2 ? * 7\""
-
 #: ../html/src/components/picker/recurring-event-picker.tsx:510
 msgid "Select a Schedule"
 msgstr "Vybrať plán"
@@ -1878,7 +1860,7 @@ msgid "Policy assignment has been saved."
 msgstr "Priradenie pravidiel bolo uložené."
 
 #: ../html/src/components/policies-picker.tsx:94
-#: ../html/src/components/states-picker.tsx:197
+#: ../html/src/components/states-picker.tsx:200
 msgid "An error occurred on save."
 msgstr "Pri ukladaní sa vyskytla chyba."
 
@@ -1891,7 +1873,7 @@ msgid "Search in SCAP policies"
 msgstr "Hľadanie v pravidlách SCAP"
 
 #: ../html/src/components/policies-picker.tsx:165
-#: ../html/src/components/states-picker.tsx:470
+#: ../html/src/components/states-picker.tsx:491
 #: ../html/src/components/table/SearchField.tsx:66
 #: ../html/src/manager/header/search/search.tsx:80
 #: ../html/src/manager/header/search/search.tsx:89
@@ -1911,7 +1893,7 @@ msgid "Data Stream"
 msgstr "Dátový tok"
 
 #: ../html/src/components/policies-picker.tsx:177
-#: ../html/src/components/states-picker.tsx:503
+#: ../html/src/components/states-picker.tsx:524
 #: ../html/src/manager/admin/access-control/access-group-details.tsx:120
 #: ../html/src/manager/admin/access-control/access-group-list.tsx:111
 #: ../html/src/manager/admin/access-control/access-group-permissions.tsx:373
@@ -1919,7 +1901,7 @@ msgstr "Dátový tok"
 #: ../html/src/manager/admin/create-payg/create-payg.tsx:45
 #: ../html/src/manager/admin/list-payg/list-payg.tsx:78
 #: ../html/src/manager/admin/payg-shared/info/payg-info-form.tsx:21
-#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:14
+#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:12
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:105
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:172
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:109
@@ -1927,17 +1909,18 @@ msgstr "Dátový tok"
 #: ../html/src/manager/audit/subscription-matching/subscription-matching-pins.tsx:371
 #: ../html/src/manager/audit/subscription-matching/subscription-matching-subscriptions.tsx:80
 #: ../html/src/manager/content-management/list-projects/list-projects.tsx:107
-#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:45
+#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:43
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:43
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-form.tsx:34
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-view.tsx:45
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:301
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:329
+#: ../html/src/manager/systems/details/snapshots.tsx:163
 msgid "Description"
 msgstr "Popis"
 
 #: ../html/src/components/policies-picker.tsx:178
-#: ../html/src/components/states-picker.tsx:504
+#: ../html/src/components/states-picker.tsx:525
 msgid "Assign"
 msgstr "Priradiť"
 
@@ -1959,7 +1942,7 @@ msgid "Target child channels"
 msgstr "Cieľové kanály potomkov"
 
 #: ../html/src/components/product-migration/MigrationChannelsSelectorForm.tsx:188
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:88
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:94
 msgid "Allow vendor change"
 msgstr "Povoliť zmenu dodávateľa"
 
@@ -1971,74 +1954,74 @@ msgstr "Späť na výber cieľa"
 msgid "Schedule Migration"
 msgstr "Naplánovať migráciu"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:44
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:50
 msgid "Please review your selection and confirm below to schedule the migration."
 msgstr "Prosím, skontrolujte svoj výber a potvrďte nižšie, aby ste naplánovali migráciu."
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:48
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:54
 #: ../html/src/manager/header/search/search.tsx:10
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:103
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:182
 msgid "Systems"
 msgstr "Systémy"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:63
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:69
 msgid "Product after migration"
 msgstr "Produkt po migrácii"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:69
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:75
 msgid "Channel subscriptions after migration"
 msgstr "Predplatné kanálov po migrácii"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:94
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:100
 msgid "Schedule action for no sooner than"
 msgstr "Akciu naplánujte nie skôr ako na"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:108
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:116
 msgid "Before Migrating to SLES 16 — Please ensure"
 msgstr "Pred migráciou na SLES 16 — Uistite sa, že"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:110
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:118
 msgid "System is fully up to date"
 msgstr "Systém je úplne aktualizovaný"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:111
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:119
 msgid "Sufficient disk space is available"
 msgstr "Je k dispozícii dostatok miesta na disku"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:114
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:122
 msgid "Ensure SSH key-based access is available for at least one user. If root login is required, create /etc/ssh/sshd_config.d/50-permit-root-login.conf with: PermitRootLogin yes"
 msgstr "Zabezpečte, aby bol prístup založený na kľúčoch SSH dostupný aspoň pre jedného používateľa. Ak je potrebné prihlásenie správcu systému, vytvorte /etc/ssh/sshd_config.d/50-permit-root-login.conf s: PermitRootLogin yes"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:117
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:125
 msgid "KVM guests are shut down (if applicable)"
 msgstr "Hostitelia KVM sú vypnutí (ak je to možné)"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:118
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:126
 msgid "Network configuration will be migrated from wicked to NetworkManager"
 msgstr "Konfigurácia siete bude presunutá z wicked do NetworkManager"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:119
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:127
 msgid "AppArmor profiles will be migrated to SELinux"
 msgstr "Profily AppArmor budú migrované do SELinux"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:127
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:135
 msgid "In order to detect any possible problems it is recommended to always do a Dry Run before scheduling the actual Product Migration."
 msgstr "Aby sa zistili prípadné problémy, odporúča sa vždy pred naplánovaním skutočnej migrácie produktu vykonať skúšobnú migráciu."
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:138
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:146
 msgid "Back to channel selection"
 msgstr "Späť na výber kanálov"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:145
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:153
 msgid "Dry run"
 msgstr "Skúšobné spustenie"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:148
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:156
 msgid "Dry run is not available for this migration"
 msgstr "Pre túto migráciu nie je k dispozícii skúšobné spustenie"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:153
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:161
 #: ../html/src/manager/admin/hub/peripherals.tsx:37
 msgid "Migrate"
 msgstr "Migrovať"
@@ -2086,7 +2069,7 @@ msgid "Normal Configuration Channel"
 msgstr "Normálny konfiguračný kanál"
 
 #: ../html/src/components/ranking-table.tsx:44
-#: ../html/src/components/table/TableDataHandler.tsx:470
+#: ../html/src/components/table/TableDataHandler.tsx:471
 msgid "There are no entries to show."
 msgstr "Nie sú k dispozícii žiadne záznamy na zobrazenie."
 
@@ -2098,101 +2081,108 @@ msgstr "Konfiguračný kanál: {name}"
 msgid "Edit Configuration Channel"
 msgstr "Upraviť konfiguračný kanál"
 
-#: ../html/src/components/states-picker.tsx:109
+#: ../html/src/components/states-picker.tsx:111
 msgid "There are unsaved changes. Do you want to proceed?"
 msgstr "Existujú neuložené zmeny. Chcete pokračovať?"
 
-#: ../html/src/components/states-picker.tsx:125
+#: ../html/src/components/states-picker.tsx:128
 msgid "State configuration must not be empty"
 msgstr "Konfigurácia stavu nesmie byť prázdna"
 
-#: ../html/src/components/states-picker.tsx:139
+#: ../html/src/components/states-picker.tsx:142
 msgid "Reboot state will be put last."
 msgstr "Stav reštartu bude uvedený ako posledný."
 
-#: ../html/src/components/states-picker.tsx:148
+#: ../html/src/components/states-picker.tsx:151
 msgid "'Reboot system' and 'Reboot system if needed' states cannot be used together."
 msgstr "Stavy \"Reštartovať systém\" a \"Reštartovať systém v prípade potreby\" sa nemôžu používať spoločne."
 
-#: ../html/src/components/states-picker.tsx:175
+#: ../html/src/components/states-picker.tsx:178
 msgid "State assignments have been saved."
 msgstr "Priradenia stavov boli uložené."
 
-#: ../html/src/components/states-picker.tsx:341
+#: ../html/src/components/states-picker.tsx:344
 msgid "No states assigned. Use search to find and assign states."
 msgstr "Neboli priradené žiadne stavy. Na nájdenie a priradenie stavov použite vyhľadávanie."
 
-#: ../html/src/components/states-picker.tsx:418
+#: ../html/src/components/states-picker.tsx:425
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:184
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:193
 msgid "Save Changes"
 msgstr "Uložiť zmeny"
 
-#: ../html/src/components/states-picker.tsx:438
+#: ../html/src/components/states-picker.tsx:445
 msgid "Reorder"
 msgstr "Preusporiadať"
 
-#: ../html/src/components/states-picker.tsx:464
+#: ../html/src/components/states-picker.tsx:468
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:265
+#, fuzzy
+#| msgid "Registration date:"
+msgid "Use transactional update"
+msgstr "Dátum registrácie:"
+
+#: ../html/src/components/states-picker.tsx:485
 msgid "Search in states"
 msgstr "Hľadať v stavoch"
 
-#: ../html/src/components/states-picker.tsx:464
+#: ../html/src/components/states-picker.tsx:485
 msgid "Search in configuration channels"
 msgstr "Hľadať v konfiguračných kanáloch"
 
-#: ../html/src/components/states-picker.tsx:480
+#: ../html/src/components/states-picker.tsx:501
 msgid "Edit State Ranks"
 msgstr "Upraviť poradia stavov"
 
-#: ../html/src/components/states-picker.tsx:480
+#: ../html/src/components/states-picker.tsx:501
 msgid "Edit Channel Ranks"
 msgstr "Upraviť poradia kanálov"
 
-#: ../html/src/components/states-picker.tsx:484
+#: ../html/src/components/states-picker.tsx:505
 msgid "Edit the ranking of the states by dragging them. They are listed in order from highest to lowest rank. In other words, the bottom ones will be applied first."
 msgstr "Upraviť poradie stavov ich pretiahnutím. Sú uvedené v poradí od najvyššej po najnižšiu pozíciu. Inými slovami, najskôr sa použijú tie najnižšie."
 
-#: ../html/src/components/states-picker.tsx:487
+#: ../html/src/components/states-picker.tsx:508
 msgid "Edit the ranking of the configuration channels by dragging them. They are listed in order from highest to lowest rank. Files from a particular channel will override files with the same filepath and name from channels below it. In other words, the bottom ones will be applied first."
 msgstr "Upravte poradie konfiguračných kanálov ich pretiahnutím. Sú uvedené v poradí od najvyššej po najnižšiu pozíciu. Súbory z určitého kanála nahradia súbory s rovnakou cestou a názvom z kanálov pod ním. Inými slovami, najskôr sa použijú tie najnižšie."
 
-#: ../html/src/components/states-picker.tsx:493
+#: ../html/src/components/states-picker.tsx:514
 msgid "There are no states assigned."
 msgstr "Nie sú priradené žiadne stavy."
 
-#: ../html/src/components/states-picker.tsx:501
+#: ../html/src/components/states-picker.tsx:522
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:284
 msgid "State Name"
 msgstr "Názov stavu"
 
-#: ../html/src/components/states-picker.tsx:502
+#: ../html/src/components/states-picker.tsx:523
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:297
 msgid "State Label"
 msgstr "Označenie stavu"
 
-#: ../html/src/components/states-picker.tsx:502
+#: ../html/src/components/states-picker.tsx:523
 #: ../html/src/components/table/nested-data.example.tsx:56
 msgid "Channel Label"
 msgstr "Označenie kanála"
 
-#: ../html/src/components/states-picker.tsx:565
+#: ../html/src/components/states-picker.tsx:586
 msgid "Select the systems to schedule for immediate state execution and confirm."
 msgstr "Vyberte systémy, ktoré chcete naplánovať na okamžité vykonanie stavu, a potvrďte."
 
-#: ../html/src/components/states-picker.tsx:576
+#: ../html/src/components/states-picker.tsx:597
 msgid "This table is empty"
 msgstr "Táto tabuľka je prázdna"
 
-#: ../html/src/components/states-picker.tsx:583
-#: ../html/src/components/states-picker.tsx:624
+#: ../html/src/components/states-picker.tsx:604
+#: ../html/src/components/states-picker.tsx:645
 msgid "System Name"
 msgstr "Názov systému"
 
-#: ../html/src/components/states-picker.tsx:603
+#: ../html/src/components/states-picker.tsx:624
 msgid "Execute States"
 msgstr "Vykonať stavy"
 
-#: ../html/src/components/states-picker.tsx:608
+#: ../html/src/components/states-picker.tsx:629
 msgid "Select Sytems"
 msgstr "Vybrať systémy"
 
@@ -2395,18 +2385,6 @@ msgstr "Vyžadovať tento kanál"
 #: ../html/src/core/intl/index.example.tsx:7
 msgid "Please see <link>Format.JS docs</link> for the message syntax."
 msgstr "Syntax správy nájdete v <link>Format.JS docs</link>."
-
-#: ../html/src/core/intl/index.example.tsx:23
-msgid ""
-"Always use plural forms for numbers: {fooCount, plural,\n"
-"            one {only one item}\n"
-"            other {{fooCount} items}\n"
-"          }."
-msgstr ""
-"Vždy používajte množné číslo pre čísla: {fooCount, plural,\n"
-"            one {len jedna položka}\n"
-"            other {{fooCount} položky}\n"
-"          }."
 
 #: ../html/src/core/intl/index.test.tsx:9
 msgid "foo"
@@ -2790,11 +2768,13 @@ msgid "Hub Details"
 msgstr "Podrobnosti pre hub"
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:80
-msgid "No hub is currently configured for this server. Refresh this page after configuring this server as a peripheral, to see the hub details"
-msgstr "Pre tento server nie je v súčasnosti nakonfigurovaný žiadny hub. Obnovte túto stránku po nakonfigurovaní tohto servera ako periférie, aby ste videli podrobnosti hubu"
+msgid "No hub is currently configured for this server. "
+msgstr "Pre tento server nie je v súčasnosti nakonfigurovaný žiadny hub. "
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:89
-msgid "This server is currently registered as peripheral of hub {fqdn}. This page shows the details of the hub server."
+#, fuzzy
+#| msgid "This server is currently registered as peripheral of hub {fqdn}. This page shows the details of the hub server."
+msgid "This server is currently registered as peripheral of hub {fqdn}. "
 msgstr "Tento server je v súčasnosti registrovaný ako periféria hubu {fqdn}. Táto stránka zobrazuje podrobnosti o hub serveri."
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:108
@@ -2818,7 +2798,9 @@ msgid "{fqdn} - Peripheral Details"
 msgstr "{fqdn} - Podrobnosti o periférii"
 
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:51
-msgid "The server {fqdn} is currently registered as peripheral of this hub. This page shows the details of the peripheral server."
+#, fuzzy
+#| msgid "The server {fqdn} is currently registered as peripheral of this hub. This page shows the details of the peripheral server."
+msgid "The server {fqdn} is currently registered as peripheral of this hub. "
 msgstr "Server {fqdn} je v súčasnosti registrovaný ako periféria pre tento hub. Táto stránka zobrazuje podrobnosti o periférnom serveri."
 
 #: ../html/src/manager/admin/hub/peripherals.tsx:24
@@ -2851,7 +2833,7 @@ msgid "Filter by any value"
 msgstr "Filtrovať podľa ľubovoľnej hodnoty"
 
 #: ../html/src/manager/admin/list-payg/list-payg.tsx:68
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:52
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:50
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:13
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:484
 msgid "Host"
@@ -2952,42 +2934,47 @@ msgid "Edit Information"
 msgstr "Upraviť informácie"
 
 #: ../html/src/manager/admin/payg-shared/info/payg-info-edit.tsx:51
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:85
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:83
 msgid "Editing properties.."
 msgstr "Upravovanie vlastností.."
 
-#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:24
+#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:22
 msgid "Last Status Update"
 msgstr "Posledná aktualizácia stavu"
+
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:50
+msgid "Edit "
+msgstr "Upraviť "
 
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:65
 msgid "Editing ssh connection data.."
 msgstr "Úprava údajov pripojenia ssh.."
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:44
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:42
 msgid "When editing the SSH connection all needed credentials must be re-provided."
 msgstr "Pri úprave pripojenia SSH je potrebné opätovne zadať všetky potrebné prihlasovacie údaje."
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:60
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:58
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:17
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:497
 msgid "SSH Port"
 msgstr "Port SSH"
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:71
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:69
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:21
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:513
+#: ../html/src/manager/systems/details/snapshots.tsx:155
 msgid "User"
 msgstr "Používateľ"
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:80
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:78
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:31
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:442
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:560
 msgid "SSH Private Key"
 msgstr "Súkromný kľúč SSH"
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:102
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:100
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:37
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:454
 msgid "SSH Private Key Passphrase"
@@ -3050,10 +3037,6 @@ msgstr "Nasledujúce inštalácie produktov zlyhali. Skontrolujte, prosím, súb
 msgid "Selected channels were scheduled successfully for syncing."
 msgstr "Synchronizácia vybraných kanálov bola úspešne naplánovaná."
 
-#: ../html/src/manager/admin/setup/products/products.tsx:319
-msgid "The following channel installations for \"{product}\" failed. Please check log files."
-msgstr "Nasledujúce inštalácie kanálov pre \"{product}\" zlyhali. Skontrolujte, prosím, súbory záznamov."
-
 #: ../html/src/manager/admin/setup/products/products.tsx:350
 msgid "A refresh of the product data is currently running in the background. Please try again later."
 msgstr "Obnovovanie produktových údajov momentálne beží na pozadí. Skúste znova neskôr, prosím."
@@ -3108,6 +3091,18 @@ msgstr "Kanály"
 msgid "Recommended"
 msgstr "Odporúčané"
 
+#: ../html/src/manager/admin/setup/products/products.tsx:854
+msgid " channels sync failed"
+msgstr " synchronizácia kanálov zlyhala"
+
+#: ../html/src/manager/admin/setup/products/products.tsx:862
+msgid " channels sync in progress"
+msgstr " prebieha synchronizácia kanálov"
+
+#: ../html/src/manager/admin/setup/products/products.tsx:870
+msgid " channels synced"
+msgstr " kanály synchronizované"
+
 #: ../html/src/manager/admin/setup/products/products.tsx:894
 msgid "To enable this product, the parent product should be selected first"
 msgstr "Ak chcete povoliť tento produkt, najskôr by mal byť vybraný rodičovský produkt"
@@ -3124,7 +3119,7 @@ msgstr "Tento produkt je zrkadlený."
 #: ../html/src/manager/content-management/shared/components/panels/sources/channels/child-channel.tsx:78
 #: ../html/src/manager/systems/activation-key/child-channels.tsx:144
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:494
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:558
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:560
 msgid "recommended"
 msgstr "odporúčané"
 
@@ -3355,15 +3350,15 @@ msgstr "Aktualizácia výberu modulov AppStream bola <link>naplánovaná</link>.
 msgid "AppStreams"
 msgstr "Položky AppStream"
 
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:59
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:61
 msgid "Please review the changes below before scheduling an action to apply the changes."
 msgstr "Prosím, skontrolujte nižšie uvedené zmeny pred naplánovaním akcie na vykonanie zmien."
 
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:77
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:79
 msgid "Streams to be enabled:"
 msgstr "Prúdy, ktoré sa majú povoliť:"
 
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:88
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:90
 msgid "Streams to be disabled:"
 msgstr "Prúdy, ktoré sa majú zakázať:"
 
@@ -3388,16 +3383,14 @@ msgid "Affected, patches available in channels which are not assigned"
 msgstr "Ovplyvnené, opravy dostupné v kanáloch, ktoré nie sú priradené"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:45
-msgid "The client is affected by a vulnerability and we have a patch for it, but the channel(s) offering the patch are not assigned to the client."
-msgstr "Klient je ohrozený zraniteľnosťou a máme na ňu opravu, ale kanál(y) ponúkajúce opravu nie sú priradené klientovi."
+#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:53
+#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:89
+msgid "The client is affected by a vulnerability and we have a patch for it,"
+msgstr "Klient je ohrozený zraniteľnosťou a máme na ňu opravu,"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:51
 msgid "Affected, patches available in a Product Migration target"
 msgstr "Ovplyvnené, opravy dostupné v cieli migrácie produktu"
-
-#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:53
-msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch requires migrating the product to a newer version."
-msgstr "Klient je ohrozený zraniteľnosťou a máme na ňu opravu, ale aplikácia opravy vyžaduje migráciu produktu na novšiu verziu."
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:59
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:60
@@ -3433,16 +3426,12 @@ msgid "Affected, patch is unavailable in relevant channels"
 msgstr "Ovplyvnené, oprava nie je k dispozícii v príslušných kanáloch"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:81
-msgid "The client is affected by a vulnerability for which a patch has been released, but the patch can't be found in the relevant channels."
-msgstr "Klient je ovplyvnený zraniteľnosťou, pre ktorú bola vydaná oprava, ale oprava sa nedá nájsť v príslušných kanáloch."
+msgid "The client is affected by a vulnerability for which a patch has been released,"
+msgstr "Klient je ovplyvnený zraniteľnosťou, pre ktorú bola vydaná oprava,"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:87
 msgid "Affected, partial patch available in assigned channel"
 msgstr "Ovplyvnené, čiastočná oprava je k dispozícii v priradenom kanáli"
-
-#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:89
-msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch will only update some of the vulnerable packages."
-msgstr "Klient je ohrozený zraniteľnosťou a máme na ňu opravu, ale aplikovanie opravy aktualizuje len niektoré zo zraniteľných balíkov."
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:95
 msgid "Unknown, CVE metadata not available"
@@ -3561,6 +3550,10 @@ msgstr "Pri nahrávaní obsahu SCAP sa vyskytla chyba."
 msgid "An unexpected error occurred."
 msgstr "Došlo k neočakávanej chybe."
 
+#: ../html/src/manager/audit/scap/create-scap-content.tsx:91
+msgid "Edit SCAP Content"
+msgstr "Upraviť obsah SCAP"
+
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:108
 msgid "SCAP Datastream File"
 msgstr "Súbor SCAP Datastream"
@@ -3586,6 +3579,15 @@ msgstr "Súbor XCCDF"
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:133
 msgid "Upload the XCCDF file (*-xccdf.xml)"
 msgstr "Nahrať súbor XCCDF file (*-xccdf.xml)"
+
+#: ../html/src/manager/audit/scap/create-scap-content.tsx:145
+#: ../html/src/manager/audit/scap/create-scap-policy.tsx:313
+#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:139
+#: ../html/src/manager/images/image-profile-edit.tsx:495
+#: ../html/src/manager/images/image-store-edit.tsx:212
+#: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:199
+msgid "Update"
+msgstr "Aktualizácia"
 
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:125
 msgid "SCAP Content is required"
@@ -3624,20 +3626,21 @@ msgstr "Toto vyžaduje prístup k internetu a dostatočnú kapacitu pamäte. Pre
 msgid "Back to List"
 msgstr "Späť na zoznam"
 
-#: ../html/src/manager/audit/scap/create-scap-policy.tsx:313
-#: ../html/src/manager/images/image-profile-edit.tsx:495
-#: ../html/src/manager/images/image-store-edit.tsx:212
-#: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:199
-msgid "Update"
-msgstr "Aktualizácia"
-
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:83
 msgid "An error occurred while saving the tailoring file."
 msgstr "Pri ukladaní súboru prispôsobenia sa vyskytla chyba."
 
+#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:94
+msgid "Edit Tailoring File"
+msgstr "Upraviť súbor prispôsobenia"
+
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:113
 msgid "Current File"
 msgstr "Aktuálny súbor"
+
+#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:122
+msgid "Replace File (optional)"
+msgstr "Nahradiť súbor (voliteľné)"
 
 #: ../html/src/manager/audit/scap/list-scap-content.tsx:42
 msgid "SCAP content has been deleted."
@@ -4198,7 +4201,7 @@ msgstr "Obdobie"
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:47
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:79
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties.utils.ts:4
-#: ../html/src/manager/images/image-build.tsx:391
+#: ../html/src/manager/images/image-build.tsx:401
 #: ../html/src/manager/images/image-view.tsx:702
 #: ../html/src/manager/systems/details/mgr-server-info.tsx:87
 msgid "Version"
@@ -4237,7 +4240,7 @@ msgstr "Vydané"
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:237
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:69
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:133
-#: ../html/src/manager/images/image-build.tsx:423
+#: ../html/src/manager/images/image-build.tsx:435
 #: ../html/src/manager/images/image-profiles.tsx:199
 #: ../html/src/manager/images/image-view-overview.tsx:630
 #: ../html/src/manager/images/image-view-overview.tsx:739
@@ -4619,7 +4622,7 @@ msgstr "História verzie {version}"
 msgid "Version {version} successfully built into {environmentName}"
 msgstr "Verzia {version} bola úspešne zabudovaná do {environmentName}"
 
-#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:51
+#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:49
 msgid "Insert before"
 msgstr "Vložte pred"
 
@@ -4746,19 +4749,19 @@ msgid "Version {version} successfully promoted into {environmentName}"
 msgstr "Verzia {version} bola úspešne povýšená do {environmentName}"
 
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-create.tsx:14
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:55
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:53
 msgid "Project Properties"
 msgstr "Vlastnosti projektu"
 
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:37
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:35
 msgid "(draft - not built) - Check the changes below"
 msgstr "(návrh - nezostavené) - Skontrolujte zmeny uvedené nižšie"
 
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:51
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:49
 msgid "Edit Properties"
 msgstr "Upraviť vlastnosti"
 
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:68
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:66
 msgid "Project properties updated successfully"
 msgstr "Vlastnosti projektu sa úspešne aktualizovali"
 
@@ -4792,7 +4795,7 @@ msgstr "Vybrať kanál, ktorý sa má zvoliť ako nový základný kanál"
 
 #: ../html/src/manager/content-management/shared/components/panels/sources/channels/channels-selection.tsx:198
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:543
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:616
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:618
 msgid "Child Channels"
 msgstr "Kanály potomkov"
 
@@ -4818,7 +4821,7 @@ msgstr "Tento kanál je povinný"
 
 #: ../html/src/manager/content-management/shared/components/panels/sources/channels/child-channel.tsx:83
 #: ../html/src/manager/systems/activation-key/child-channels.tsx:149
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:563
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:565
 msgid "mandatory"
 msgstr "povinné"
 
@@ -4830,7 +4833,7 @@ msgstr "žiadne kanály potomkov"
 #: ../html/src/manager/content-management/shared/components/panels/sources/channels/recommended-toggle.tsx:26
 #: ../html/src/manager/systems/activation-key/child-channels.tsx:173
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:434
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:605
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:607
 msgid "include recommended"
 msgstr "zahrnúť odporúčané"
 
@@ -4841,6 +4844,7 @@ msgstr "zahrnúť odporúčané"
 #: ../html/src/manager/maintenance/edit/schedule-edit.tsx:105
 #: ../html/src/manager/notifications/notifications-list.tsx:139
 #: ../html/src/manager/state/highstate-summary.tsx:90
+#: ../html/src/manager/systems/details/snapshots.tsx:147
 msgid "Type"
 msgstr "Typ"
 
@@ -4857,7 +4861,7 @@ msgid "Sources edited successfully"
 msgstr "Zdroje boli úspešne upravené"
 
 #: ../html/src/manager/content-management/shared/components/panels/sources/sources.tsx:144
-#: ../html/src/manager/images/image-build.tsx:312
+#: ../html/src/manager/images/image-build.tsx:322
 msgid "Software Channels"
 msgstr "Softvérové kanály"
 
@@ -4870,22 +4874,28 @@ msgid "The page you requested, {currentUrl}, was not found."
 msgstr "Požadovaná stránka {currentUrl} sa nenašla."
 
 #: ../html/src/manager/errors/not-found.tsx:10
-msgid "If you typed this address into your browser, double-check the spelling and capitalization. The address you are copying may also be outdated."
+#, fuzzy
+#| msgid "If you typed this address into your browser, double-check the spelling and capitalization. The address you are copying may also be outdated."
+msgid "If you typed this address into your browser, double-check the spelling and capitalization."
 msgstr "Ak ste túto adresu zadali do prehliadača, prekontrolujte si pravopis a písanie veľkých písmen. Adresa, ktorú kopírujete, môže byť tiež neaktuálna."
 
 #: ../html/src/manager/errors/not-found.tsx:16
-msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your browser to try a different link, or use the top (or left) navigation bars to find the page you are looking for."
+#, fuzzy
+#| msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your browser to try a different link, or use the top (or left) navigation bars to find the page you are looking for."
+msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
 msgstr "Ak ste nasledovali odkaz, ten môže byť nesprávny alebo zastaraný. Kliknite na tlačidlo späť vo vašom prehliadači a vyskúšajte iný odkaz, alebo použite horný (alebo ľavý) navigačný panel na vyhľadanie stránky, ktorú hľadáte."
 
 #: ../html/src/manager/errors/not-found.tsx:23
-msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was created. Use the top (or left) navigation bars to find the page you are looking for, and if you find the document be sure to update your bookmark."
-msgstr "Ak ste použili záložku, od vytvorenia záložky sa stránka mohla presunúť na iné miesto. Pomocou horných (alebo ľavých) navigačných panelov nájdite stránku, ktorú hľadáte, a ak dokument nájdete, nezabudnite aktualizovať svoju záložku."
+msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was "
+msgstr "Ak ste použili záložku, stránka sa mohla presunúť na iné miesto, odkedy bola záložka "
 
 #: ../html/src/manager/errors/not-found.tsx:30
-msgid "If you feel you've reached this page in error, please contact us with details of how you received this message."
+#, fuzzy
+#| msgid "If you feel you've reached this page in error, please contact us with details of how you received this message."
+msgid "If you feel you've reached this page in error, please contact us with details of how you received "
 msgstr "Ak si myslíte, že ste sa na túto stránku dostali omylom, prosím, kontaktujte nás s podrobnosťami o tom, ako ste dostali túto správu."
 
-#: ../html/src/manager/groups/config-channels/group-config-channels.tsx:27
+#: ../html/src/manager/groups/config-channels/group-config-channels.tsx:29
 msgid "Applying the config channels has been scheduled for each minion server in this group"
 msgstr "Použitie konfiguračných kanálov bolo naplánované pre každý server minion v tejto skupine"
 
@@ -4939,68 +4949,68 @@ msgstr "Zostavenie obrazu bolo naplánované."
 msgid "There was an error while scheduling a task. Please make sure that the task scheduler is running."
 msgstr "Pri plánovaní úlohy sa vyskytla chyba. Prosím, preverte, či je spustený plánovač úloh."
 
-#: ../html/src/manager/images/image-build.tsx:213
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1046
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:384
+#: ../html/src/manager/images/image-build.tsx:223
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1059
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:386
 msgid "Action has been successfully added to the Action Chain "
 msgstr "Akcia bola úspešne pridaná do Reťazca akcií "
 
-#: ../html/src/manager/images/image-build.tsx:218
+#: ../html/src/manager/images/image-build.tsx:228
 msgid "Building the image has been "
 msgstr "Zostavenie obrazu bolo "
 
-#: ../html/src/manager/images/image-build.tsx:219
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:273
-#: ../html/src/manager/minion/config-channels/minion-config-channels.tsx:29
+#: ../html/src/manager/images/image-build.tsx:229
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:277
+#: ../html/src/manager/minion/config-channels/minion-config-channels.tsx:31
 #: ../html/src/manager/minion/packages/use-package-states.api.tsx:50
 #: ../html/src/manager/systems/proxy.tsx:69
 #: ../html/src/manager/systems/proxy.tsx:73
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:393
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:395
 msgid "scheduled"
 msgstr "naplánované"
 
-#: ../html/src/manager/images/image-build.tsx:250
+#: ../html/src/manager/images/image-build.tsx:260
 msgid "Profile Summary"
 msgstr "Súhrn profilu"
 
-#: ../html/src/manager/images/image-build.tsx:256
+#: ../html/src/manager/images/image-build.tsx:266
 msgid "Edit Profile Summary"
 msgstr "Upraviť súhrn profilu"
 
-#: ../html/src/manager/images/image-build.tsx:276
+#: ../html/src/manager/images/image-build.tsx:286
 msgid "No profile selected"
 msgstr "Žiadny profil nebol vybraný"
 
-#: ../html/src/manager/images/image-build.tsx:287
+#: ../html/src/manager/images/image-build.tsx:297
 #: ../html/src/manager/images/image-profile-edit.tsx:539
 msgid "Image Type"
 msgstr "Typ obrazu"
 
-#: ../html/src/manager/images/image-build.tsx:291
+#: ../html/src/manager/images/image-build.tsx:301
 #: ../html/src/manager/images/image-import.tsx:255
 msgid "Image Store"
 msgstr "Úložisko obrazov"
 
-#: ../html/src/manager/images/image-build.tsx:295
+#: ../html/src/manager/images/image-build.tsx:305
 msgid "Path"
 msgstr "Cesta"
 
-#: ../html/src/manager/images/image-build.tsx:299
+#: ../html/src/manager/images/image-build.tsx:309
 #: ../html/src/manager/images/image-import.tsx:230
 #: ../html/src/manager/images/image-profile-edit.tsx:398
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:582
 msgid "Activation Key"
 msgstr "Aktivačný kľúč"
 
-#: ../html/src/manager/images/image-build.tsx:355
+#: ../html/src/manager/images/image-build.tsx:365
 msgid "Build Image"
 msgstr "Zostaviť obraz"
 
-#: ../html/src/manager/images/image-build.tsx:371
+#: ../html/src/manager/images/image-build.tsx:381
 msgid "Image Profile"
 msgstr "Profil obrazu"
 
-#: ../html/src/manager/images/image-build.tsx:401
+#: ../html/src/manager/images/image-build.tsx:411
 #: ../html/src/manager/images/image-import.tsx:290
 msgid "Build Host"
 msgstr "Zostaviť hostiteľa"
@@ -5080,6 +5090,10 @@ msgid "Create additional custom info keys"
 msgstr "Vytvoriť ďalšie vlastné informačné kľúče"
 
 #: ../html/src/manager/images/image-profile-edit.tsx:517
+msgid "Edit Image Profile: '"
+msgstr "Upraviť profil obrazu: '"
+
+#: ../html/src/manager/images/image-profile-edit.tsx:517
 #: ../html/src/manager/images/image-profiles.tsx:147
 #: ../html/src/manager/images/image-profiles.tsx:148
 msgid "Create Image Profile"
@@ -5145,6 +5159,10 @@ msgstr "Naozaj chcete vymazať vybrané profily? ({count} vybraných profilov)"
 #: ../html/src/manager/images/image-store-edit.tsx:165
 msgid "Use credentials"
 msgstr "Použiť prihlasovanie údaje"
+
+#: ../html/src/manager/images/image-store-edit.tsx:234
+msgid "Edit Image Store: '"
+msgstr "Upraviť úložisko obrazov: '"
 
 #: ../html/src/manager/images/image-store-edit.tsx:234
 msgid "Create Image Store"
@@ -5228,13 +5246,29 @@ msgstr "Zaradené"
 msgid "Go to event"
 msgstr "Prejsť na udalosť"
 
+#: ../html/src/manager/images/image-view-overview.tsx:56
+msgid " is queued"
+msgstr " je zaradený"
+
 #: ../html/src/manager/images/image-view-overview.tsx:63
 msgid "In progress"
 msgstr "Prebieha"
 
+#: ../html/src/manager/images/image-view-overview.tsx:68
+msgid " in progress"
+msgstr " prebieha"
+
 #: ../html/src/manager/images/image-view-overview.tsx:75
 msgid "Successful"
 msgstr "Úspešné"
+
+#: ../html/src/manager/images/image-view-overview.tsx:80
+msgid " is successful"
+msgstr " je úspešné"
+
+#: ../html/src/manager/images/image-view-overview.tsx:92
+msgid " has failed"
+msgstr " zlyhalo"
 
 #: ../html/src/manager/images/image-view-overview.tsx:99
 #: ../html/src/manager/images/image-view-overview.tsx:100
@@ -5254,6 +5288,10 @@ msgstr "Žiadne informácie"
 #: ../html/src/manager/images/image-view.tsx:534
 msgid "Built externally"
 msgstr "Zostavené externe"
+
+#: ../html/src/manager/images/image-view-overview.tsx:134
+msgid " Status"
+msgstr " Stav"
 
 #: ../html/src/manager/images/image-view-overview.tsx:139
 msgid "Picked Up"
@@ -5301,11 +5339,6 @@ msgstr "Upraviť profil"
 #: ../html/src/manager/images/image-view-overview.tsx:354
 msgid "Edit store"
 msgstr "Upraviť úložisko"
-
-#: ../html/src/manager/images/image-view-overview.tsx:469
-#: ../html/src/manager/images/image-view.tsx:801
-msgid "Instance Details for \"{name}\""
-msgstr "Podrobnosti inštancie pre \"{name}\""
 
 #: ../html/src/manager/images/image-view-overview.tsx:524
 #: ../html/src/manager/images/image-view-overview.tsx:525
@@ -5443,6 +5476,7 @@ msgid "Advisory"
 msgstr "Upozornenie"
 
 #: ../html/src/manager/images/image-view-patches.tsx:101
+#: ../html/src/manager/systems/details/snapshots.tsx:117
 msgid "Updated"
 msgstr "Aktualizované"
 
@@ -5764,10 +5798,6 @@ msgstr "Vyhľadať systémy"
 msgid "Current Schedule"
 msgstr "Aktuálny plán"
 
-#: ../html/src/manager/maintenance/edit/calendar-edit.tsx:117
-msgid "Url \"{url}\" is invalid"
-msgstr "Url \"{url}\" je neplatné"
-
 #: ../html/src/manager/maintenance/edit/calendar-edit.tsx:142
 msgid "Calendar data"
 msgstr "Údaje kalendára"
@@ -5797,12 +5827,12 @@ msgid "Refreshing the calendar will reschedule all affected actions."
 msgstr "Obnovením kalendára sa znova naplánujú všetky ovplyvnené akcie."
 
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:40
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:250
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:274
 msgid "Update "
 msgstr "Aktualizovať "
 
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:40
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:250
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:274
 msgid "Create "
 msgstr "Vytvoriť "
 
@@ -5855,6 +5885,10 @@ msgstr "Nižšie je uvedený zoznam plánov údržby, ktoré sú k dispozícii a
 msgid "Below is a list of Maintenance Calendars available to the current user."
 msgstr "Nižšie je uvedený zoznam kalendárov údržby, ktoré sú k dispozícii aktuálnemu používateľovi."
 
+#: ../html/src/manager/maintenance/list/maintenance-windows-list.tsx:48
+msgid "schedule"
+msgstr "plán"
+
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:29
 msgid "No schedules created. Use Create to add a schedule."
 msgstr "Nie sú vytvorené žiadne plány. Pomocou Vytvoriť môžete pridať plán."
@@ -5862,6 +5896,14 @@ msgstr "Nie sú vytvorené žiadne plány. Pomocou Vytvoriť môžete pridať pl
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:86
 msgid "This will remove the schedule from all the systems assigned to it."
 msgstr "Týmto sa odstráni plán zo všetkých systémov, ktoré sú mu priradené."
+
+#: ../html/src/manager/maintenance/maintenance-windows.tsx:144
+msgid "successfully"
+msgstr "úspešne"
+
+#: ../html/src/manager/maintenance/maintenance-windows.tsx:177
+msgid "Error when deleting the "
+msgstr "Chyba pri vymazávaní "
 
 #: ../html/src/manager/maintenance/maintenance-windows.tsx:190
 msgid "Calendar successfully refreshed"
@@ -6005,66 +6047,62 @@ msgstr "Upraviť YAML"
 msgid "Edit variables"
 msgstr "Upraviť premenné"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:139
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:141
 msgid "Loading playbook contents.."
 msgstr "Načítavajú obsahy scenárov.."
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:145
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:242
-#: ../html/src/manager/state/highstate.tsx:121
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:147
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:258
+#: ../html/src/manager/state/highstate.tsx:123
 msgid "Test mode"
 msgstr "Režim testu"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:150
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:152
 msgid "Back to playbook list"
 msgstr "Späť na zoznam scenárov"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:156
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:158
 msgid "Schedule playbook execution"
 msgstr "Naplánovať vykonanie scenára"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:166
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:168
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:80
 msgid "Change Playbook"
 msgstr "Zmeniť scenár"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:167
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:169
 msgid "Choose a different Playbook"
 msgstr "Vybrať iný scenár"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:173
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:175
 msgid "Save the current Playbook"
 msgstr "Uložiť aktuálny scenár"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:183
-msgid "Playbook \"{name}\""
-msgstr "Scenár '{name}'"
-
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:192
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:194
 msgid "Schedule Playbook Execution"
 msgstr "Naplánovať vykonanie scenára"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:211
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:215
 msgid "Inventory Path"
 msgstr "Inventárna cesta"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:225
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:229
 msgid "Flush Ansible fact cache"
 msgstr "Vyprázdniť vyrovnávaciu pamäť faktov Ansible"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:226
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:230
 msgid "Clear the fact cache for every host in inventory"
 msgstr "Vymazať vyrovnávaciu pamäť faktov pre každého hostiteľa v inventári"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:235
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:239
 msgid "Playbook Content"
 msgstr "Obsah scenára"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:265
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:269
 msgid "Action has been successfully added to action chain"
 msgstr "Akcia bola úspešne pridaná do reťazca akcií"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:272
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:276
 msgid "Playbook execution has been"
 msgstr "Vykonanie scenára bolo"
 
@@ -6118,31 +6156,31 @@ msgstr "Pridať reťazec"
 msgid "Name and value"
 msgstr "Názov a hodnota"
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:310
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:316
 msgid "Remediation has been "
 msgstr "Náprava bola "
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:399
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:405
 msgid "Saving..."
 msgstr "Ukladá sa..."
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:399
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:405
 msgid "Save Custom Remediation"
 msgstr "Uložiť vlastnú nápravu"
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:408
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:414
 msgid "Delete Custom Remediation"
 msgstr "Vymazať vlastnú nápravu"
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:461
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:467
 msgid "Original"
 msgstr "Pôvodné"
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:472
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:478
 msgid "Custom"
 msgstr "Vlastné"
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:495
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:503
 msgid "Apply Remediation"
 msgstr "Aplikovať nápravu"
 
@@ -6150,7 +6188,7 @@ msgstr "Aplikovať nápravu"
 msgid "OpenSCAP is not available on this system. Please install the package ''{package}'' to enable SCAP scanning."
 msgstr "OpenSCAP nie je v tomto systéme k dispozícii. Nainštalujte, prosím, balík ''{package}'', aby ste povolili skenovanie SCAP."
 
-#: ../html/src/manager/minion/config-channels/minion-config-channels.tsx:28
+#: ../html/src/manager/minion/config-channels/minion-config-channels.tsx:30
 msgid "Applying the config channels has been "
 msgstr "Použitie konfiguračných kanálov bolo "
 
@@ -6282,237 +6320,241 @@ msgstr "Bola naplánovaná akcia konfigurácie proxy."
 msgid "Scheduling proxy configuration action..."
 msgstr "Naplánovanie akcie konfigurácie proxy..."
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:88
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:90
 #: ../html/src/manager/proxy/container-config.tsx:139
 msgid "Request interrupted or invalid response received from the server."
 msgstr "Požiadavka bola prerušená alebo bola zo servera prijatá neplatná odpoveď."
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:137
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:139
 msgid "Proxy Configuration"
 msgstr "Konfigurácia proxy"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:141
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:143
 msgid "Convert an already onboarded minion to a proxy or update the configuration of an existing proxy."
 msgstr "Konvertovať už začlenený minion na proxy alebo aktualizovať konfiguráciu existujúceho proxy."
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:151
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:153
 msgid "Convert Minion to Proxy"
 msgstr "Konvertovať Minion na Proxy"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:155
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:157
 #: ../html/src/manager/proxy/container-config.tsx:207
 msgid "Parent FQDN"
 msgstr "FQDN rodiča"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:156
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:158
 #: ../html/src/manager/proxy/container-config.tsx:210
 msgid "The FQDN of the parent (server or proxy) to connect to."
 msgstr "FQDN rodiča (server alebo proxy), ku ktorému sa má pripojiť."
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:158
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:160
 #: ../html/src/manager/proxy/container-config.tsx:209
 msgid "e.g., server.domain.com"
 msgstr "napr. server.domain.com"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:166
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:168
 #: ../html/src/manager/proxy/container-config.tsx:218
 msgid "Proxy SSH port"
 msgstr "Port Proxy SSH"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:167
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:169
 #: ../html/src/manager/proxy/container-config.tsx:219
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:508
 msgid "Port range: 1 - 65535"
 msgstr "Rozsah portov: 1 - 65535"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:176
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:178
 #: ../html/src/manager/proxy/container-config.tsx:228
 msgid "Max Squid cache size"
 msgstr "Max veľkosť vyrovnávacej pamäte Squid"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:177
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:179
 msgid "The maximum value of the Squid cache in Gigabytes"
 msgstr "Maximálna hodnota vyrovnávacej pamäte Squid v gigabajtoch"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:180
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:182
 msgid "e.g., 100"
 msgstr "napr. 100"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:187
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:189
 #: ../html/src/manager/proxy/container-config.tsx:239
 msgid "Proxy admin email"
 msgstr "Email administrátora proxy"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:188
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:190
 #: ../html/src/manager/proxy/container-config.tsx:240
 msgid "The container-based proxy administrator email address"
 msgstr "Emailová adresa administrátora proxy založeného na kontajneroch"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:189
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:191
 #: ../html/src/manager/proxy/container-config.tsx:241
 msgid "e.g., proxy.admin@mycompany.com"
 msgstr "napr. proxy.admin@mycompany.com"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:198
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:199
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:200
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:201
 msgid "Certificates"
 msgstr "Certifikáty"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:207
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:209
 msgid "Keep"
 msgstr "Ponechať"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:208
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:210
 msgid "Replace"
 msgstr "Nahradiť"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:219
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:221
 msgid "Keeping the current certificates means no changes will be made to the Root CA, Intermediate CAs, Proxy certificate, or Proxy SSL private key."
 msgstr "Zachovanie aktuálnych certifikátov znamená, že sa nevykonajú žiadne zmeny v koreňovej CA, sprostredkujúcich CA, proxy certifikáte ani v proxy SSL súkromnom kľúči."
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:230
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:232
 msgid "Root CA"
 msgstr "Koreňová CA"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:231
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:233
 msgid "Certificate authority that issued the proxy certificate (PEM format)"
 msgstr "Certifikačná autorita, ktorá vydala proxy certifikát (formát PEM)"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:240
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:242
 #: ../html/src/manager/proxy/container-config.tsx:342
 msgid "Intermediate CAs"
 msgstr "Sprostredkujúce CA"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:250
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:252
 msgid "An intermediate CA certificate (PEM format)"
 msgstr "Certifikát sprostredkujúcej CA (formát PEM)"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:262
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:263
 #: ../html/src/manager/proxy/container-config.tsx:363
 msgid "Proxy certificate"
 msgstr "Proxy certifikát"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:263
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:264
 msgid "SSL certificate issued for the proxy system (PEM format)"
 msgstr "SSL certifikát vydaný pre proxy systém (formát PEM)"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:271
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:272
 #: ../html/src/manager/proxy/container-config.tsx:372
 msgid "Proxy SSL private key"
 msgstr "Súkromný kľúč proxy SSL"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:272
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:273
 msgid "SSL private key for the proxy system (PEM format)"
 msgstr "Súkromný kľúč SSL pre proxy systém (formát PEM)"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:283
 #: ../html/src/manager/minion/proxy/proxy-config.tsx:284
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:285
 msgid "Source"
 msgstr "Zdroj"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:292
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:293
 msgid "RPM"
 msgstr "RPM"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:293
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:294
 msgid "Registry"
 msgstr "Register"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:303
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:304
 msgid "The availability of container images depends on your environment’s connectivity. In air-gapped/restricted environments, using RPM as the source mode is recommended to ensure all required images are available locally. Selecting an incompatible source mode may result in deployment failures."
 msgstr "Dostupnosť obrazov kontajnerov závisí od pripojenia vášho prostredia. V prostrediach air-gapped/s obmedzeným prístupom sa odporúča používať RPM ako zdrojový režim, aby boli všetky potrebné obrazy dostupné lokálne. Výber nekompatibilného režimu zdroja môže spôsobiť chyby nasadenia."
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:313
 #: ../html/src/manager/minion/proxy/proxy-config.tsx:314
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:315
 msgid "Registry Source"
 msgstr "Zdroj registra"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:321
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:322
 msgid "Simple"
 msgstr "Jednoduchá"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:322
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:323
 msgid "Advanced"
 msgstr "Pokročilé"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:330
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:331
 msgid "Registry URL"
 msgstr "URL registra"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:338
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:332
+msgid "e.g., "
+msgstr "napr. "
+
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:339
 msgid "Containers Tag"
 msgstr "Značka kontajnerov"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:339
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:359
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:376
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:393
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:410
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:427
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:340
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:360
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:377
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:394
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:411
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:428
 msgid "e.g. {registryTagExample}"
 msgstr "napr. {registryTagExample}"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:350
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:351
 msgid "HTTPD URL"
 msgstr "HTTPD URL"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:351
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:352
 msgid "e.g., {registryUrlExample}/proxy-httpd"
 msgstr "napr., {registryUrlExample}/proxy-httpd"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:358
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:359
 msgid "HTTPD Tag"
 msgstr "Značka HTTPD"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:367
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:368
 msgid "Salt Broker URL"
 msgstr "Salt Broker URL"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:368
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:369
 msgid "e.g. {registryUrlExample}/proxy-salt-broker"
 msgstr "napr. {registryUrlExample}/proxy-salt-broker"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:375
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:376
 msgid "Salt Broker Tag"
 msgstr "Značka Salt Broker"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:384
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:385
 msgid "Squid URL"
 msgstr "Squid URL"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:385
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:386
 msgid "e.g. {registryUrlExample}/proxy-squid"
 msgstr "napr. {registryUrlExample}/proxy-squid"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:392
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:393
 msgid "Squid Tag"
 msgstr "Značka Squid"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:401
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:402
 msgid "SSH URL"
 msgstr "SSH URL"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:402
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:403
 msgid "e.g. {registryUrlExample}/proxy-ssh"
 msgstr "napr. {registryUrlExample}/proxy-ssh"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:409
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:410
 msgid "SSH Tag"
 msgstr "Značka SSH"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:418
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:419
 msgid "TFTPD URL"
 msgstr "TFTPD URL"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:419
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:420
 msgid "e.g. {registryUrlExample}/proxy-tftpd"
 msgstr "napr. {registryUrlExample}/proxy-tftpd"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:426
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:427
 msgid "TFTPD Tag"
 msgstr "Značka TFTPD"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:437
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:438
 msgid "Apply"
 msgstr "Použiť"
 
@@ -6526,8 +6568,8 @@ msgid "Install Program Temporary Fixes (PTFs)"
 msgstr "Inštalovať Program Temporary Fixes (PTFs)"
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:27
-msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. These packages are only meant to address a specific open issue. Please follow the instructions from customer support before proceeding with the installation."
-msgstr "Na inštaláciu v tomto systéme sú k dispozícii nasledujúce Program Temporary Fixes (PTFs). Tieto balíky sú určené iba na riešenie konkrétneho otvoreného problému. Pred pokračovaním v inštalácii postupujte podľa pokynov zákazníckej podpory."
+msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. "
+msgstr "Na inštaláciu v tomto systéme sú k dispozícii nasledujúce Program Temporary Fixes (PTFs). "
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:31
 msgid "No Program Temporary Fixes (PTFs) available."
@@ -6546,8 +6588,8 @@ msgid "Remove Program Temporary Fixes (PTFs)"
 msgstr "Odstrániť Program Temporary Fixes (PTFs)"
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:27
-msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. These PTFs may be scheduled for removal by selecting them and clicking \"Remove PTF\" below. Please note that removing any non-obsolete PTF will result in the installation of the most recent versions of the packages that are part of the PTF."
-msgstr "V tomto systéme sú v súčasnosti nainštalované nasledujúce Program Temporary Fixes (PTFs). Tieto PTF možno naplánovať na odstránenie tak, že ich vyberiete a kliknete na \"Odstrániť PTF\" nižšie. Vezmite, prosím, na vedomie, že odstránenie akéhokoľvek nezastaraného PTF bude mať za následok inštaláciu najnovších verzií balíkov, ktoré sú súčasťou PTF."
+msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. "
+msgstr "V tomto systéme sú v súčasnosti nainštalované nasledujúce Program Temporary Fixes (PTFs). "
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:32
 msgid "No Program Temporary Fixes (PTFs) installed."
@@ -6614,7 +6656,7 @@ msgid "All Messages"
 msgstr "Všetky správy"
 
 #: ../html/src/manager/notifications/notifications-list.tsx:223
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:148
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:154
 msgid "show details"
 msgstr "zobraziť podrobnosti"
 
@@ -6662,7 +6704,7 @@ msgstr "Pripojenie Websocket je zatvorené. Obnovte stránku a skúste to znova.
 msgid "Error connecting to server. Refresh the page to try again."
 msgstr "Chyba pri pripájaní k serveru. Obnovte stránku a skúste to znova."
 
-#: ../html/src/manager/organizations/config-channels/org-config-channels.tsx:27
+#: ../html/src/manager/organizations/config-channels/org-config-channels.tsx:29
 msgid "Applying the config channels has been scheduled for each minion server in this organization"
 msgstr "Použitie konfiguračných kanálov bolo naplánované pre každý server minion v tejto organizácii"
 
@@ -6922,21 +6964,21 @@ msgstr "Naplánované úspešne."
 msgid "Action scheduled on selected minions"
 msgstr "Naplánovaná akcia na vybraných klientoch minion"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:268
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:292
 msgid "Schedule Recurring Action"
 msgstr "Naplánovať opakujúcu sa akciu"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:277
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:301
 #: ../html/src/manager/recurring/recurring-actions-list.tsx:193
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:35
 msgid "Action Type"
 msgstr "Typ akcie"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:300
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:324
 msgid "Configure states to execute"
 msgstr "Konfigurovať stavy na vykonanie"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:314
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:339
 msgid "SCAP Policies"
 msgstr "Pravidlá Scap"
 
@@ -6980,11 +7022,11 @@ msgstr "Minion"
 msgid "Group"
 msgstr "Skupina"
 
-#: ../html/src/manager/recurring/recurring-actions.tsx:134
+#: ../html/src/manager/recurring/recurring-actions.tsx:135
 msgid "Error when deleting the action. Check if Taskomatic is running"
 msgstr "Chyba pri vymazávaní akcie. Skontrolujte, či je spustený Taskomatic"
 
-#: ../html/src/manager/recurring/recurring-actions.tsx:149
+#: ../html/src/manager/recurring/recurring-actions.tsx:150
 msgid "The below times are displayed in the server time zone {timeZone}. The scheduled time will be the server time."
 msgstr "Nižšie uvedené časy sa zobrazujú v časovom pásme servera {timeZone}. Naplánovaný čas bude časom servera."
 
@@ -7010,7 +7052,7 @@ msgstr "Premenné"
 
 #. Value options for filtering by Action Type in recurring actions list
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:10
-#: ../html/src/manager/state/highstate.tsx:148
+#: ../html/src/manager/state/highstate.tsx:150
 msgid "Highstate"
 msgstr "Highstate"
 
@@ -7226,11 +7268,11 @@ msgstr "Zobraziť úplný výstup highstate"
 msgid "System Group"
 msgstr "Systémová skupina"
 
-#: ../html/src/manager/state/highstate.tsx:70
+#: ../html/src/manager/state/highstate.tsx:72
 msgid "Applying the highstate has been <link>scheduled</link>."
 msgstr "Použitie highstate bolo <link>naplánované</link>."
 
-#: ../html/src/manager/state/highstate.tsx:129
+#: ../html/src/manager/state/highstate.tsx:131
 msgid "Apply Highstate"
 msgstr "Použiť Highstate"
 
@@ -7253,6 +7295,14 @@ msgstr "Načítavajú sa kanály potomkov.."
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:112
 msgid "Base Channel:"
 msgstr "Základný kanál:"
+
+#: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:133
+msgid "${defaultChannelName}"
+msgstr "${defaultChannelName}"
+
+#: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:143
+msgid "${this.getDefaultBase().name}"
+msgstr "${this.getDefaultBase().name}"
 
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:153
 msgid "Child Channels:"
@@ -7299,7 +7349,7 @@ msgstr "Naposledy prihlásený"
 #: ../html/src/manager/systems/all-list.tsx:173
 #: ../html/src/manager/systems/list-filter.tsx:50
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:145
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:590
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:592
 msgid "Base Channel"
 msgstr "Základný kanál"
 
@@ -7339,6 +7389,10 @@ msgstr "({count} AppStreams)"
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:123
 msgid "Don't change"
 msgstr "Nemeniť"
+
+#: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:126
+msgid " (No system to disable)"
+msgstr " (Žiaden systém na zakázanie)"
 
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:135
 msgid "Enable "
@@ -7455,7 +7509,7 @@ msgstr "Spravovať systém kompletne cez SSH (neinštaluje sa agent)"
 msgid "Are you sure you want to close this page while bootstrapping is in progress ?"
 msgstr "Naozaj chcete zavrieť túto stránku, kým prebieha zavádzanie?"
 
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:119
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:123
 #: ../html/src/manager/systems/coco/ssm-settings.tsx:65
 msgid "Confidential Computing Capability"
 msgstr "Funkcia dôveryhodného používania počítača"
@@ -7513,6 +7567,81 @@ msgstr "Naposledy synchronizovaná databáza správ"
 #: ../html/src/manager/systems/details/mgr-server-info.tsx:113
 msgid "Regenerate Reporting Database Password"
 msgstr "Znovu vygenerovať heslo databázy správ"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:57
+#: ../html/src/manager/systems/details/snapshots.tsx:60
+#, fuzzy
+#| msgid "Unable to perform action."
+msgid "Unable to load snapshot information."
+msgstr "Nie je možné vykonať akciu."
+
+#: ../html/src/manager/systems/details/snapshots.tsx:87
+#, fuzzy
+#| msgid "Remediation has been "
+msgid "The action has been "
+msgstr "Náprava bola "
+
+#: ../html/src/manager/systems/details/snapshots.tsx:108
+#, fuzzy
+#| msgid "Refresh Data"
+msgid "Refresh Snapshots"
+msgstr "Obnoviť údaje"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:112
+msgid "Btrfs Snapshots"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:125
+#, fuzzy
+#| msgid "No streams available"
+msgid "No snapshots available."
+msgstr "Nie sú k dispozícii žiadne prúdy"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:129
+msgid "#"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:136
+#, fuzzy
+#| msgid "Inactive"
+msgid "active"
+msgstr "Neaktívny"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:141
+msgid "default"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:150
+msgid "Pre #"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:154
+#, fuzzy
+#| msgid "Datetime"
+msgid "Date"
+msgstr "Dátum a čas"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:158
+#, fuzzy
+#| msgid "Used by Schedule"
+msgid "Used Space"
+msgstr "Použité podľa plánu"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:162
+#, fuzzy
+#| msgid "Clear Menu"
+msgid "Cleanup"
+msgstr "Ponuka Vymazať"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:164
+#, fuzzy
+#| msgid "User"
+msgid "Userdata"
+msgstr "Používateľ"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:191
+msgid "Unable to schedule snapshot refresh."
+msgstr ""
 
 #: ../html/src/manager/systems/list-filter.tsx:4
 msgid "Manager Server"
@@ -7611,64 +7740,64 @@ msgstr "Skupiny"
 msgid "Virtual System"
 msgstr "Virtuálny systém"
 
-#: ../html/src/manager/systems/product-migration/migration-from-dry-run.tsx:58
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:96
+#: ../html/src/manager/systems/product-migration/migration-from-dry-run.tsx:64
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:102
 msgid "Product Migration - Schedule outcome"
 msgstr "Migrácia produktu – Plánovaný výsledok"
 
-#: ../html/src/manager/systems/product-migration/migration-from-dry-run.tsx:61
+#: ../html/src/manager/systems/product-migration/migration-from-dry-run.tsx:67
 msgid "Product Migration - Confirm from dry run"
 msgstr "Migrácia produktu – Potvrdenie zo skúšobného spustenia"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:87
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:93
 msgid "Product Migration - Choose target product"
 msgstr "Migrácia produktu – Výber cieľového produktu"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:90
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:96
 msgid "Product Migration - Select channels"
 msgstr "Migrácia produktov – Výber kanálov"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:93
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:99
 msgid "Product Migration - Schedule"
 msgstr "Migrácia produktov – Plán"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:105
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:111
 msgid "Unknown base product"
 msgstr "Neznámy základný produkt"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:118
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:124
 msgid "Show product details"
 msgstr "Zobraziť podrobnosti o produkte"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:134
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:140
 msgid "The products installed on this system can be migrated"
 msgstr "Produkty nainštalované v tomto systéme je možné migrovať"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:137
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:143
 msgid "The products installed on this system cannot be migrated"
 msgstr "Produkty nainštalované v tomto systéme nie je možné migrovať"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:143
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:149
 msgid "The products installed on this system can be migrated."
 msgstr "Produkty nainštalované v tomto systéme je možné migrovať."
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:162
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:168
 msgid "Base Product"
 msgstr "Základný produkt"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:164
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:170
 msgid "Can be migrated?"
 msgstr "Je možné migrovať?"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:220
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:226
 msgid "Product details for {system}"
 msgstr "Podrobnosti produktu pre {system}"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:224
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:230
 msgid "These are the products currently installed on {system}:"
 msgstr "Toto sú produkty, ktoré sú v súčasnosti nainštalované na {system}:"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:235
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:241
 msgid "The systems currently selected cannot be migrated in batch."
 msgstr "Aktuálne vybrané systémy nie je možné migrovať v dávke."
 
@@ -7765,12 +7894,12 @@ msgid "Desired base Channel"
 msgstr "Požadovaný základný kanál"
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:225
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:474
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:476
 msgid "SUSE Channels"
 msgstr "Kanály SUSE"
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:230
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:500
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:502
 msgid "Custom Channels"
 msgstr "Vlastné kanály"
 
@@ -7779,13 +7908,13 @@ msgid "Systems subscribed to"
 msgstr "Systémy prihlásené k"
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:428
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:640
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:660
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:642
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:662
 msgid "(Couldn't determine new base channel)"
 msgstr "(Nový základný kanál sa nepodarilo určiť)"
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:452
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:674
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:676
 msgid "system(s) to subscribe"
 msgstr "systém(y) na prihlásenie"
 
@@ -7794,7 +7923,7 @@ msgid "(none)"
 msgstr "(žiadne)"
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:468
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:685
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:687
 msgid "system(s) incompatible"
 msgstr "systém(y) nekompatibilné"
 
@@ -7823,83 +7952,83 @@ msgid "To unsubscribe selected systems from a channel, check Unsubscribed for th
 msgstr "Ak chcete odhlásiť vybrané systémy z kanála, zaškrtnite Odhlásený pre tento kanál."
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:561
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:728
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:732
 msgid "Systems to subscribe to"
 msgstr "Systémy na prihlásenie k"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:652
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:654
 msgid "(None)"
 msgstr "(Žiadny)"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:662
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:664
 msgid " (system default)"
 msgstr " (predvolený systém)"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:710
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:712
 msgid "Channel Changes Overview"
 msgstr "Prehľad zmien kanálov"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:757
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:761
 msgid "Channel Changes Actions"
 msgstr "Akcie zmien kanálov"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:786
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:790
 msgid "Scheduled"
 msgstr "Naplánované"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:794
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:798
 msgid "Unknown error. Could not schedule channel change"
 msgstr "Neznáma chyba. Nepodarilo sa naplánovať zmenu kanála"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:868
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:874
 msgid "of"
 msgstr "z"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:917
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:923
 msgid "Some changes scheduled successfully."
 msgstr "Niektoré zmeny boli úspešne naplánované."
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1053
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1066
 msgid "Channel changes scheduled."
 msgstr "Zmeny kanálov naplánované."
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1081
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1107
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:578
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1094
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1120
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:580
 msgid "Next"
 msgstr "Nasledujúca"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1100
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1131
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:681
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1113
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1146
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:683
 msgid "Prev"
 msgstr "Predchádzajúce"
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:247
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:463
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:248
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:465
 msgid "(none, disable service)"
 msgstr "(žiadne, zakázať službu)"
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:392
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:394
 msgid "Changing the channels has been "
 msgstr "Zmena kanálov bola "
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:595
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:597
 msgid "You can change the base software channel your system is subscribed to. The system will be unsubscribed from all software channels, and subscribed to the new base software channel."
 msgstr "Môžete zmeniť základný softvérový kanál, ku ktorému je váš systém prihlásený. Systém bude odhlásený zo všetkých softvérových kanálov a bude prihlásený k novému základnému softvérovému kanálu."
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:621
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:623
 msgid "This system is subscribed to the checked channels beneath, if any. Disabled checkboxes indicate channels that can't be manually subscribed or unsubscribed from."
 msgstr "Tento systém je prihlásený k zaškrtnutým kanálom uvedeným nižšie, ak nejaké sú. Zablokované zaškrtávacie polia označujú kanály, ku ktorým nie je možné sa ručne prihlásiť alebo odhlásiť."
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:640
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:641
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:719
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:720
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:642
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:643
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:721
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:722
 msgid "No child channels available."
 msgstr "Nie sú k dispozícii žiadne kanály potomkov."
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:673
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:675
 msgid "Confirm Software Channel Change"
 msgstr "Potvrďte zmenu softvérového kanála"
 
@@ -8034,89 +8163,79 @@ msgstr "Chyba oprávnenia, znovu načítajte stránku alebo sa skúste znova odh
 msgid "Resource not found."
 msgstr "Zdroj sa nenašiel."
 
-#~ msgid "No hub is currently configured for this server. "
-#~ msgstr "Pre tento server nie je v súčasnosti nakonfigurovaný žiadny hub. "
+#: ../html/src/utils/network.ts:106
+msgid "HTTP Error code "
+msgstr "Kód chyby HTTP "
 
-#~ msgid "Edit "
-#~ msgstr "Upraviť "
+#~ msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
+#~ msgstr "Akcia bola úspešne pridaná do reťazca akcií <link>\"{name}\"</link>."
 
-#~ msgid " channels sync failed"
-#~ msgstr " synchronizácia kanálov zlyhala"
+#~ msgid "Multiple Group formulas detected. Only one formula for \"{name}\" can be used on each system!"
+#~ msgstr "Bolo zistené viacnásobné skupinové vzorce. V každom systéme je možné použiť iba jeden vzorec pre \"{name}\"!"
 
-#~ msgid " channels sync in progress"
-#~ msgstr " prebieha synchronizácia kanálov"
+#~ msgid "No attestation report available. Schedule an execution to create one."
+#~ msgstr "K dispozícii nie je žiadna atestačná správa. Naplánujte vykonanie, aby ste ho vytvorili."
 
-#~ msgid " channels synced"
-#~ msgstr " kanály synchronizované"
+#~ msgid ""
+#~ "{total, plural,\n"
+#~ "            one {<dropdown></dropdown> of # page}\n"
+#~ "            other {<dropdown></dropdown> of # pages}\n"
+#~ "        }"
+#~ msgstr ""
+#~ "{total, plural,\n"
+#~ "            one {<dropdown></dropdown> z # strany}\n"
+#~ "            other {<dropdown></dropdown> z # strán}\n"
+#~ "        }"
 
-#~ msgid "The client is affected by a vulnerability and we have a patch for it,"
-#~ msgstr "Klient je ohrozený zraniteľnosťou a máme na ňu opravu,"
+#~ msgid "e.g. \"0 15 2 ? * 7\""
+#~ msgstr "napr. \"0 15 2 ? * 7\""
 
-#~ msgid "The client is affected by a vulnerability for which a patch has been released,"
-#~ msgstr "Klient je ovplyvnený zraniteľnosťou, pre ktorú bola vydaná oprava,"
+#~ msgid ""
+#~ "Always use plural forms for numbers: {fooCount, plural,\n"
+#~ "            one {only one item}\n"
+#~ "            other {{fooCount} items}\n"
+#~ "          }."
+#~ msgstr ""
+#~ "Vždy používajte množné číslo pre čísla: {fooCount, plural,\n"
+#~ "            one {len jedna položka}\n"
+#~ "            other {{fooCount} položky}\n"
+#~ "          }."
 
-#~ msgid "Edit SCAP Content"
-#~ msgstr "Upraviť obsah SCAP"
+#~ msgid "No hub is currently configured for this server. Refresh this page after configuring this server as a peripheral, to see the hub details"
+#~ msgstr "Pre tento server nie je v súčasnosti nakonfigurovaný žiadny hub. Obnovte túto stránku po nakonfigurovaní tohto servera ako periférie, aby ste videli podrobnosti hubu"
 
-#~ msgid "Edit Tailoring File"
-#~ msgstr "Upraviť súbor prispôsobenia"
+#~ msgid "The following channel installations for \"{product}\" failed. Please check log files."
+#~ msgstr "Nasledujúce inštalácie kanálov pre \"{product}\" zlyhali. Skontrolujte, prosím, súbory záznamov."
 
-#~ msgid "Replace File (optional)"
-#~ msgstr "Nahradiť súbor (voliteľné)"
+#~ msgid "The client is affected by a vulnerability and we have a patch for it, but the channel(s) offering the patch are not assigned to the client."
+#~ msgstr "Klient je ohrozený zraniteľnosťou a máme na ňu opravu, ale kanál(y) ponúkajúce opravu nie sú priradené klientovi."
 
-#~ msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was "
-#~ msgstr "Ak ste použili záložku, stránka sa mohla presunúť na iné miesto, odkedy bola záložka "
+#~ msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch requires migrating the product to a newer version."
+#~ msgstr "Klient je ohrozený zraniteľnosťou a máme na ňu opravu, ale aplikácia opravy vyžaduje migráciu produktu na novšiu verziu."
 
-#~ msgid "Edit Image Profile: '"
-#~ msgstr "Upraviť profil obrazu: '"
+#~ msgid "The client is affected by a vulnerability for which a patch has been released, but the patch can't be found in the relevant channels."
+#~ msgstr "Klient je ovplyvnený zraniteľnosťou, pre ktorú bola vydaná oprava, ale oprava sa nedá nájsť v príslušných kanáloch."
 
-#~ msgid "Edit Image Store: '"
-#~ msgstr "Upraviť úložisko obrazov: '"
+#~ msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch will only update some of the vulnerable packages."
+#~ msgstr "Klient je ohrozený zraniteľnosťou a máme na ňu opravu, ale aplikovanie opravy aktualizuje len niektoré zo zraniteľných balíkov."
 
-#~ msgid " is queued"
-#~ msgstr " je zaradený"
+#~ msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was created. Use the top (or left) navigation bars to find the page you are looking for, and if you find the document be sure to update your bookmark."
+#~ msgstr "Ak ste použili záložku, od vytvorenia záložky sa stránka mohla presunúť na iné miesto. Pomocou horných (alebo ľavých) navigačných panelov nájdite stránku, ktorú hľadáte, a ak dokument nájdete, nezabudnite aktualizovať svoju záložku."
 
-#~ msgid " in progress"
-#~ msgstr " prebieha"
+#~ msgid "Instance Details for \"{name}\""
+#~ msgstr "Podrobnosti inštancie pre \"{name}\""
 
-#~ msgid " is successful"
-#~ msgstr " je úspešné"
+#~ msgid "Url \"{url}\" is invalid"
+#~ msgstr "Url \"{url}\" je neplatné"
 
-#~ msgid " has failed"
-#~ msgstr " zlyhalo"
+#~ msgid "Playbook \"{name}\""
+#~ msgstr "Scenár '{name}'"
 
-#~ msgid " Status"
-#~ msgstr " Stav"
+#~ msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. These packages are only meant to address a specific open issue. Please follow the instructions from customer support before proceeding with the installation."
+#~ msgstr "Na inštaláciu v tomto systéme sú k dispozícii nasledujúce Program Temporary Fixes (PTFs). Tieto balíky sú určené iba na riešenie konkrétneho otvoreného problému. Pred pokračovaním v inštalácii postupujte podľa pokynov zákazníckej podpory."
 
-#~ msgid "schedule"
-#~ msgstr "plán"
-
-#~ msgid "successfully"
-#~ msgstr "úspešne"
-
-#~ msgid "Error when deleting the "
-#~ msgstr "Chyba pri vymazávaní "
-
-#~ msgid "e.g., "
-#~ msgstr "napr. "
-
-#~ msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. "
-#~ msgstr "Na inštaláciu v tomto systéme sú k dispozícii nasledujúce Program Temporary Fixes (PTFs). "
-
-#~ msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. "
-#~ msgstr "V tomto systéme sú v súčasnosti nainštalované nasledujúce Program Temporary Fixes (PTFs). "
-
-#~ msgid "${defaultChannelName}"
-#~ msgstr "${defaultChannelName}"
-
-#~ msgid "${this.getDefaultBase().name}"
-#~ msgstr "${this.getDefaultBase().name}"
-
-#~ msgid " (No system to disable)"
-#~ msgstr " (Žiaden systém na zakázanie)"
-
-#~ msgid "HTTP Error code "
-#~ msgstr "Kód chyby HTTP "
+#~ msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. These PTFs may be scheduled for removal by selecting them and clicking \"Remove PTF\" below. Please note that removing any non-obsolete PTF will result in the installation of the most recent versions of the packages that are part of the PTF."
+#~ msgstr "V tomto systéme sú v súčasnosti nainštalované nasledujúce Program Temporary Fixes (PTFs). Tieto PTF možno naplánovať na odstránenie tak, že ich vyberiete a kliknete na \"Odstrániť PTF\" nižšie. Vezmite, prosím, na vedomie, že odstránenie akéhokoľvek nezastaraného PTF bude mať za následok inštaláciu najnovších verzií balíkov, ktoré sú súčasťou PTF."
 
 #~ msgid "Paste a PEM certificate"
 #~ msgstr "Vložiť certifikát PEM"

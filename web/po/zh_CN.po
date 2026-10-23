@@ -3,12 +3,16 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
+#: ../html/src/components/input/range/Range.tsx:52
+#: ../html/src/components/input/range/Range.tsx:53
+#: ../html/src/components/input/range/Range.tsx:65
+#: ../html/src/components/input/range/Range.tsx:66
 #: ../html/src/core/intl/index.test.tsx:11
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-02 11:40+0200\n"
+"POT-Creation-Date: 2026-10-23 15:51+0200\n"
 "PO-Revision-Date: 2026-08-12 12:15+0000\n"
 "Last-Translator: Grace Yu <grace.yu@excel-gits.com>\n"
 "Language-Team: Chinese (China) <https://l10n.opensuse.org/projects/uyuni/web-5-2/zh_CN/>\n"
@@ -19,71 +23,61 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 2026.8.1\n"
 
-#: ../html/javascript/spacewalk-essentials.js:416
+#: ../html/javascript/spacewalk-essentials.js:425
 msgid "remaining"
 msgstr "剩余"
 
-#: ../html/javascript/spacewalk-essentials.js:435
+#: ../html/javascript/spacewalk-essentials.js:444
 msgid "The browser Internet Explorer is not supported. Try using Firefox, Chrome or Edge"
 msgstr "不支持 Internet Explorer 浏览器。请尝试使用 Firefox、Chrome 或 Edge"
 
-#: ../html/src/components/CoCoScansList.tsx:78
-#: ../html/src/components/package/PackageListActionScheduler.tsx:84
-#: ../html/src/components/product-migration/utils.tsx:95
-#: ../html/src/manager/appstreams/appstreams.tsx:61
-#: ../html/src/manager/state/highstate.tsx:63
-#: ../html/src/manager/systems/appstreams/ssm-appstreams-configure.tsx:60
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:71
-msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
-msgstr "操作已成功添加到操作链 <link>\"{name}\"</link>。"
-
-#: ../html/src/components/CoCoScansList.tsx:85
-#: ../html/src/components/package/PackageListActionScheduler.tsx:91
+#: ../html/src/components/CoCoScansList.tsx:87
+#: ../html/src/components/package/PackageListActionScheduler.tsx:94
 #: ../html/src/components/product-migration/utils.tsx:102
 #: ../html/src/manager/minion/details/support-data.tsx:78
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:78
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:80
 msgid "The action has been <link>scheduled</link>."
 msgstr "操作已<link>安排</link>。"
 
-#: ../html/src/components/CoCoScansList.tsx:100
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:90
+#: ../html/src/components/CoCoScansList.tsx:102
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:92
 msgid "Unable to schedule action. Please check the server logs for detailed information."
 msgstr "无法安排操作执行时间。请查看服务器日志了解详细信息。"
 
-#: ../html/src/components/CoCoScansList.tsx:132
+#: ../html/src/components/CoCoScansList.tsx:134
 msgid "Confirm Attestation Execution"
 msgstr "确认认证执行"
 
-#: ../html/src/components/CoCoScansList.tsx:140
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:162
+#: ../html/src/components/CoCoScansList.tsx:142
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:164
 #: ../html/src/manager/admin/hub/hub-details.tsx:45
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:40
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:60
 #: ../html/src/manager/maintenance/ssm/schedule-picker.tsx:126
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:157
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:159
 #: ../html/src/manager/minion/details/support-data.tsx:145
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:250
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:112
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:274
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:116
 msgid "Schedule"
 msgstr "日程安排"
 
-#: ../html/src/components/CoCoScansList.tsx:147
-#: ../html/src/components/CoCoScansList.tsx:200
-#: ../html/src/components/package/PackageListActionScheduler.tsx:191
+#: ../html/src/components/CoCoScansList.tsx:149
+#: ../html/src/components/CoCoScansList.tsx:204
+#: ../html/src/components/package/PackageListActionScheduler.tsx:194
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:43
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:260
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:284
 msgid "Back to list"
 msgstr "返回列表"
 
-#: ../html/src/components/CoCoScansList.tsx:163
+#: ../html/src/components/CoCoScansList.tsx:167
 msgid "Confidential Computing Attestations"
 msgstr "机密计算认证"
 
-#: ../html/src/components/CoCoScansList.tsx:173
+#: ../html/src/components/CoCoScansList.tsx:177
 msgid "Schedule Attestation"
 msgstr "安排认证"
 
-#: ../html/src/components/CoCoScansList.tsx:195
+#: ../html/src/components/CoCoScansList.tsx:199
 msgid "Attestation Report details"
 msgstr "认证报告细节"
 
@@ -94,10 +88,6 @@ msgstr "无扫描记录"
 #: ../html/src/components/FormulaForm.tsx:24
 msgid "Formula saved. Applying the highstate is not needed for this formula."
 msgstr "公式已保存。无需对此公式应用 highstate。"
-
-#: ../html/src/components/FormulaForm.tsx:136
-msgid "Multiple Group formulas detected. Only one formula for \"{name}\" can be used on each system!"
-msgstr "检测到多个组公式。每个系统上仅可使用 \"{name}\" 的一个公式！"
 
 #: ../html/src/components/FormulaForm.tsx:167
 msgid "Please input required fields: {fields}"
@@ -127,142 +117,154 @@ msgstr "未命名"
 msgid "Search by formula's group name"
 msgstr "按公式的组名称搜索"
 
-#: ../html/src/components/action-schedule.tsx:49
+#: ../html/src/components/action-schedule.test.tsx:71
+#: ../html/src/components/action-schedule.tsx:318
+msgid "Comment / Reason:"
+msgstr ""
+
+#: ../html/src/components/action-schedule.tsx:51
 msgid "new action chain"
 msgstr "新操作链"
 
-#: ../html/src/components/action-schedule.tsx:210
+#: ../html/src/components/action-schedule.tsx:212
 msgid "There are multiple maintenance schedules for selected systems. Make sure that systems in the set use at most 1 maintenance schedule if you want to schedule by date or maintenance window."
 msgstr "选定的系统有多个维护日程安排。如果您想要按日期或维护时段安排日程，请确保集内的系统最多使用 1 个维护日程安排。"
 
-#: ../html/src/components/action-schedule.tsx:217
+#: ../html/src/components/action-schedule.tsx:219
 msgid "No upcoming maintenance windows"
 msgstr "没有即将到来的维护时段"
 
-#: ../html/src/components/action-schedule.tsx:262
+#: ../html/src/components/action-schedule.tsx:264
 msgid "Earliest:"
 msgstr "最早："
 
-#: ../html/src/components/action-schedule.tsx:262
+#: ../html/src/components/action-schedule.tsx:264
 msgid "Maintenance Window:"
 msgstr "维护时段："
 
-#: ../html/src/components/action-schedule.tsx:292
+#: ../html/src/components/action-schedule.tsx:294
 msgid "Add to:"
 msgstr "添加到："
 
-#: ../html/src/components/action-schedule.tsx:310
+#: ../html/src/components/action-schedule.tsx:326
+#, fuzzy
+#| msgid "e.g. 12345"
+msgid "e.g. Ticket #12345"
+msgstr "示例：12345"
+
+#: ../html/src/components/action-schedule.tsx:338
 msgid "Loading the scheduler..."
 msgstr "正在加载日程安排程序..."
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:147
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:149
 msgid "SCAP scan has been "
 msgstr "SCAP 扫描已 "
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:148
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:311
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:150
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:317
+#: ../html/src/manager/systems/details/snapshots.tsx:88
 msgid "scheduled."
 msgstr "已安排。"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:171
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:173
 msgid "Schedule New XCCDF Scan"
 msgstr "安排新的 XCCDF 扫描"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:180
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:182
 #: ../html/src/components/policies-picker.tsx:117
 msgid "SCAP Policy"
 msgstr "SCAP 策略"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:184
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:186
 msgid "No Policy Selected"
 msgstr "未选择任何策略"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:194
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:196
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:175
 #: ../html/src/manager/audit/scap/list-scap-content.tsx:111
 msgid "SCAP Content"
 msgstr "SCAP 内容"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:198
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:200
 msgid "SCAP Content is required."
 msgstr "必须提供 SCAP 内容。"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:227
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:229
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:196
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:325
 msgid "XCCDF Profile"
 msgstr "XCCDF 配置文件"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:231
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:233
 msgid "XCCDF Profile is required."
 msgstr "必须提供 XCCDF 配置文件。"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:238
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:240
 msgid "Select XCCDF profile..."
 msgstr "选择 XCCDF 配置文件…"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:253
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:255
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:212
 msgid "Tailoring File"
 msgstr "剪裁文件"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:257
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:259
 msgid "Select Tailoring file..."
 msgstr "选择剪裁文件…"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:276
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:278
 msgid "Profile from Tailoring File"
 msgstr "取自剪裁文件的配置文件"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:281
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:283
 msgid "Select profile..."
 msgstr "选择配置文件…"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:292
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:294
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:248
 msgid "Advanced Arguments"
 msgstr "高级参数"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:296
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:298
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:252
 msgid "e.g: --rule <rule_id> --remediate"
 msgstr "例如：--rule <rule_id> --remediate"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:297
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:299
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:253
 msgid "Additional command-line arguments for oscap"
 msgstr "oscap 的其他命令行参数"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:302
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:304
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:258
 msgid "OVAL Files"
 msgstr "OVAL 文件"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:306
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:308
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:262
 msgid "e.g: /usr/share/xml/scap/suse-sles15-cve.xml"
 msgstr "例如：/usr/share/xml/scap/suse-sles15-cve.xml"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:307
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:309
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:263
 msgid "Comma-separated list of OVAL files"
 msgstr "以逗号分隔的 OVAL 文件列表"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:310
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:312
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:266
 msgid "Note: Paths to local OVAL definitions on target system (comma separated)"
 msgstr "注意：目标系统上本地 OVAL 定义的路径（以逗号分隔）"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:316
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:318
 msgid "Fetch Remote Content"
 msgstr "提取远程内容"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:332
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:334
 msgid "This requires internet and a lot of memory, make sure this minion has enough memory available!"
 msgstr "这需要连接互联网并占用大量内存，请确保此受控端有充足的可用内存！"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:357
-#: ../html/src/manager/state/highstate.tsx:142
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:361
+#: ../html/src/manager/state/highstate.tsx:144
 msgid "Create Recurring"
 msgstr "创建重复性"
 
@@ -296,7 +298,7 @@ msgstr "姓氏"
 #: ../html/src/manager/content-management/list-filters/list-filters.tsx:198
 #: ../html/src/manager/content-management/list-projects/list-projects.tsx:97
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:139
-#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:28
+#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:26
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-form.tsx:21
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-view.tsx:37
 #: ../html/src/manager/images/image-view.tsx:701
@@ -312,10 +314,6 @@ msgstr "名称"
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:32
 msgid "Attestations"
 msgstr "认证"
-
-#: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:41
-msgid "No attestation report available. Schedule an execution to create one."
-msgstr "无可用认证报告。请安排执行以创建报告。"
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:48
 msgid "Attestation"
@@ -338,7 +336,7 @@ msgstr "认证 #{identifier} 于 {date} {time} 执行"
 #: ../html/src/manager/systems/all-list.tsx:94
 #: ../html/src/manager/systems/list-filter.tsx:43
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:78
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:770
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:774
 msgid "System"
 msgstr "系统"
 
@@ -360,7 +358,7 @@ msgstr "上次修改时间"
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:97
 #: ../html/src/manager/admin/list-payg/list-payg.tsx:84
-#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:18
+#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:16
 #: ../html/src/manager/admin/task-engine-status/taskotop.tsx:231
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:391
 #: ../html/src/manager/audit/scap/scap-policy-details.tsx:259
@@ -368,8 +366,8 @@ msgstr "上次修改时间"
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:57
 #: ../html/src/manager/images/image-view-runtime.tsx:138
 #: ../html/src/manager/images/image-view.tsx:729
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:165
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:780
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:171
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:784
 #: ../html/src/manager/systems/virtual-list.tsx:93
 msgid "Status"
 msgstr "状态"
@@ -410,7 +408,7 @@ msgstr "操作"
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:52
 #: ../html/src/manager/recurring/recurring-actions-list.tsx:205
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:386
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:163
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:169
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:77
 msgid "Details"
 msgstr "细节"
@@ -554,7 +552,7 @@ msgstr "选择日程安排"
 #: ../html/src/manager/minion/ansible/edit-ansible-path.tsx:15
 #: ../html/src/manager/minion/ansible/edit-ansible-vars-modal.tsx:98
 #: ../html/src/manager/minion/ansible/new-ansible-path.tsx:33
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:172
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:174
 #: ../html/src/manager/minion/packages/package-states.tsx:193
 msgid "Save"
 msgstr "保存"
@@ -575,7 +573,7 @@ msgstr "不适用"
 msgid "Create {label}"
 msgstr "创建 {label}"
 
-#: ../html/src/components/config-channels.tsx:38
+#: ../html/src/components/config-channels.tsx:39
 msgid "Configuration Channels"
 msgstr "配置通道"
 
@@ -617,7 +615,7 @@ msgstr "您确定要{action}选定的 {name} 吗？（已选择 {count} 个 {nam
 #: ../html/src/components/steps-progress-bar.tsx:62
 #: ../html/src/manager/admin/access-control/access-group-tab-container.tsx:48
 #: ../html/src/manager/admin/setup/proxy/proxy.tsx:56
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:62
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:64
 #: ../html/src/manager/content-management/list-filters/filter-edit.tsx:205
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:127
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:106
@@ -715,7 +713,7 @@ msgstr "复选框"
 #: ../html/src/components/formik/Form.example.tsx:39
 #: ../html/src/components/hub/RegisterPeripheralForm.tsx:181
 #: ../html/src/components/input/password/Password.example.tsx:23
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:77
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:75
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:25
 #: ../html/src/manager/admin/setup/proxy/proxy.tsx:74
 #: ../html/src/manager/images/image-store-edit.tsx:180
@@ -941,7 +939,7 @@ msgid "Sync"
 msgstr "同步"
 
 #: ../html/src/components/hub/ChannelSelectorTable.tsx:134
-#: ../html/src/components/states-picker.tsx:501
+#: ../html/src/components/states-picker.tsx:522
 msgid "Channel Name"
 msgstr "通道名称"
 
@@ -1053,12 +1051,12 @@ msgid "There are no ISSv1 slaves to migrate."
 msgstr "没有需要迁移的 ISSv1 从属服务器。"
 
 #: ../html/src/components/hub/MigrateSlavesForm.tsx:209
-#: ../html/src/components/states-picker.tsx:408
+#: ../html/src/components/states-picker.tsx:415
 #: ../html/src/manager/maintenance/details/maintenance-windows-details.tsx:28
 #: ../html/src/manager/maintenance/details/maintenance-windows-details.tsx:30
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:52
 #: ../html/src/manager/minion/ansible/ansible-var-yaml-editor.tsx:269
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:149
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:151
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:235
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:237
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:105
@@ -1268,7 +1266,7 @@ msgstr "注册"
 #: ../html/src/manager/images/image-import.tsx:313
 #: ../html/src/manager/images/image-profile-edit.tsx:485
 #: ../html/src/manager/images/image-store-edit.tsx:201
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:442
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:443
 #: ../html/src/manager/proxy/container-config.tsx:384
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:416
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:178
@@ -1411,10 +1409,10 @@ msgstr "按名称过滤"
 #: ../html/src/components/hub/SyncOrgsToPeripheralChannels.tsx:234
 #: ../html/src/components/hub/SyncOrgsToPeripheralChannels.tsx:270
 #: ../html/src/manager/audit/scap/list-tailoring-files.tsx:120
-#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:38
+#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:36
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:39
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-form.tsx:27
-#: ../html/src/manager/images/image-build.tsx:283
+#: ../html/src/manager/images/image-build.tsx:293
 #: ../html/src/manager/images/image-profile-edit.tsx:530
 #: ../html/src/manager/images/image-profiles.tsx:177
 #: ../html/src/manager/images/image-store-edit.tsx:256
@@ -1456,15 +1454,15 @@ msgid "You are about to make the following changes:"
 msgstr "您即将做出以下更改："
 
 #: ../html/src/components/hub/SyncOrgsToPeripheralChannels.tsx:302
-#: ../html/src/components/package/PackageListActionScheduler.tsx:182
-#: ../html/src/components/states-picker.tsx:410
-#: ../html/src/components/states-picker.tsx:612
+#: ../html/src/components/package/PackageListActionScheduler.tsx:185
+#: ../html/src/components/states-picker.tsx:417
+#: ../html/src/components/states-picker.tsx:633
 #: ../html/src/manager/admin/setup/products/products.tsx:1163
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:66
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:68
 #: ../html/src/manager/maintenance/edit/calendar-edit.tsx:198
 #: ../html/src/manager/maintenance/shared/cancel-actions-dialog.tsx:14
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1134
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:688
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1149
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:690
 msgid "Confirm"
 msgstr "确认"
 
@@ -1507,22 +1505,22 @@ msgid "Valid"
 msgstr "有效"
 
 #: ../html/src/components/hub/TokenTable.tsx:77
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:90
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:96
 #: ../html/src/manager/audit/scap/scap-policy-details.tsx:176
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:120
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:124
 #: ../html/src/manager/systems/coco/ssm-settings.tsx:66
 #: ../html/src/manager/systems/list-filter.tsx:38
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:126
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:132
 msgid "Yes"
 msgstr "是"
 
 #: ../html/src/components/hub/TokenTable.tsx:77
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:90
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:96
 #: ../html/src/manager/audit/scap/scap-policy-details.tsx:176
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:120
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:124
 #: ../html/src/manager/systems/coco/ssm-settings.tsx:66
 #: ../html/src/manager/systems/list-filter.tsx:39
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:126
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:132
 msgid "No"
 msgstr "否"
 
@@ -1708,8 +1706,8 @@ msgstr "无选项"
 #: ../html/src/manager/minion/ansible/ansible-path-content.tsx:76
 #: ../html/src/manager/minion/ptf/ptf-overview.renderer.tsx:56
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:104
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:645
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:646
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:647
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:648
 msgid "Loading..."
 msgstr "正在加载..."
 
@@ -1769,22 +1767,22 @@ msgstr "确认删除"
 msgid "Paste the data"
 msgstr "粘贴新值"
 
-#: ../html/src/components/package/PackageListActionScheduler.tsx:105
+#: ../html/src/components/package/PackageListActionScheduler.tsx:108
 msgid "Unable to clear selection"
 msgstr "无法清除选择"
 
-#: ../html/src/components/package/PackageListActionScheduler.tsx:109
+#: ../html/src/components/package/PackageListActionScheduler.tsx:112
 msgid "Unable to perform action."
 msgstr "无法执行操作。"
 
-#: ../html/src/components/package/PackageListActionScheduler.tsx:210
-#: ../html/src/components/package/PackageListActionScheduler.tsx:243
+#: ../html/src/components/package/PackageListActionScheduler.tsx:213
+#: ../html/src/components/package/PackageListActionScheduler.tsx:248
 #: ../html/src/manager/packages/list.tsx:144
 msgid "Filter by package name"
 msgstr "按软件包名称过滤"
 
-#: ../html/src/components/package/PackageListActionScheduler.tsx:216
-#: ../html/src/components/package/PackageListActionScheduler.tsx:248
+#: ../html/src/components/package/PackageListActionScheduler.tsx:219
+#: ../html/src/components/package/PackageListActionScheduler.tsx:253
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:158
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:167
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:177
@@ -1798,18 +1796,6 @@ msgstr "软件包名称"
 #: ../html/src/components/pagination.tsx:109
 msgid "Items {from} - {to} of {total}"
 msgstr "第 {from} - {to} 项，共 {total} 项"
-
-#: ../html/src/components/pagination.tsx:139
-msgid ""
-"{total, plural,\n"
-"            one {<dropdown></dropdown> of # page}\n"
-"            other {<dropdown></dropdown> of # pages}\n"
-"        }"
-msgstr ""
-"{total, plural,\n"
-"            one {第 <dropdown></dropdown> 页，共 # 页}\n"
-"            other {第 <dropdown></dropdown> 页，共 # 页}\n"
-"        }"
 
 #: ../html/src/components/picker/recurring-event-picker.tsx:56
 msgid "Sunday"
@@ -1875,10 +1861,6 @@ msgstr "天数限制为 28，使所有月份都可使用重复性日程安排"
 msgid "Custom Quartz format:"
 msgstr "自定义 Quartz 格式："
 
-#: ../html/src/components/picker/recurring-event-picker.tsx:491
-msgid "e.g. \"0 15 2 ? * 7\""
-msgstr "例如 \"0 15 2 ? * 7\""
-
 #: ../html/src/components/picker/recurring-event-picker.tsx:510
 msgid "Select a Schedule"
 msgstr "选择日程安排"
@@ -1888,7 +1870,7 @@ msgid "Policy assignment has been saved."
 msgstr "策略分配已保存。"
 
 #: ../html/src/components/policies-picker.tsx:94
-#: ../html/src/components/states-picker.tsx:197
+#: ../html/src/components/states-picker.tsx:200
 msgid "An error occurred on save."
 msgstr "保存时出错。"
 
@@ -1901,7 +1883,7 @@ msgid "Search in SCAP policies"
 msgstr "在 SCAP 策略中搜索"
 
 #: ../html/src/components/policies-picker.tsx:165
-#: ../html/src/components/states-picker.tsx:470
+#: ../html/src/components/states-picker.tsx:491
 #: ../html/src/components/table/SearchField.tsx:66
 #: ../html/src/manager/header/search/search.tsx:80
 #: ../html/src/manager/header/search/search.tsx:89
@@ -1921,7 +1903,7 @@ msgid "Data Stream"
 msgstr "数据流"
 
 #: ../html/src/components/policies-picker.tsx:177
-#: ../html/src/components/states-picker.tsx:503
+#: ../html/src/components/states-picker.tsx:524
 #: ../html/src/manager/admin/access-control/access-group-details.tsx:120
 #: ../html/src/manager/admin/access-control/access-group-list.tsx:111
 #: ../html/src/manager/admin/access-control/access-group-permissions.tsx:373
@@ -1929,7 +1911,7 @@ msgstr "数据流"
 #: ../html/src/manager/admin/create-payg/create-payg.tsx:45
 #: ../html/src/manager/admin/list-payg/list-payg.tsx:78
 #: ../html/src/manager/admin/payg-shared/info/payg-info-form.tsx:21
-#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:14
+#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:12
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:105
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:172
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:109
@@ -1937,17 +1919,18 @@ msgstr "数据流"
 #: ../html/src/manager/audit/subscription-matching/subscription-matching-pins.tsx:371
 #: ../html/src/manager/audit/subscription-matching/subscription-matching-subscriptions.tsx:80
 #: ../html/src/manager/content-management/list-projects/list-projects.tsx:107
-#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:45
+#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:43
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:43
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-form.tsx:34
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-view.tsx:45
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:301
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:329
+#: ../html/src/manager/systems/details/snapshots.tsx:163
 msgid "Description"
 msgstr "说明"
 
 #: ../html/src/components/policies-picker.tsx:178
-#: ../html/src/components/states-picker.tsx:504
+#: ../html/src/components/states-picker.tsx:525
 msgid "Assign"
 msgstr "指派"
 
@@ -1969,7 +1952,7 @@ msgid "Target child channels"
 msgstr "目标子通道"
 
 #: ../html/src/components/product-migration/MigrationChannelsSelectorForm.tsx:188
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:88
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:94
 msgid "Allow vendor change"
 msgstr "允许供应商变更"
 
@@ -1981,74 +1964,74 @@ msgstr "返回目标选择页"
 msgid "Schedule Migration"
 msgstr "安排迁移"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:44
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:50
 msgid "Please review your selection and confirm below to schedule the migration."
 msgstr "请检查您的选择并在下方确认，以安排迁移任务。"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:48
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:54
 #: ../html/src/manager/header/search/search.tsx:10
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:103
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:182
 msgid "Systems"
 msgstr "系统"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:63
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:69
 msgid "Product after migration"
 msgstr "迁移后的产品"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:69
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:75
 msgid "Channel subscriptions after migration"
 msgstr "迁移后的通道订阅"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:94
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:100
 msgid "Schedule action for no sooner than"
 msgstr "操作的最早执行时间"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:108
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:116
 msgid "Before Migrating to SLES 16 — Please ensure"
 msgstr "迁移到 SLES 16 前 — 请确认"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:110
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:118
 msgid "System is fully up to date"
 msgstr "系统已完全更新"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:111
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:119
 msgid "Sufficient disk space is available"
 msgstr "磁盘空间充足"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:114
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:122
 msgid "Ensure SSH key-based access is available for at least one user. If root login is required, create /etc/ssh/sshd_config.d/50-permit-root-login.conf with: PermitRootLogin yes"
 msgstr "至少有一位用户可通过 SSH 密钥方式访问。如果需要通过 root 帐户登录，请创建 /etc/ssh/sshd_config.d/50-permit-root-login.conf 文件，并写入配置：PermitRootLogin yes"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:117
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:125
 msgid "KVM guests are shut down (if applicable)"
 msgstr "KVM Guest 已关闭（如有）"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:118
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:126
 msgid "Network configuration will be migrated from wicked to NetworkManager"
 msgstr "网络配置将从 wicked 迁移到 NetworkManager"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:119
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:127
 msgid "AppArmor profiles will be migrated to SELinux"
 msgstr "AppArmor 配置文件将迁移到 SELinux"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:127
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:135
 msgid "In order to detect any possible problems it is recommended to always do a Dry Run before scheduling the actual Product Migration."
 msgstr "为排查潜在问题，建议始终在安排实际的产品迁移之前进行试运行。"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:138
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:146
 msgid "Back to channel selection"
 msgstr "返回通道选择页"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:145
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:153
 msgid "Dry run"
 msgstr "试运行"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:148
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:156
 msgid "Dry run is not available for this migration"
 msgstr "此迁移不支持试运行模式"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:153
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:161
 #: ../html/src/manager/admin/hub/peripherals.tsx:37
 msgid "Migrate"
 msgstr "迁移"
@@ -2096,7 +2079,7 @@ msgid "Normal Configuration Channel"
 msgstr "常规配置通道"
 
 #: ../html/src/components/ranking-table.tsx:44
-#: ../html/src/components/table/TableDataHandler.tsx:470
+#: ../html/src/components/table/TableDataHandler.tsx:471
 msgid "There are no entries to show."
 msgstr "没有可显示的项。"
 
@@ -2108,101 +2091,108 @@ msgstr "配置通道：{name}"
 msgid "Edit Configuration Channel"
 msgstr "编辑配置通道"
 
-#: ../html/src/components/states-picker.tsx:109
+#: ../html/src/components/states-picker.tsx:111
 msgid "There are unsaved changes. Do you want to proceed?"
 msgstr "有更改未保存。您要继续吗？"
 
-#: ../html/src/components/states-picker.tsx:125
+#: ../html/src/components/states-picker.tsx:128
 msgid "State configuration must not be empty"
 msgstr "状态配置不能为空"
 
-#: ../html/src/components/states-picker.tsx:139
+#: ../html/src/components/states-picker.tsx:142
 msgid "Reboot state will be put last."
 msgstr "重引导状态将置于最后。"
 
-#: ../html/src/components/states-picker.tsx:148
+#: ../html/src/components/states-picker.tsx:151
 msgid "'Reboot system' and 'Reboot system if needed' states cannot be used together."
 msgstr "“重引导系统”和“根据需要重引导系统”状态不能一起使用。"
 
-#: ../html/src/components/states-picker.tsx:175
+#: ../html/src/components/states-picker.tsx:178
 msgid "State assignments have been saved."
 msgstr "已保存状态指派。"
 
-#: ../html/src/components/states-picker.tsx:341
+#: ../html/src/components/states-picker.tsx:344
 msgid "No states assigned. Use search to find and assign states."
 msgstr "未指派状态。请使用搜索来查找并指派状态。"
 
-#: ../html/src/components/states-picker.tsx:418
+#: ../html/src/components/states-picker.tsx:425
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:184
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:193
 msgid "Save Changes"
 msgstr "保存更改"
 
-#: ../html/src/components/states-picker.tsx:438
+#: ../html/src/components/states-picker.tsx:445
 msgid "Reorder"
 msgstr "重新排序"
 
-#: ../html/src/components/states-picker.tsx:464
+#: ../html/src/components/states-picker.tsx:468
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:265
+#, fuzzy
+#| msgid "Registration date:"
+msgid "Use transactional update"
+msgstr "注册日期："
+
+#: ../html/src/components/states-picker.tsx:485
 msgid "Search in states"
 msgstr "在状态中搜索"
 
-#: ../html/src/components/states-picker.tsx:464
+#: ../html/src/components/states-picker.tsx:485
 msgid "Search in configuration channels"
 msgstr "在配置通道中搜索"
 
-#: ../html/src/components/states-picker.tsx:480
+#: ../html/src/components/states-picker.tsx:501
 msgid "Edit State Ranks"
 msgstr "编辑状态排名"
 
-#: ../html/src/components/states-picker.tsx:480
+#: ../html/src/components/states-picker.tsx:501
 msgid "Edit Channel Ranks"
 msgstr "编辑通道排名"
 
-#: ../html/src/components/states-picker.tsx:484
+#: ../html/src/components/states-picker.tsx:505
 msgid "Edit the ranking of the states by dragging them. They are listed in order from highest to lowest rank. In other words, the bottom ones will be applied first."
 msgstr "可通过拖拽调整状态的排名。状态按排名从高到低的顺序列出，即下方的状态将优先应用。"
 
-#: ../html/src/components/states-picker.tsx:487
+#: ../html/src/components/states-picker.tsx:508
 msgid "Edit the ranking of the configuration channels by dragging them. They are listed in order from highest to lowest rank. Files from a particular channel will override files with the same filepath and name from channels below it. In other words, the bottom ones will be applied first."
 msgstr "可通过拖拽调整配置通道的排名。通道按排名从高到低的顺序列出。某一通道中的文件将覆盖其下方通道中文件路径和文件名相同的文件。即下方的通道将优先应用。"
 
-#: ../html/src/components/states-picker.tsx:493
+#: ../html/src/components/states-picker.tsx:514
 msgid "There are no states assigned."
 msgstr "未指派任何状态。"
 
-#: ../html/src/components/states-picker.tsx:501
+#: ../html/src/components/states-picker.tsx:522
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:284
 msgid "State Name"
 msgstr "状态名称"
 
-#: ../html/src/components/states-picker.tsx:502
+#: ../html/src/components/states-picker.tsx:523
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:297
 msgid "State Label"
 msgstr "状态标签"
 
-#: ../html/src/components/states-picker.tsx:502
+#: ../html/src/components/states-picker.tsx:523
 #: ../html/src/components/table/nested-data.example.tsx:56
 msgid "Channel Label"
 msgstr "通道标签"
 
-#: ../html/src/components/states-picker.tsx:565
+#: ../html/src/components/states-picker.tsx:586
 msgid "Select the systems to schedule for immediate state execution and confirm."
 msgstr "选择要安排为立即执行状态的系统并确认。"
 
-#: ../html/src/components/states-picker.tsx:576
+#: ../html/src/components/states-picker.tsx:597
 msgid "This table is empty"
 msgstr "此表为空"
 
-#: ../html/src/components/states-picker.tsx:583
-#: ../html/src/components/states-picker.tsx:624
+#: ../html/src/components/states-picker.tsx:604
+#: ../html/src/components/states-picker.tsx:645
 msgid "System Name"
 msgstr "系统名称"
 
-#: ../html/src/components/states-picker.tsx:603
+#: ../html/src/components/states-picker.tsx:624
 msgid "Execute States"
 msgstr "执行状态"
 
-#: ../html/src/components/states-picker.tsx:608
+#: ../html/src/components/states-picker.tsx:629
 msgid "Select Sytems"
 msgstr "选择系统"
 
@@ -2407,18 +2397,6 @@ msgstr "需要此通道"
 #: ../html/src/core/intl/index.example.tsx:7
 msgid "Please see <link>Format.JS docs</link> for the message syntax."
 msgstr "请参见 <link>Format.JS 文档</link>了解消息语法。"
-
-#: ../html/src/core/intl/index.example.tsx:23
-msgid ""
-"Always use plural forms for numbers: {fooCount, plural,\n"
-"            one {only one item}\n"
-"            other {{fooCount} items}\n"
-"          }."
-msgstr ""
-"数字表述统一使用复数形式：{fooCount, plural,\n"
-"            one {仅 1 项}\n"
-"            other {{fooCount} 项}\n"
-"          }。"
 
 #: ../html/src/core/intl/index.test.tsx:9
 msgid "foo"
@@ -2802,13 +2780,13 @@ msgid "Hub Details"
 msgstr "中心详情"
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:80
-msgid "No hub is currently configured for this server. Refresh this page after configuring this server as a peripheral, to see the hub details"
-msgstr "此服务器目前未配置 Hub。将此服务器配置为外设后，请刷新此页面以查看 Hub 详细信息"
+msgid "No hub is currently configured for this server. "
+msgstr "目前未为此服务器配置中心。 "
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:89
 #, fuzzy
 #| msgid "This server is currently registered as peripheral of hub {fqdn}. "
-msgid "This server is currently registered as peripheral of hub {fqdn}. This page shows the details of the hub server."
+msgid "This server is currently registered as peripheral of hub {fqdn}. "
 msgstr "此服务器目前注册为中心 {fqdn} 的外围。 "
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:108
@@ -2834,7 +2812,7 @@ msgstr "{fqdn} - 外围详细信息"
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:51
 #, fuzzy
 #| msgid "The server {fqdn} is currently registered as peripheral of this hub. "
-msgid "The server {fqdn} is currently registered as peripheral of this hub. This page shows the details of the peripheral server."
+msgid "The server {fqdn} is currently registered as peripheral of this hub. "
 msgstr "服务器 {fqdn} 目前注册为此中心的外围。 "
 
 #: ../html/src/manager/admin/hub/peripherals.tsx:24
@@ -2867,7 +2845,7 @@ msgid "Filter by any value"
 msgstr "按任意值过滤"
 
 #: ../html/src/manager/admin/list-payg/list-payg.tsx:68
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:52
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:50
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:13
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:484
 msgid "Host"
@@ -2968,42 +2946,47 @@ msgid "Edit Information"
 msgstr "编辑信息"
 
 #: ../html/src/manager/admin/payg-shared/info/payg-info-edit.tsx:51
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:85
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:83
 msgid "Editing properties.."
 msgstr "正在编辑属性..."
 
-#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:24
+#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:22
 msgid "Last Status Update"
 msgstr "上次状态更新"
+
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:50
+msgid "Edit "
+msgstr "编辑 "
 
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:65
 msgid "Editing ssh connection data.."
 msgstr "正在编辑 SSH 连接数据..."
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:44
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:42
 msgid "When editing the SSH connection all needed credentials must be re-provided."
 msgstr "编辑 SSH 连接时，必须重新提供所有需要的身份凭证。"
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:60
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:58
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:17
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:497
 msgid "SSH Port"
 msgstr "SSH 端口"
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:71
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:69
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:21
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:513
+#: ../html/src/manager/systems/details/snapshots.tsx:155
 msgid "User"
 msgstr "用户"
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:80
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:78
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:31
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:442
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:560
 msgid "SSH Private Key"
 msgstr "SSH 私用密钥"
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:102
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:100
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:37
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:454
 msgid "SSH Private Key Passphrase"
@@ -3066,10 +3049,6 @@ msgstr "以下产品安装失败。请检查日志文件。"
 msgid "Selected channels were scheduled successfully for syncing."
 msgstr "已成功安排同步选定的通道。"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:319
-msgid "The following channel installations for \"{product}\" failed. Please check log files."
-msgstr "\"{product}\" 的下列通道安装失败。请查看日志文件。"
-
 #: ../html/src/manager/admin/setup/products/products.tsx:350
 msgid "A refresh of the product data is currently running in the background. Please try again later."
 msgstr "当前正在后台运行产品数据刷新。请稍后重试。"
@@ -3124,6 +3103,18 @@ msgstr "通道"
 msgid "Recommended"
 msgstr "推荐"
 
+#: ../html/src/manager/admin/setup/products/products.tsx:854
+msgid " channels sync failed"
+msgstr " 通道同步失败"
+
+#: ../html/src/manager/admin/setup/products/products.tsx:862
+msgid " channels sync in progress"
+msgstr " 通道同步正在进行"
+
+#: ../html/src/manager/admin/setup/products/products.tsx:870
+msgid " channels synced"
+msgstr " 通道已同步"
+
 #: ../html/src/manager/admin/setup/products/products.tsx:894
 msgid "To enable this product, the parent product should be selected first"
 msgstr "要启用此产品，应先选择父产品"
@@ -3140,7 +3131,7 @@ msgstr "已镜像此产品。"
 #: ../html/src/manager/content-management/shared/components/panels/sources/channels/child-channel.tsx:78
 #: ../html/src/manager/systems/activation-key/child-channels.tsx:144
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:494
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:558
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:560
 msgid "recommended"
 msgstr "建议"
 
@@ -3371,15 +3362,15 @@ msgstr "<link>已安排</link>更新 AppStream 模块选择。"
 msgid "AppStreams"
 msgstr "AppStreams"
 
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:59
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:61
 msgid "Please review the changes below before scheduling an action to apply the changes."
 msgstr "请先查看下面的更改，然后再安排执行某个操作以应用这些更改。"
 
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:77
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:79
 msgid "Streams to be enabled:"
 msgstr "要启用的流："
 
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:88
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:90
 msgid "Streams to be disabled:"
 msgstr "要禁用的流："
 
@@ -3404,16 +3395,14 @@ msgid "Affected, patches available in channels which are not assigned"
 msgstr "受影响，通道中有可用补丁，但未指派"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:45
-msgid "The client is affected by a vulnerability and we have a patch for it, but the channel(s) offering the patch are not assigned to the client."
-msgstr "客户端存在漏洞且已有对应补丁，但提供该补丁的通道未分配给此客户端。"
+#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:53
+#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:89
+msgid "The client is affected by a vulnerability and we have a patch for it,"
+msgstr "该客户端受到某个漏洞的影响，我们已针对它提供了一个补丁，"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:51
 msgid "Affected, patches available in a Product Migration target"
 msgstr "受影响，产品迁移目标中有可用补丁"
-
-#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:53
-msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch requires migrating the product to a newer version."
-msgstr "客户端存在漏洞且已有对应补丁，但应用补丁需要将产品升级至更新版本。"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:59
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:60
@@ -3449,16 +3438,12 @@ msgid "Affected, patch is unavailable in relevant channels"
 msgstr "受影响，相关通道中未提供补丁"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:81
-msgid "The client is affected by a vulnerability for which a patch has been released, but the patch can't be found in the relevant channels."
-msgstr "客户端存在漏洞且对应补丁已发布，但在相关通道中未找到该补丁。"
+msgid "The client is affected by a vulnerability for which a patch has been released,"
+msgstr "该客户端受到某个漏洞的影响，已针对该漏洞发布补丁，"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:87
 msgid "Affected, partial patch available in assigned channel"
 msgstr "受影响，指派的通道中提供了局部补丁"
-
-#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:89
-msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch will only update some of the vulnerable packages."
-msgstr "客户端存在漏洞且已有对应补丁，但应用该补丁仅能更新部分存在漏洞的软件包。"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:95
 msgid "Unknown, CVE metadata not available"
@@ -3577,6 +3562,10 @@ msgstr "上载 SCAP 内容时发生错误。"
 msgid "An unexpected error occurred."
 msgstr "发生意外错误。"
 
+#: ../html/src/manager/audit/scap/create-scap-content.tsx:91
+msgid "Edit SCAP Content"
+msgstr "编辑 SCAP 内容"
+
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:108
 msgid "SCAP Datastream File"
 msgstr "SCAP 数据流文件"
@@ -3602,6 +3591,15 @@ msgstr "XCCDF 文件"
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:133
 msgid "Upload the XCCDF file (*-xccdf.xml)"
 msgstr "上载 XCCDF 文件 (*-xccdf.xml)"
+
+#: ../html/src/manager/audit/scap/create-scap-content.tsx:145
+#: ../html/src/manager/audit/scap/create-scap-policy.tsx:313
+#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:139
+#: ../html/src/manager/images/image-profile-edit.tsx:495
+#: ../html/src/manager/images/image-store-edit.tsx:212
+#: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:199
+msgid "Update"
+msgstr "更新"
 
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:125
 msgid "SCAP Content is required"
@@ -3640,20 +3638,21 @@ msgstr "这需要连接互联网并占用大量内存。在应用前，请确保
 msgid "Back to List"
 msgstr "返回列表"
 
-#: ../html/src/manager/audit/scap/create-scap-policy.tsx:313
-#: ../html/src/manager/images/image-profile-edit.tsx:495
-#: ../html/src/manager/images/image-store-edit.tsx:212
-#: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:199
-msgid "Update"
-msgstr "更新"
-
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:83
 msgid "An error occurred while saving the tailoring file."
 msgstr "保存剪裁文件时发生错误。"
 
+#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:94
+msgid "Edit Tailoring File"
+msgstr "编辑剪裁文件"
+
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:113
 msgid "Current File"
 msgstr "当前文件"
+
+#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:122
+msgid "Replace File (optional)"
+msgstr "替换文件（可选）"
 
 #: ../html/src/manager/audit/scap/list-scap-content.tsx:42
 msgid "SCAP content has been deleted."
@@ -4220,7 +4219,7 @@ msgstr "纪元"
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:47
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:79
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties.utils.ts:4
-#: ../html/src/manager/images/image-build.tsx:391
+#: ../html/src/manager/images/image-build.tsx:401
 #: ../html/src/manager/images/image-view.tsx:702
 #: ../html/src/manager/systems/details/mgr-server-info.tsx:87
 msgid "Version"
@@ -4259,7 +4258,7 @@ msgstr "颁发日期"
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:237
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:69
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:133
-#: ../html/src/manager/images/image-build.tsx:423
+#: ../html/src/manager/images/image-build.tsx:435
 #: ../html/src/manager/images/image-profiles.tsx:199
 #: ../html/src/manager/images/image-view-overview.tsx:630
 #: ../html/src/manager/images/image-view-overview.tsx:739
@@ -4641,7 +4640,7 @@ msgstr "版本 {version} 历史记录"
 msgid "Version {version} successfully built into {environmentName}"
 msgstr "已成功在 {environmentName} 中构建版本 {version}"
 
-#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:51
+#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:49
 msgid "Insert before"
 msgstr "在前面插入"
 
@@ -4770,19 +4769,19 @@ msgid "Version {version} successfully promoted into {environmentName}"
 msgstr "已成功将版本 {version} 升级到 {environmentName}"
 
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-create.tsx:14
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:55
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:53
 msgid "Project Properties"
 msgstr "项目属性"
 
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:37
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:35
 msgid "(draft - not built) - Check the changes below"
 msgstr "（草稿 - 未构建）- 请检查下面的更改"
 
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:51
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:49
 msgid "Edit Properties"
 msgstr "编辑属性"
 
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:68
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:66
 msgid "Project properties updated successfully"
 msgstr "已成功更新项目属性"
 
@@ -4816,7 +4815,7 @@ msgstr "选择要用作新基础通道的通道"
 
 #: ../html/src/manager/content-management/shared/components/panels/sources/channels/channels-selection.tsx:198
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:543
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:616
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:618
 msgid "Child Channels"
 msgstr "子通道"
 
@@ -4842,7 +4841,7 @@ msgstr "必须使用此通道"
 
 #: ../html/src/manager/content-management/shared/components/panels/sources/channels/child-channel.tsx:83
 #: ../html/src/manager/systems/activation-key/child-channels.tsx:149
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:563
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:565
 msgid "mandatory"
 msgstr "必需"
 
@@ -4854,7 +4853,7 @@ msgstr "无子通道"
 #: ../html/src/manager/content-management/shared/components/panels/sources/channels/recommended-toggle.tsx:26
 #: ../html/src/manager/systems/activation-key/child-channels.tsx:173
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:434
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:605
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:607
 msgid "include recommended"
 msgstr "包括建议项"
 
@@ -4865,6 +4864,7 @@ msgstr "包括建议项"
 #: ../html/src/manager/maintenance/edit/schedule-edit.tsx:105
 #: ../html/src/manager/notifications/notifications-list.tsx:139
 #: ../html/src/manager/state/highstate-summary.tsx:90
+#: ../html/src/manager/systems/details/snapshots.tsx:147
 msgid "Type"
 msgstr "类型"
 
@@ -4881,7 +4881,7 @@ msgid "Sources edited successfully"
 msgstr "已成功编辑源"
 
 #: ../html/src/manager/content-management/shared/components/panels/sources/sources.tsx:144
-#: ../html/src/manager/images/image-build.tsx:312
+#: ../html/src/manager/images/image-build.tsx:322
 msgid "Software Channels"
 msgstr "软件通道"
 
@@ -4896,26 +4896,26 @@ msgstr "未找到您请求的页面 {currentUrl}。"
 #: ../html/src/manager/errors/not-found.tsx:10
 #, fuzzy
 #| msgid "If you typed this address into your browser, double-check the spelling and capitalization."
-msgid "If you typed this address into your browser, double-check the spelling and capitalization. The address you are copying may also be outdated."
+msgid "If you typed this address into your browser, double-check the spelling and capitalization."
 msgstr "如果您是手动在浏览器中输入的地址，请核对拼写和大小写。"
 
 #: ../html/src/manager/errors/not-found.tsx:16
 #, fuzzy
 #| msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
-msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your browser to try a different link, or use the top (or left) navigation bars to find the page you are looking for."
+msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
 msgstr "如果您是通过链接跳转至此，则表明链接可能不正确或已过期。请单击浏览器的后退按钮 "
 
 #: ../html/src/manager/errors/not-found.tsx:23
-msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was created. Use the top (or left) navigation bars to find the page you are looking for, and if you find the document be sure to update your bookmark."
-msgstr "如果您使用的是书签，该页面可能自创建书签以来已移到其他位置。请使用顶部（或左侧）导航栏找到所需的页面；如果您要查找文档，请务必更新书签。"
+msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was "
+msgstr "如果您使用的是书签，该页面可能自创建书签以来已移到其他位置 "
 
 #: ../html/src/manager/errors/not-found.tsx:30
 #, fuzzy
 #| msgid "If you feel you've reached this page in error, please contact us with details of how you received "
-msgid "If you feel you've reached this page in error, please contact us with details of how you received this message."
+msgid "If you feel you've reached this page in error, please contact us with details of how you received "
 msgstr "如果您认为误进入此页面，请联系我们并详细说明访问路径 "
 
-#: ../html/src/manager/groups/config-channels/group-config-channels.tsx:27
+#: ../html/src/manager/groups/config-channels/group-config-channels.tsx:29
 msgid "Applying the config channels has been scheduled for each minion server in this group"
 msgstr "已为此组中的每个受控端服务器安排了配置通道应用"
 
@@ -4969,68 +4969,68 @@ msgstr "已安排映像构建。"
 msgid "There was an error while scheduling a task. Please make sure that the task scheduler is running."
 msgstr "安排任务时出错。请确保任务日程安排程序正在运行。"
 
-#: ../html/src/manager/images/image-build.tsx:213
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1046
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:384
+#: ../html/src/manager/images/image-build.tsx:223
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1059
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:386
 msgid "Action has been successfully added to the Action Chain "
 msgstr "操作已成功添加到操作链 "
 
-#: ../html/src/manager/images/image-build.tsx:218
+#: ../html/src/manager/images/image-build.tsx:228
 msgid "Building the image has been "
 msgstr "映像构建 "
 
-#: ../html/src/manager/images/image-build.tsx:219
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:273
-#: ../html/src/manager/minion/config-channels/minion-config-channels.tsx:29
+#: ../html/src/manager/images/image-build.tsx:229
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:277
+#: ../html/src/manager/minion/config-channels/minion-config-channels.tsx:31
 #: ../html/src/manager/minion/packages/use-package-states.api.tsx:50
 #: ../html/src/manager/systems/proxy.tsx:69
 #: ../html/src/manager/systems/proxy.tsx:73
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:393
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:395
 msgid "scheduled"
 msgstr "已安排"
 
-#: ../html/src/manager/images/image-build.tsx:250
+#: ../html/src/manager/images/image-build.tsx:260
 msgid "Profile Summary"
 msgstr "配置文件摘要"
 
-#: ../html/src/manager/images/image-build.tsx:256
+#: ../html/src/manager/images/image-build.tsx:266
 msgid "Edit Profile Summary"
 msgstr "编辑配置文件摘要"
 
-#: ../html/src/manager/images/image-build.tsx:276
+#: ../html/src/manager/images/image-build.tsx:286
 msgid "No profile selected"
 msgstr "未选择配置文件"
 
-#: ../html/src/manager/images/image-build.tsx:287
+#: ../html/src/manager/images/image-build.tsx:297
 #: ../html/src/manager/images/image-profile-edit.tsx:539
 msgid "Image Type"
 msgstr "映像类型"
 
-#: ../html/src/manager/images/image-build.tsx:291
+#: ../html/src/manager/images/image-build.tsx:301
 #: ../html/src/manager/images/image-import.tsx:255
 msgid "Image Store"
 msgstr "映像存储区"
 
-#: ../html/src/manager/images/image-build.tsx:295
+#: ../html/src/manager/images/image-build.tsx:305
 msgid "Path"
 msgstr "路径"
 
-#: ../html/src/manager/images/image-build.tsx:299
+#: ../html/src/manager/images/image-build.tsx:309
 #: ../html/src/manager/images/image-import.tsx:230
 #: ../html/src/manager/images/image-profile-edit.tsx:398
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:582
 msgid "Activation Key"
 msgstr "激活密钥"
 
-#: ../html/src/manager/images/image-build.tsx:355
+#: ../html/src/manager/images/image-build.tsx:365
 msgid "Build Image"
 msgstr "构建映像"
 
-#: ../html/src/manager/images/image-build.tsx:371
+#: ../html/src/manager/images/image-build.tsx:381
 msgid "Image Profile"
 msgstr "映像配置文件"
 
-#: ../html/src/manager/images/image-build.tsx:401
+#: ../html/src/manager/images/image-build.tsx:411
 #: ../html/src/manager/images/image-import.tsx:290
 msgid "Build Host"
 msgstr "构建主机"
@@ -5110,6 +5110,10 @@ msgid "Create additional custom info keys"
 msgstr "创建更多自定义信息键"
 
 #: ../html/src/manager/images/image-profile-edit.tsx:517
+msgid "Edit Image Profile: '"
+msgstr "编辑映像配置文件：'"
+
+#: ../html/src/manager/images/image-profile-edit.tsx:517
 #: ../html/src/manager/images/image-profiles.tsx:147
 #: ../html/src/manager/images/image-profiles.tsx:148
 msgid "Create Image Profile"
@@ -5175,6 +5179,10 @@ msgstr "您确定要删除选定的配置文件吗？（已选择 {count} 个配
 #: ../html/src/manager/images/image-store-edit.tsx:165
 msgid "Use credentials"
 msgstr "使用身份凭证"
+
+#: ../html/src/manager/images/image-store-edit.tsx:234
+msgid "Edit Image Store: '"
+msgstr "编辑映像存储区：'"
 
 #: ../html/src/manager/images/image-store-edit.tsx:234
 msgid "Create Image Store"
@@ -5258,13 +5266,29 @@ msgstr "已排队"
 msgid "Go to event"
 msgstr "转到事件"
 
+#: ../html/src/manager/images/image-view-overview.tsx:56
+msgid " is queued"
+msgstr " 已排队"
+
 #: ../html/src/manager/images/image-view-overview.tsx:63
 msgid "In progress"
 msgstr "正在进行"
 
+#: ../html/src/manager/images/image-view-overview.tsx:68
+msgid " in progress"
+msgstr " 正在进行"
+
 #: ../html/src/manager/images/image-view-overview.tsx:75
 msgid "Successful"
 msgstr "成功"
+
+#: ../html/src/manager/images/image-view-overview.tsx:80
+msgid " is successful"
+msgstr " 成功"
+
+#: ../html/src/manager/images/image-view-overview.tsx:92
+msgid " has failed"
+msgstr " 失败"
 
 #: ../html/src/manager/images/image-view-overview.tsx:99
 #: ../html/src/manager/images/image-view-overview.tsx:100
@@ -5284,6 +5308,10 @@ msgstr "无信息"
 #: ../html/src/manager/images/image-view.tsx:534
 msgid "Built externally"
 msgstr "已在外部构建"
+
+#: ../html/src/manager/images/image-view-overview.tsx:134
+msgid " Status"
+msgstr " 状态"
 
 #: ../html/src/manager/images/image-view-overview.tsx:139
 msgid "Picked Up"
@@ -5331,11 +5359,6 @@ msgstr "编辑配置文件"
 #: ../html/src/manager/images/image-view-overview.tsx:354
 msgid "Edit store"
 msgstr "编辑存储区"
-
-#: ../html/src/manager/images/image-view-overview.tsx:469
-#: ../html/src/manager/images/image-view.tsx:801
-msgid "Instance Details for \"{name}\""
-msgstr "\"{name}\" 的实例详细信息"
 
 #: ../html/src/manager/images/image-view-overview.tsx:524
 #: ../html/src/manager/images/image-view-overview.tsx:525
@@ -5473,6 +5496,7 @@ msgid "Advisory"
 msgstr "建议"
 
 #: ../html/src/manager/images/image-view-patches.tsx:101
+#: ../html/src/manager/systems/details/snapshots.tsx:117
 msgid "Updated"
 msgstr "已更新"
 
@@ -5798,10 +5822,6 @@ msgstr "搜索系统"
 msgid "Current Schedule"
 msgstr "当前日程安排"
 
-#: ../html/src/manager/maintenance/edit/calendar-edit.tsx:117
-msgid "Url \"{url}\" is invalid"
-msgstr "URL \"{url}\" 无效"
-
 #: ../html/src/manager/maintenance/edit/calendar-edit.tsx:142
 msgid "Calendar data"
 msgstr "日历数据"
@@ -5831,12 +5851,12 @@ msgid "Refreshing the calendar will reschedule all affected actions."
 msgstr "刷新日历会重安排所有受影响的操作。"
 
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:40
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:250
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:274
 msgid "Update "
 msgstr "更新 "
 
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:40
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:250
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:274
 msgid "Create "
 msgstr "创建 "
 
@@ -5889,6 +5909,10 @@ msgstr "以下是当前用户可使用的维护日程安排列表。"
 msgid "Below is a list of Maintenance Calendars available to the current user."
 msgstr "以下是当前用户可使用的维护日历列表。"
 
+#: ../html/src/manager/maintenance/list/maintenance-windows-list.tsx:48
+msgid "schedule"
+msgstr "日程安排"
+
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:29
 msgid "No schedules created. Use Create to add a schedule."
 msgstr "未创建日程安排。请使用 \"创建\" 添加日程安排。"
@@ -5896,6 +5920,14 @@ msgstr "未创建日程安排。请使用 \"创建\" 添加日程安排。"
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:86
 msgid "This will remove the schedule from all the systems assigned to it."
 msgstr "这会从指派到该项的所有系统中去除日程安排。"
+
+#: ../html/src/manager/maintenance/maintenance-windows.tsx:144
+msgid "successfully"
+msgstr "成功"
+
+#: ../html/src/manager/maintenance/maintenance-windows.tsx:177
+msgid "Error when deleting the "
+msgstr "删除以下项时出错： "
 
 #: ../html/src/manager/maintenance/maintenance-windows.tsx:190
 msgid "Calendar successfully refreshed"
@@ -6039,66 +6071,62 @@ msgstr "编辑 YAML"
 msgid "Edit variables"
 msgstr "编辑变量"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:139
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:141
 msgid "Loading playbook contents.."
 msgstr "正在加载剧本内容..."
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:145
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:242
-#: ../html/src/manager/state/highstate.tsx:121
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:147
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:258
+#: ../html/src/manager/state/highstate.tsx:123
 msgid "Test mode"
 msgstr "测试模式"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:150
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:152
 msgid "Back to playbook list"
 msgstr "返回剧本列表"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:156
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:158
 msgid "Schedule playbook execution"
 msgstr "安排剧本执行"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:166
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:168
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:80
 msgid "Change Playbook"
 msgstr "更改剧本"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:167
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:169
 msgid "Choose a different Playbook"
 msgstr "选择其他剧本"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:173
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:175
 msgid "Save the current Playbook"
 msgstr "保存当前剧本"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:183
-msgid "Playbook \"{name}\""
-msgstr "剧本 \"{name}\""
-
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:192
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:194
 msgid "Schedule Playbook Execution"
 msgstr "安排剧本的执行"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:211
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:215
 msgid "Inventory Path"
 msgstr "清单路径"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:225
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:229
 msgid "Flush Ansible fact cache"
 msgstr "刷新 Ansible 事实缓存"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:226
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:230
 msgid "Clear the fact cache for every host in inventory"
 msgstr "为清单中的的每个主机清除事实缓存"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:235
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:239
 msgid "Playbook Content"
 msgstr "剧本内容"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:265
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:269
 msgid "Action has been successfully added to action chain"
 msgstr "操作已成功添加到操作链"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:272
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:276
 msgid "Playbook execution has been"
 msgstr "剧本的执行已"
 
@@ -6152,31 +6180,31 @@ msgstr "添加字符串"
 msgid "Name and value"
 msgstr "名称和值"
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:310
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:316
 msgid "Remediation has been "
 msgstr "修复操作已 "
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:399
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:405
 msgid "Saving..."
 msgstr "正在保存…"
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:399
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:405
 msgid "Save Custom Remediation"
 msgstr "保存自定义修复方案"
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:408
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:414
 msgid "Delete Custom Remediation"
 msgstr "删除自定义修复方案"
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:461
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:467
 msgid "Original"
 msgstr "原始"
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:472
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:478
 msgid "Custom"
 msgstr "自定义"
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:495
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:503
 msgid "Apply Remediation"
 msgstr "应用修复方案"
 
@@ -6184,7 +6212,7 @@ msgstr "应用修复方案"
 msgid "OpenSCAP is not available on this system. Please install the package ''{package}'' to enable SCAP scanning."
 msgstr "在此系统上无法使用 OpenSCAP。请安装软件包 \"{package}\" 以启用 SCAP 扫描。"
 
-#: ../html/src/manager/minion/config-channels/minion-config-channels.tsx:28
+#: ../html/src/manager/minion/config-channels/minion-config-channels.tsx:30
 msgid "Applying the config channels has been "
 msgstr "应用配置通道 "
 
@@ -6316,237 +6344,241 @@ msgstr "已安排代理配置操作。"
 msgid "Scheduling proxy configuration action..."
 msgstr "正在安排代理配置操作..."
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:88
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:90
 #: ../html/src/manager/proxy/container-config.tsx:139
 msgid "Request interrupted or invalid response received from the server."
 msgstr "请求已中断，或者从服务器收到了无效响应。"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:137
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:139
 msgid "Proxy Configuration"
 msgstr "代理配置"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:141
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:143
 msgid "Convert an already onboarded minion to a proxy or update the configuration of an existing proxy."
 msgstr "请将已初始配置的受控端转换为代理，或更新现有代理的配置。"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:151
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:153
 msgid "Convert Minion to Proxy"
 msgstr "将受控端转换为代理"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:155
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:157
 #: ../html/src/manager/proxy/container-config.tsx:207
 msgid "Parent FQDN"
 msgstr "父 FQDN"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:156
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:158
 #: ../html/src/manager/proxy/container-config.tsx:210
 msgid "The FQDN of the parent (server or proxy) to connect to."
 msgstr "要连接到的父项（服务器或代理）的 FQDN。"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:158
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:160
 #: ../html/src/manager/proxy/container-config.tsx:209
 msgid "e.g., server.domain.com"
 msgstr "例如 server.domain.com"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:166
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:168
 #: ../html/src/manager/proxy/container-config.tsx:218
 msgid "Proxy SSH port"
 msgstr "代理 SSH 端口"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:167
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:169
 #: ../html/src/manager/proxy/container-config.tsx:219
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:508
 msgid "Port range: 1 - 65535"
 msgstr "端口范围：1 - 65535"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:176
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:178
 #: ../html/src/manager/proxy/container-config.tsx:228
 msgid "Max Squid cache size"
 msgstr "最大 Squid 缓存大小"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:177
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:179
 msgid "The maximum value of the Squid cache in Gigabytes"
 msgstr "Squid 缓存的大小上限 (GB)"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:180
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:182
 msgid "e.g., 100"
 msgstr "例如 100"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:187
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:189
 #: ../html/src/manager/proxy/container-config.tsx:239
 msgid "Proxy admin email"
 msgstr "代理管理员电子邮件"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:188
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:190
 #: ../html/src/manager/proxy/container-config.tsx:240
 msgid "The container-based proxy administrator email address"
 msgstr "基于容器的代理管理员电子邮件地址"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:189
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:191
 #: ../html/src/manager/proxy/container-config.tsx:241
 msgid "e.g., proxy.admin@mycompany.com"
 msgstr "例如 proxy.admin@mycompany.com"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:198
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:199
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:200
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:201
 msgid "Certificates"
 msgstr "证书"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:207
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:209
 msgid "Keep"
 msgstr "保留"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:208
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:210
 msgid "Replace"
 msgstr "替换"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:219
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:221
 msgid "Keeping the current certificates means no changes will be made to the Root CA, Intermediate CAs, Proxy certificate, or Proxy SSL private key."
 msgstr "保留当前证书意味着将不会对根 CA、中间 CA、代理证书或代理 SSL 私用密钥进行任何更改。"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:230
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:232
 msgid "Root CA"
 msgstr "根 CA"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:231
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:233
 msgid "Certificate authority that issued the proxy certificate (PEM format)"
 msgstr "颁发代理证书的证书颁发机构（PEM 格式）"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:240
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:242
 #: ../html/src/manager/proxy/container-config.tsx:342
 msgid "Intermediate CAs"
 msgstr "中间 CA"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:250
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:252
 msgid "An intermediate CA certificate (PEM format)"
 msgstr "中间 CA 证书（PEM 格式）"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:262
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:263
 #: ../html/src/manager/proxy/container-config.tsx:363
 msgid "Proxy certificate"
 msgstr "代理证书"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:263
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:264
 msgid "SSL certificate issued for the proxy system (PEM format)"
 msgstr "为代理系统颁发的 SSL 证书（PEM 格式）"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:271
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:272
 #: ../html/src/manager/proxy/container-config.tsx:372
 msgid "Proxy SSL private key"
 msgstr "代理 SSL 私用密钥"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:272
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:273
 msgid "SSL private key for the proxy system (PEM format)"
 msgstr "代理系统的 SSL 私用密钥（PEM 格式）"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:283
 #: ../html/src/manager/minion/proxy/proxy-config.tsx:284
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:285
 msgid "Source"
 msgstr "源"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:292
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:293
 msgid "RPM"
 msgstr "RPM"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:293
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:294
 msgid "Registry"
 msgstr "仓库"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:303
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:304
 msgid "The availability of container images depends on your environment’s connectivity. In air-gapped/restricted environments, using RPM as the source mode is recommended to ensure all required images are available locally. Selecting an incompatible source mode may result in deployment failures."
 msgstr "容器映像的可用性取决于您环境的网络连通性。在隔离/受限的环境中，建议使用 RPM 作为源模式，以确保所有必需映像在本地可用。选择不兼容的源模式可能会导致部署失败。"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:313
 #: ../html/src/manager/minion/proxy/proxy-config.tsx:314
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:315
 msgid "Registry Source"
 msgstr "仓库源"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:321
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:322
 msgid "Simple"
 msgstr "简单"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:322
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:323
 msgid "Advanced"
 msgstr "高级"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:330
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:331
 msgid "Registry URL"
 msgstr "仓库 URL"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:338
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:332
+msgid "e.g., "
+msgstr "例如 "
+
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:339
 msgid "Containers Tag"
 msgstr "容器标记"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:339
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:359
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:376
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:393
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:410
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:427
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:340
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:360
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:377
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:394
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:411
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:428
 msgid "e.g. {registryTagExample}"
 msgstr "示例：{registryTagExample}"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:350
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:351
 msgid "HTTPD URL"
 msgstr "HTTPD URL"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:351
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:352
 msgid "e.g., {registryUrlExample}/proxy-httpd"
 msgstr "示例：{registryUrlExample}/proxy-httpd"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:358
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:359
 msgid "HTTPD Tag"
 msgstr "HTTPD 标记"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:367
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:368
 msgid "Salt Broker URL"
 msgstr "Salt 代理 URL"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:368
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:369
 msgid "e.g. {registryUrlExample}/proxy-salt-broker"
 msgstr "示例：{registryUrlExample}/proxy-salt-broker"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:375
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:376
 msgid "Salt Broker Tag"
 msgstr "Salt 代理标记"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:384
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:385
 msgid "Squid URL"
 msgstr "Squid URL"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:385
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:386
 msgid "e.g. {registryUrlExample}/proxy-squid"
 msgstr "示例：{registryUrlExample}/proxy-squid"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:392
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:393
 msgid "Squid Tag"
 msgstr "Squid 标记"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:401
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:402
 msgid "SSH URL"
 msgstr "SSH URL"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:402
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:403
 msgid "e.g. {registryUrlExample}/proxy-ssh"
 msgstr "示例：{registryUrlExample}/proxy-ssh"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:409
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:410
 msgid "SSH Tag"
 msgstr "SSH 标记"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:418
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:419
 msgid "TFTPD URL"
 msgstr "TFTPD URL"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:419
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:420
 msgid "e.g. {registryUrlExample}/proxy-tftpd"
 msgstr "示例：{registryUrlExample}/proxy-tftpd"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:426
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:427
 msgid "TFTPD Tag"
 msgstr "TFTPD 标记"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:437
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:438
 msgid "Apply"
 msgstr "应用"
 
@@ -6560,8 +6592,8 @@ msgid "Install Program Temporary Fixes (PTFs)"
 msgstr "安装程序临时修复 (PTF)"
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:27
-msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. These packages are only meant to address a specific open issue. Please follow the instructions from customer support before proceeding with the installation."
-msgstr "以下程序临时修复 (PTF) 可安装至此系统。此类软件包仅用于解决特定已知问题。请先按照客户支持提供的说明操作，然后再进行安装。"
+msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. "
+msgstr "以下程序临时修复 (PTF) 现可安装在此系统上。 "
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:31
 msgid "No Program Temporary Fixes (PTFs) available."
@@ -6580,8 +6612,8 @@ msgid "Remove Program Temporary Fixes (PTFs)"
 msgstr "去除程序临时修复 (PTF)"
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:27
-msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. These PTFs may be scheduled for removal by selecting them and clicking \"Remove PTF\" below. Please note that removing any non-obsolete PTF will result in the installation of the most recent versions of the packages that are part of the PTF."
-msgstr "该系统目前已安装以下程序临时修复 (PTF)。可选中需要去除的 PTF 并单击下方 \"去除 PTF\" 以安排去除操作。请注意，去除任何非过时的 PTF 将导致安装该 PTF 所包含软件包的最新版本。"
+msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. "
+msgstr "此系统上目前已安装以下程序临时修复 (PTF)。 "
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:32
 msgid "No Program Temporary Fixes (PTFs) installed."
@@ -6648,7 +6680,7 @@ msgid "All Messages"
 msgstr "所有消息"
 
 #: ../html/src/manager/notifications/notifications-list.tsx:223
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:148
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:154
 msgid "show details"
 msgstr "显示细节"
 
@@ -6696,7 +6728,7 @@ msgstr "Websocket 连接已关闭。请刷新页面以重试。"
 msgid "Error connecting to server. Refresh the page to try again."
 msgstr "连接到服务器时出错。请刷新页面以重试。"
 
-#: ../html/src/manager/organizations/config-channels/org-config-channels.tsx:27
+#: ../html/src/manager/organizations/config-channels/org-config-channels.tsx:29
 msgid "Applying the config channels has been scheduled for each minion server in this organization"
 msgstr "已为此组中的每个受控端服务器安排了配置通道应用"
 
@@ -6956,21 +6988,21 @@ msgstr "成功创建日程安排。"
 msgid "Action scheduled on selected minions"
 msgstr "安排要对选定受控端执行的操作"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:268
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:292
 msgid "Schedule Recurring Action"
 msgstr "安排重复性操作"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:277
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:301
 #: ../html/src/manager/recurring/recurring-actions-list.tsx:193
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:35
 msgid "Action Type"
 msgstr "操作类型"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:300
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:324
 msgid "Configure states to execute"
 msgstr "配置要执行的状态"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:314
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:339
 msgid "SCAP Policies"
 msgstr "SCAP 策略"
 
@@ -7014,11 +7046,11 @@ msgstr "受控端"
 msgid "Group"
 msgstr "组"
 
-#: ../html/src/manager/recurring/recurring-actions.tsx:134
+#: ../html/src/manager/recurring/recurring-actions.tsx:135
 msgid "Error when deleting the action. Check if Taskomatic is running"
 msgstr "删除操作时出错。请检查 Taskomatic 是否正在运行"
 
-#: ../html/src/manager/recurring/recurring-actions.tsx:149
+#: ../html/src/manager/recurring/recurring-actions.tsx:150
 msgid "The below times are displayed in the server time zone {timeZone}. The scheduled time will be the server time."
 msgstr "系统会按照服务器时区 {timeZone} 显示以下时间。安排的时间将会是服务器时间。"
 
@@ -7044,7 +7076,7 @@ msgstr "变量"
 
 #. Value options for filtering by Action Type in recurring actions list
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:10
-#: ../html/src/manager/state/highstate.tsx:148
+#: ../html/src/manager/state/highstate.tsx:150
 msgid "Highstate"
 msgstr "Highstate"
 
@@ -7260,11 +7292,11 @@ msgstr "显示完整 Highstate 输出"
 msgid "System Group"
 msgstr "系统组"
 
-#: ../html/src/manager/state/highstate.tsx:70
+#: ../html/src/manager/state/highstate.tsx:72
 msgid "Applying the highstate has been <link>scheduled</link>."
 msgstr "应用 Highstate 的操作<link>已安排</link>。"
 
-#: ../html/src/manager/state/highstate.tsx:129
+#: ../html/src/manager/state/highstate.tsx:131
 msgid "Apply Highstate"
 msgstr "应用 Highstate"
 
@@ -7287,6 +7319,14 @@ msgstr "正在加载子通道..."
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:112
 msgid "Base Channel:"
 msgstr "基础通道："
+
+#: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:133
+msgid "${defaultChannelName}"
+msgstr "${defaultChannelName}"
+
+#: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:143
+msgid "${this.getDefaultBase().name}"
+msgstr "${this.getDefaultBase().name}"
 
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:153
 msgid "Child Channels:"
@@ -7333,7 +7373,7 @@ msgstr "上次签入时间"
 #: ../html/src/manager/systems/all-list.tsx:173
 #: ../html/src/manager/systems/list-filter.tsx:50
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:145
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:590
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:592
 msgid "Base Channel"
 msgstr "基础通道"
 
@@ -7373,6 +7413,10 @@ msgstr "（{count} 个 AppStream）"
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:123
 msgid "Don't change"
 msgstr "不更改"
+
+#: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:126
+msgid " (No system to disable)"
+msgstr " （无可禁用的系统）"
 
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:135
 msgid "Enable "
@@ -7489,7 +7533,7 @@ msgstr "完全通过 SSH 管理系统（将不安装代理）"
 msgid "Are you sure you want to close this page while bootstrapping is in progress ?"
 msgstr "正在进行引导，您确定要关闭此页面吗？"
 
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:119
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:123
 #: ../html/src/manager/systems/coco/ssm-settings.tsx:65
 msgid "Confidential Computing Capability"
 msgstr "机密计算功能"
@@ -7547,6 +7591,81 @@ msgstr "报告数据库上次同步"
 #: ../html/src/manager/systems/details/mgr-server-info.tsx:113
 msgid "Regenerate Reporting Database Password"
 msgstr "重新生成报告数据库口令"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:57
+#: ../html/src/manager/systems/details/snapshots.tsx:60
+#, fuzzy
+#| msgid "Unable to perform action."
+msgid "Unable to load snapshot information."
+msgstr "无法执行操作。"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:87
+#, fuzzy
+#| msgid "Remediation has been "
+msgid "The action has been "
+msgstr "修复操作已 "
+
+#: ../html/src/manager/systems/details/snapshots.tsx:108
+#, fuzzy
+#| msgid "Refresh Data"
+msgid "Refresh Snapshots"
+msgstr "刷新数据"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:112
+msgid "Btrfs Snapshots"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:125
+#, fuzzy
+#| msgid "No streams available"
+msgid "No snapshots available."
+msgstr "无可用流"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:129
+msgid "#"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:136
+#, fuzzy
+#| msgid "Inactive"
+msgid "active"
+msgstr "非活动"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:141
+msgid "default"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:150
+msgid "Pre #"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:154
+#, fuzzy
+#| msgid "Datetime"
+msgid "Date"
+msgstr "日期时间"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:158
+#, fuzzy
+#| msgid "Used by Schedule"
+msgid "Used Space"
+msgstr "已由日程安排使用"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:162
+#, fuzzy
+#| msgid "Clear Menu"
+msgid "Cleanup"
+msgstr "清除菜单"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:164
+#, fuzzy
+#| msgid "User"
+msgid "Userdata"
+msgstr "用户"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:191
+msgid "Unable to schedule snapshot refresh."
+msgstr ""
 
 #: ../html/src/manager/systems/list-filter.tsx:4
 msgid "Manager Server"
@@ -7645,64 +7764,64 @@ msgstr "组"
 msgid "Virtual System"
 msgstr "虚拟系统"
 
-#: ../html/src/manager/systems/product-migration/migration-from-dry-run.tsx:58
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:96
+#: ../html/src/manager/systems/product-migration/migration-from-dry-run.tsx:64
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:102
 msgid "Product Migration - Schedule outcome"
 msgstr "产品迁移 - 安排结果"
 
-#: ../html/src/manager/systems/product-migration/migration-from-dry-run.tsx:61
+#: ../html/src/manager/systems/product-migration/migration-from-dry-run.tsx:67
 msgid "Product Migration - Confirm from dry run"
 msgstr "产品迁移 - 基于试运行确认"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:87
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:93
 msgid "Product Migration - Choose target product"
 msgstr "产品迁移 - 选择目标产品"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:90
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:96
 msgid "Product Migration - Select channels"
 msgstr "产品迁移 - 选择通道"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:93
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:99
 msgid "Product Migration - Schedule"
 msgstr "产品迁移 - 安排"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:105
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:111
 msgid "Unknown base product"
 msgstr "未知基础产品"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:118
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:124
 msgid "Show product details"
 msgstr "显示产品详细信息"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:134
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:140
 msgid "The products installed on this system can be migrated"
 msgstr "该系统上安装的产品可迁移"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:137
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:143
 msgid "The products installed on this system cannot be migrated"
 msgstr "该系统上安装的产品不可迁移"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:143
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:149
 msgid "The products installed on this system can be migrated."
 msgstr "该系统上安装的产品可迁移。"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:162
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:168
 msgid "Base Product"
 msgstr "基础产品"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:164
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:170
 msgid "Can be migrated?"
 msgstr "可迁移？"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:220
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:226
 msgid "Product details for {system}"
 msgstr "{system} 的产品详细信息"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:224
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:230
 msgid "These are the products currently installed on {system}:"
 msgstr "以下是 {system} 上目前安装的产品："
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:235
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:241
 msgid "The systems currently selected cannot be migrated in batch."
 msgstr "当前选中的系统无法批量迁移。"
 
@@ -7799,12 +7918,12 @@ msgid "Desired base Channel"
 msgstr "所需基础通道"
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:225
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:474
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:476
 msgid "SUSE Channels"
 msgstr "SUSE 通道"
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:230
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:500
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:502
 msgid "Custom Channels"
 msgstr "自定义通道"
 
@@ -7813,13 +7932,13 @@ msgid "Systems subscribed to"
 msgstr "系统已订阅"
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:428
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:640
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:660
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:642
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:662
 msgid "(Couldn't determine new base channel)"
 msgstr "（无法确定新的基础通道）"
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:452
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:674
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:676
 msgid "system(s) to subscribe"
 msgstr "个系统要订阅"
 
@@ -7828,7 +7947,7 @@ msgid "(none)"
 msgstr "（无）"
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:468
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:685
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:687
 msgid "system(s) incompatible"
 msgstr "个系统不兼容"
 
@@ -7857,83 +7976,83 @@ msgid "To unsubscribe selected systems from a channel, check Unsubscribed for th
 msgstr "要让选定的系统取消订阅某个通道，请选中该通道对应的 \"已取消订阅\"。"
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:561
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:728
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:732
 msgid "Systems to subscribe to"
 msgstr "要订阅以下通道的系统"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:652
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:654
 msgid "(None)"
 msgstr "（无）"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:662
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:664
 msgid " (system default)"
 msgstr " （系统默认）"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:710
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:712
 msgid "Channel Changes Overview"
 msgstr "通道更改概览"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:757
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:761
 msgid "Channel Changes Actions"
 msgstr "通道更改操作"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:786
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:790
 msgid "Scheduled"
 msgstr "已安排"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:794
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:798
 msgid "Unknown error. Could not schedule channel change"
 msgstr "未知错误。无法安排通道更改"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:868
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:874
 msgid "of"
 msgstr "/"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:917
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:923
 msgid "Some changes scheduled successfully."
 msgstr "已成功安排某些更改。"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1053
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1066
 msgid "Channel changes scheduled."
 msgstr "已安排通道更改。"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1081
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1107
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:578
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1094
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1120
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:580
 msgid "Next"
 msgstr "下一页"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1100
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1131
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:681
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1113
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1146
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:683
 msgid "Prev"
 msgstr "上一页"
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:247
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:463
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:248
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:465
 msgid "(none, disable service)"
 msgstr "（无，禁用服务）"
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:392
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:394
 msgid "Changing the channels has been "
 msgstr "更改通道 "
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:595
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:597
 msgid "You can change the base software channel your system is subscribed to. The system will be unsubscribed from all software channels, and subscribed to the new base software channel."
 msgstr "您可以更改系统订阅的基础软件通道。该系统将取消订阅所有软件通道，然后订阅新的基础软件通道。"
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:621
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:623
 msgid "This system is subscribed to the checked channels beneath, if any. Disabled checkboxes indicate channels that can't be manually subscribed or unsubscribed from."
 msgstr "此系统已订阅下面选中的通道（如果有）。已禁用的复选框表示相应的通道不可手动订阅或取消订阅。"
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:640
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:641
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:719
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:720
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:642
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:643
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:721
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:722
 msgid "No child channels available."
 msgstr "无可用子通道。"
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:673
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:675
 msgid "Confirm Software Channel Change"
 msgstr "确认软件通道更改"
 
@@ -8068,89 +8187,79 @@ msgstr "授权错误，请重新加载页面或重试注销/登录。"
 msgid "Resource not found."
 msgstr "未找到资源。"
 
-#~ msgid "No hub is currently configured for this server. "
-#~ msgstr "目前未为此服务器配置中心。 "
+#: ../html/src/utils/network.ts:106
+msgid "HTTP Error code "
+msgstr "HTTP 错误代码 "
 
-#~ msgid "Edit "
-#~ msgstr "编辑 "
+#~ msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
+#~ msgstr "操作已成功添加到操作链 <link>\"{name}\"</link>。"
 
-#~ msgid " channels sync failed"
-#~ msgstr " 通道同步失败"
+#~ msgid "Multiple Group formulas detected. Only one formula for \"{name}\" can be used on each system!"
+#~ msgstr "检测到多个组公式。每个系统上仅可使用 \"{name}\" 的一个公式！"
 
-#~ msgid " channels sync in progress"
-#~ msgstr " 通道同步正在进行"
+#~ msgid "No attestation report available. Schedule an execution to create one."
+#~ msgstr "无可用认证报告。请安排执行以创建报告。"
 
-#~ msgid " channels synced"
-#~ msgstr " 通道已同步"
+#~ msgid ""
+#~ "{total, plural,\n"
+#~ "            one {<dropdown></dropdown> of # page}\n"
+#~ "            other {<dropdown></dropdown> of # pages}\n"
+#~ "        }"
+#~ msgstr ""
+#~ "{total, plural,\n"
+#~ "            one {第 <dropdown></dropdown> 页，共 # 页}\n"
+#~ "            other {第 <dropdown></dropdown> 页，共 # 页}\n"
+#~ "        }"
 
-#~ msgid "The client is affected by a vulnerability and we have a patch for it,"
-#~ msgstr "该客户端受到某个漏洞的影响，我们已针对它提供了一个补丁，"
+#~ msgid "e.g. \"0 15 2 ? * 7\""
+#~ msgstr "例如 \"0 15 2 ? * 7\""
 
-#~ msgid "The client is affected by a vulnerability for which a patch has been released,"
-#~ msgstr "该客户端受到某个漏洞的影响，已针对该漏洞发布补丁，"
+#~ msgid ""
+#~ "Always use plural forms for numbers: {fooCount, plural,\n"
+#~ "            one {only one item}\n"
+#~ "            other {{fooCount} items}\n"
+#~ "          }."
+#~ msgstr ""
+#~ "数字表述统一使用复数形式：{fooCount, plural,\n"
+#~ "            one {仅 1 项}\n"
+#~ "            other {{fooCount} 项}\n"
+#~ "          }。"
 
-#~ msgid "Edit SCAP Content"
-#~ msgstr "编辑 SCAP 内容"
+#~ msgid "No hub is currently configured for this server. Refresh this page after configuring this server as a peripheral, to see the hub details"
+#~ msgstr "此服务器目前未配置 Hub。将此服务器配置为外设后，请刷新此页面以查看 Hub 详细信息"
 
-#~ msgid "Edit Tailoring File"
-#~ msgstr "编辑剪裁文件"
+#~ msgid "The following channel installations for \"{product}\" failed. Please check log files."
+#~ msgstr "\"{product}\" 的下列通道安装失败。请查看日志文件。"
 
-#~ msgid "Replace File (optional)"
-#~ msgstr "替换文件（可选）"
+#~ msgid "The client is affected by a vulnerability and we have a patch for it, but the channel(s) offering the patch are not assigned to the client."
+#~ msgstr "客户端存在漏洞且已有对应补丁，但提供该补丁的通道未分配给此客户端。"
 
-#~ msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was "
-#~ msgstr "如果您使用的是书签，该页面可能自创建书签以来已移到其他位置 "
+#~ msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch requires migrating the product to a newer version."
+#~ msgstr "客户端存在漏洞且已有对应补丁，但应用补丁需要将产品升级至更新版本。"
 
-#~ msgid "Edit Image Profile: '"
-#~ msgstr "编辑映像配置文件：'"
+#~ msgid "The client is affected by a vulnerability for which a patch has been released, but the patch can't be found in the relevant channels."
+#~ msgstr "客户端存在漏洞且对应补丁已发布，但在相关通道中未找到该补丁。"
 
-#~ msgid "Edit Image Store: '"
-#~ msgstr "编辑映像存储区：'"
+#~ msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch will only update some of the vulnerable packages."
+#~ msgstr "客户端存在漏洞且已有对应补丁，但应用该补丁仅能更新部分存在漏洞的软件包。"
 
-#~ msgid " is queued"
-#~ msgstr " 已排队"
+#~ msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was created. Use the top (or left) navigation bars to find the page you are looking for, and if you find the document be sure to update your bookmark."
+#~ msgstr "如果您使用的是书签，该页面可能自创建书签以来已移到其他位置。请使用顶部（或左侧）导航栏找到所需的页面；如果您要查找文档，请务必更新书签。"
 
-#~ msgid " in progress"
-#~ msgstr " 正在进行"
+#~ msgid "Instance Details for \"{name}\""
+#~ msgstr "\"{name}\" 的实例详细信息"
 
-#~ msgid " is successful"
-#~ msgstr " 成功"
+#~ msgid "Url \"{url}\" is invalid"
+#~ msgstr "URL \"{url}\" 无效"
 
-#~ msgid " has failed"
-#~ msgstr " 失败"
+#~ msgid "Playbook \"{name}\""
+#~ msgstr "剧本 \"{name}\""
 
-#~ msgid " Status"
-#~ msgstr " 状态"
+#~ msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. These packages are only meant to address a specific open issue. Please follow the instructions from customer support before proceeding with the installation."
+#~ msgstr "以下程序临时修复 (PTF) 可安装至此系统。此类软件包仅用于解决特定已知问题。请先按照客户支持提供的说明操作，然后再进行安装。"
 
-#~ msgid "schedule"
-#~ msgstr "日程安排"
-
-#~ msgid "successfully"
-#~ msgstr "成功"
-
-#~ msgid "Error when deleting the "
-#~ msgstr "删除以下项时出错： "
-
-#~ msgid "e.g., "
-#~ msgstr "例如 "
-
-#~ msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. "
-#~ msgstr "以下程序临时修复 (PTF) 现可安装在此系统上。 "
-
-#~ msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. "
-#~ msgstr "此系统上目前已安装以下程序临时修复 (PTF)。 "
-
-#~ msgid "${defaultChannelName}"
-#~ msgstr "${defaultChannelName}"
-
-#~ msgid "${this.getDefaultBase().name}"
-#~ msgstr "${this.getDefaultBase().name}"
-
-#~ msgid " (No system to disable)"
-#~ msgstr " （无可禁用的系统）"
-
-#~ msgid "HTTP Error code "
-#~ msgstr "HTTP 错误代码 "
+#~ msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. These PTFs may be scheduled for removal by selecting them and clicking \"Remove PTF\" below. Please note that removing any non-obsolete PTF will result in the installation of the most recent versions of the packages that are part of the PTF."
+#~ msgstr "该系统目前已安装以下程序临时修复 (PTF)。可选中需要去除的 PTF 并单击下方 \"去除 PTF\" 以安排去除操作。请注意，去除任何非过时的 PTF 将导致安装该 PTF 所包含软件包的最新版本。"
 
 #~ msgid "Paste a PEM certificate"
 #~ msgstr "粘贴 PEM 证书"
