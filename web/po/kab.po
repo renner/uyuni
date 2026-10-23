@@ -3,12 +3,16 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
+#: ../html/src/components/input/range/Range.tsx:52
+#: ../html/src/components/input/range/Range.tsx:53
+#: ../html/src/components/input/range/Range.tsx:65
+#: ../html/src/components/input/range/Range.tsx:66
 #: ../html/src/core/intl/index.test.tsx:11
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-02 11:40+0200\n"
+"POT-Creation-Date: 2026-10-23 15:51+0200\n"
 "PO-Revision-Date: 2025-05-29 11:59+0000\n"
 "Last-Translator: Athmane MOKRAOUI <butterflyoffire+opensuse@protonmail.com>\n"
 "Language-Team: Kabyle <https://l10n.opensuse.org/projects/uyuni/web/kab/>\n"
@@ -19,71 +23,61 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 5.11.4\n"
 
-#: ../html/javascript/spacewalk-essentials.js:416
+#: ../html/javascript/spacewalk-essentials.js:425
 msgid "remaining"
 msgstr ""
 
-#: ../html/javascript/spacewalk-essentials.js:435
+#: ../html/javascript/spacewalk-essentials.js:444
 msgid "The browser Internet Explorer is not supported. Try using Firefox, Chrome or Edge"
 msgstr ""
 
-#: ../html/src/components/CoCoScansList.tsx:78
-#: ../html/src/components/package/PackageListActionScheduler.tsx:84
-#: ../html/src/components/product-migration/utils.tsx:95
-#: ../html/src/manager/appstreams/appstreams.tsx:61
-#: ../html/src/manager/state/highstate.tsx:63
-#: ../html/src/manager/systems/appstreams/ssm-appstreams-configure.tsx:60
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:71
-msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
-msgstr ""
-
-#: ../html/src/components/CoCoScansList.tsx:85
-#: ../html/src/components/package/PackageListActionScheduler.tsx:91
+#: ../html/src/components/CoCoScansList.tsx:87
+#: ../html/src/components/package/PackageListActionScheduler.tsx:94
 #: ../html/src/components/product-migration/utils.tsx:102
 #: ../html/src/manager/minion/details/support-data.tsx:78
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:78
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:80
 msgid "The action has been <link>scheduled</link>."
 msgstr ""
 
-#: ../html/src/components/CoCoScansList.tsx:100
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:90
+#: ../html/src/components/CoCoScansList.tsx:102
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:92
 msgid "Unable to schedule action. Please check the server logs for detailed information."
 msgstr ""
 
-#: ../html/src/components/CoCoScansList.tsx:132
+#: ../html/src/components/CoCoScansList.tsx:134
 msgid "Confirm Attestation Execution"
 msgstr ""
 
-#: ../html/src/components/CoCoScansList.tsx:140
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:162
+#: ../html/src/components/CoCoScansList.tsx:142
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:164
 #: ../html/src/manager/admin/hub/hub-details.tsx:45
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:40
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:60
 #: ../html/src/manager/maintenance/ssm/schedule-picker.tsx:126
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:157
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:159
 #: ../html/src/manager/minion/details/support-data.tsx:145
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:250
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:112
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:274
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:116
 msgid "Schedule"
 msgstr ""
 
-#: ../html/src/components/CoCoScansList.tsx:147
-#: ../html/src/components/CoCoScansList.tsx:200
-#: ../html/src/components/package/PackageListActionScheduler.tsx:191
+#: ../html/src/components/CoCoScansList.tsx:149
+#: ../html/src/components/CoCoScansList.tsx:204
+#: ../html/src/components/package/PackageListActionScheduler.tsx:194
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:43
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:260
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:284
 msgid "Back to list"
 msgstr ""
 
-#: ../html/src/components/CoCoScansList.tsx:163
+#: ../html/src/components/CoCoScansList.tsx:167
 msgid "Confidential Computing Attestations"
 msgstr ""
 
-#: ../html/src/components/CoCoScansList.tsx:173
+#: ../html/src/components/CoCoScansList.tsx:177
 msgid "Schedule Attestation"
 msgstr ""
 
-#: ../html/src/components/CoCoScansList.tsx:195
+#: ../html/src/components/CoCoScansList.tsx:199
 msgid "Attestation Report details"
 msgstr ""
 
@@ -93,10 +87,6 @@ msgstr ""
 
 #: ../html/src/components/FormulaForm.tsx:24
 msgid "Formula saved. Applying the highstate is not needed for this formula."
-msgstr ""
-
-#: ../html/src/components/FormulaForm.tsx:136
-msgid "Multiple Group formulas detected. Only one formula for \"{name}\" can be used on each system!"
 msgstr ""
 
 #: ../html/src/components/FormulaForm.tsx:167
@@ -127,142 +117,152 @@ msgstr "War isem"
 msgid "Search by formula's group name"
 msgstr ""
 
-#: ../html/src/components/action-schedule.tsx:49
+#: ../html/src/components/action-schedule.test.tsx:71
+#: ../html/src/components/action-schedule.tsx:318
+msgid "Comment / Reason:"
+msgstr ""
+
+#: ../html/src/components/action-schedule.tsx:51
 msgid "new action chain"
 msgstr ""
 
-#: ../html/src/components/action-schedule.tsx:210
+#: ../html/src/components/action-schedule.tsx:212
 msgid "There are multiple maintenance schedules for selected systems. Make sure that systems in the set use at most 1 maintenance schedule if you want to schedule by date or maintenance window."
 msgstr ""
 
-#: ../html/src/components/action-schedule.tsx:217
+#: ../html/src/components/action-schedule.tsx:219
 msgid "No upcoming maintenance windows"
 msgstr ""
 
-#: ../html/src/components/action-schedule.tsx:262
+#: ../html/src/components/action-schedule.tsx:264
 msgid "Earliest:"
 msgstr ""
 
-#: ../html/src/components/action-schedule.tsx:262
+#: ../html/src/components/action-schedule.tsx:264
 msgid "Maintenance Window:"
 msgstr ""
 
-#: ../html/src/components/action-schedule.tsx:292
+#: ../html/src/components/action-schedule.tsx:294
 msgid "Add to:"
 msgstr ""
 
-#: ../html/src/components/action-schedule.tsx:310
+#: ../html/src/components/action-schedule.tsx:326
+msgid "e.g. Ticket #12345"
+msgstr ""
+
+#: ../html/src/components/action-schedule.tsx:338
 msgid "Loading the scheduler..."
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:147
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:149
 msgid "SCAP scan has been "
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:148
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:311
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:150
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:317
+#: ../html/src/manager/systems/details/snapshots.tsx:88
 msgid "scheduled."
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:171
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:173
 msgid "Schedule New XCCDF Scan"
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:180
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:182
 #: ../html/src/components/policies-picker.tsx:117
 msgid "SCAP Policy"
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:184
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:186
 msgid "No Policy Selected"
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:194
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:196
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:175
 #: ../html/src/manager/audit/scap/list-scap-content.tsx:111
 msgid "SCAP Content"
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:198
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:200
 msgid "SCAP Content is required."
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:227
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:229
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:196
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:325
 msgid "XCCDF Profile"
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:231
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:233
 msgid "XCCDF Profile is required."
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:238
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:240
 msgid "Select XCCDF profile..."
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:253
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:255
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:212
 msgid "Tailoring File"
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:257
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:259
 msgid "Select Tailoring file..."
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:276
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:278
 msgid "Profile from Tailoring File"
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:281
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:283
 msgid "Select profile..."
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:292
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:294
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:248
 msgid "Advanced Arguments"
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:296
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:298
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:252
 msgid "e.g: --rule <rule_id> --remediate"
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:297
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:299
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:253
 msgid "Additional command-line arguments for oscap"
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:302
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:304
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:258
 msgid "OVAL Files"
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:306
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:308
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:262
 msgid "e.g: /usr/share/xml/scap/suse-sles15-cve.xml"
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:307
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:309
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:263
 msgid "Comma-separated list of OVAL files"
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:310
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:312
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:266
 msgid "Note: Paths to local OVAL definitions on target system (comma separated)"
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:316
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:318
 msgid "Fetch Remote Content"
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:332
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:334
 msgid "This requires internet and a lot of memory, make sure this minion has enough memory available!"
 msgstr ""
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:357
-#: ../html/src/manager/state/highstate.tsx:142
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:361
+#: ../html/src/manager/state/highstate.tsx:144
 msgid "Create Recurring"
 msgstr ""
 
@@ -296,7 +296,7 @@ msgstr ""
 #: ../html/src/manager/content-management/list-filters/list-filters.tsx:198
 #: ../html/src/manager/content-management/list-projects/list-projects.tsx:97
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:139
-#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:28
+#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:26
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-form.tsx:21
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-view.tsx:37
 #: ../html/src/manager/images/image-view.tsx:701
@@ -311,10 +311,6 @@ msgstr "Isem"
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:32
 msgid "Attestations"
-msgstr ""
-
-#: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:41
-msgid "No attestation report available. Schedule an execution to create one."
 msgstr ""
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:48
@@ -338,7 +334,7 @@ msgstr ""
 #: ../html/src/manager/systems/all-list.tsx:94
 #: ../html/src/manager/systems/list-filter.tsx:43
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:78
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:770
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:774
 msgid "System"
 msgstr "Anagraw"
 
@@ -360,7 +356,7 @@ msgstr ""
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:97
 #: ../html/src/manager/admin/list-payg/list-payg.tsx:84
-#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:18
+#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:16
 #: ../html/src/manager/admin/task-engine-status/taskotop.tsx:231
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:391
 #: ../html/src/manager/audit/scap/scap-policy-details.tsx:259
@@ -368,8 +364,8 @@ msgstr ""
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:57
 #: ../html/src/manager/images/image-view-runtime.tsx:138
 #: ../html/src/manager/images/image-view.tsx:729
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:165
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:780
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:171
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:784
 #: ../html/src/manager/systems/virtual-list.tsx:93
 msgid "Status"
 msgstr "Addad"
@@ -410,7 +406,7 @@ msgstr "Tigawin"
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:52
 #: ../html/src/manager/recurring/recurring-actions-list.tsx:205
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:386
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:163
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:169
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:77
 msgid "Details"
 msgstr ""
@@ -546,7 +542,7 @@ msgstr ""
 #: ../html/src/manager/minion/ansible/edit-ansible-path.tsx:15
 #: ../html/src/manager/minion/ansible/edit-ansible-vars-modal.tsx:98
 #: ../html/src/manager/minion/ansible/new-ansible-path.tsx:33
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:172
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:174
 #: ../html/src/manager/minion/packages/package-states.tsx:193
 msgid "Save"
 msgstr "Sekles"
@@ -567,7 +563,7 @@ msgstr ""
 msgid "Create {label}"
 msgstr ""
 
-#: ../html/src/components/config-channels.tsx:38
+#: ../html/src/components/config-channels.tsx:39
 msgid "Configuration Channels"
 msgstr ""
 
@@ -609,7 +605,7 @@ msgstr ""
 #: ../html/src/components/steps-progress-bar.tsx:62
 #: ../html/src/manager/admin/access-control/access-group-tab-container.tsx:48
 #: ../html/src/manager/admin/setup/proxy/proxy.tsx:56
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:62
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:64
 #: ../html/src/manager/content-management/list-filters/filter-edit.tsx:205
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:127
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:106
@@ -707,7 +703,7 @@ msgstr ""
 #: ../html/src/components/formik/Form.example.tsx:39
 #: ../html/src/components/hub/RegisterPeripheralForm.tsx:181
 #: ../html/src/components/input/password/Password.example.tsx:23
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:77
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:75
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:25
 #: ../html/src/manager/admin/setup/proxy/proxy.tsx:74
 #: ../html/src/manager/images/image-store-edit.tsx:180
@@ -933,7 +929,7 @@ msgid "Sync"
 msgstr "Mtawi"
 
 #: ../html/src/components/hub/ChannelSelectorTable.tsx:134
-#: ../html/src/components/states-picker.tsx:501
+#: ../html/src/components/states-picker.tsx:522
 msgid "Channel Name"
 msgstr ""
 
@@ -1045,12 +1041,12 @@ msgid "There are no ISSv1 slaves to migrate."
 msgstr ""
 
 #: ../html/src/components/hub/MigrateSlavesForm.tsx:209
-#: ../html/src/components/states-picker.tsx:408
+#: ../html/src/components/states-picker.tsx:415
 #: ../html/src/manager/maintenance/details/maintenance-windows-details.tsx:28
 #: ../html/src/manager/maintenance/details/maintenance-windows-details.tsx:30
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:52
 #: ../html/src/manager/minion/ansible/ansible-var-yaml-editor.tsx:269
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:149
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:151
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:235
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:237
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:105
@@ -1260,7 +1256,7 @@ msgstr ""
 #: ../html/src/manager/images/image-import.tsx:313
 #: ../html/src/manager/images/image-profile-edit.tsx:485
 #: ../html/src/manager/images/image-store-edit.tsx:201
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:442
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:443
 #: ../html/src/manager/proxy/container-config.tsx:384
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:416
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:178
@@ -1403,10 +1399,10 @@ msgstr ""
 #: ../html/src/components/hub/SyncOrgsToPeripheralChannels.tsx:234
 #: ../html/src/components/hub/SyncOrgsToPeripheralChannels.tsx:270
 #: ../html/src/manager/audit/scap/list-tailoring-files.tsx:120
-#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:38
+#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:36
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:39
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-form.tsx:27
-#: ../html/src/manager/images/image-build.tsx:283
+#: ../html/src/manager/images/image-build.tsx:293
 #: ../html/src/manager/images/image-profile-edit.tsx:530
 #: ../html/src/manager/images/image-profiles.tsx:177
 #: ../html/src/manager/images/image-store-edit.tsx:256
@@ -1448,15 +1444,15 @@ msgid "You are about to make the following changes:"
 msgstr ""
 
 #: ../html/src/components/hub/SyncOrgsToPeripheralChannels.tsx:302
-#: ../html/src/components/package/PackageListActionScheduler.tsx:182
-#: ../html/src/components/states-picker.tsx:410
-#: ../html/src/components/states-picker.tsx:612
+#: ../html/src/components/package/PackageListActionScheduler.tsx:185
+#: ../html/src/components/states-picker.tsx:417
+#: ../html/src/components/states-picker.tsx:633
 #: ../html/src/manager/admin/setup/products/products.tsx:1163
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:66
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:68
 #: ../html/src/manager/maintenance/edit/calendar-edit.tsx:198
 #: ../html/src/manager/maintenance/shared/cancel-actions-dialog.tsx:14
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1134
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:688
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1149
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:690
 msgid "Confirm"
 msgstr "Sentem"
 
@@ -1499,22 +1495,22 @@ msgid "Valid"
 msgstr ""
 
 #: ../html/src/components/hub/TokenTable.tsx:77
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:90
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:96
 #: ../html/src/manager/audit/scap/scap-policy-details.tsx:176
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:120
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:124
 #: ../html/src/manager/systems/coco/ssm-settings.tsx:66
 #: ../html/src/manager/systems/list-filter.tsx:38
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:126
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:132
 msgid "Yes"
 msgstr "Ih"
 
 #: ../html/src/components/hub/TokenTable.tsx:77
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:90
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:96
 #: ../html/src/manager/audit/scap/scap-policy-details.tsx:176
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:120
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:124
 #: ../html/src/manager/systems/coco/ssm-settings.tsx:66
 #: ../html/src/manager/systems/list-filter.tsx:39
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:126
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:132
 msgid "No"
 msgstr "Uhu"
 
@@ -1700,8 +1696,8 @@ msgstr ""
 #: ../html/src/manager/minion/ansible/ansible-path-content.tsx:76
 #: ../html/src/manager/minion/ptf/ptf-overview.renderer.tsx:56
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:104
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:645
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:646
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:647
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:648
 msgid "Loading..."
 msgstr ""
 
@@ -1759,22 +1755,22 @@ msgstr ""
 msgid "Paste the data"
 msgstr ""
 
-#: ../html/src/components/package/PackageListActionScheduler.tsx:105
+#: ../html/src/components/package/PackageListActionScheduler.tsx:108
 msgid "Unable to clear selection"
 msgstr ""
 
-#: ../html/src/components/package/PackageListActionScheduler.tsx:109
+#: ../html/src/components/package/PackageListActionScheduler.tsx:112
 msgid "Unable to perform action."
 msgstr ""
 
-#: ../html/src/components/package/PackageListActionScheduler.tsx:210
-#: ../html/src/components/package/PackageListActionScheduler.tsx:243
+#: ../html/src/components/package/PackageListActionScheduler.tsx:213
+#: ../html/src/components/package/PackageListActionScheduler.tsx:248
 #: ../html/src/manager/packages/list.tsx:144
 msgid "Filter by package name"
 msgstr ""
 
-#: ../html/src/components/package/PackageListActionScheduler.tsx:216
-#: ../html/src/components/package/PackageListActionScheduler.tsx:248
+#: ../html/src/components/package/PackageListActionScheduler.tsx:219
+#: ../html/src/components/package/PackageListActionScheduler.tsx:253
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:158
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:167
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:177
@@ -1787,14 +1783,6 @@ msgstr ""
 
 #: ../html/src/components/pagination.tsx:109
 msgid "Items {from} - {to} of {total}"
-msgstr ""
-
-#: ../html/src/components/pagination.tsx:139
-msgid ""
-"{total, plural,\n"
-"            one {<dropdown></dropdown> of # page}\n"
-"            other {<dropdown></dropdown> of # pages}\n"
-"        }"
 msgstr ""
 
 #: ../html/src/components/picker/recurring-event-picker.tsx:56
@@ -1861,10 +1849,6 @@ msgstr ""
 msgid "Custom Quartz format:"
 msgstr ""
 
-#: ../html/src/components/picker/recurring-event-picker.tsx:491
-msgid "e.g. \"0 15 2 ? * 7\""
-msgstr ""
-
 #: ../html/src/components/picker/recurring-event-picker.tsx:510
 msgid "Select a Schedule"
 msgstr ""
@@ -1874,7 +1858,7 @@ msgid "Policy assignment has been saved."
 msgstr ""
 
 #: ../html/src/components/policies-picker.tsx:94
-#: ../html/src/components/states-picker.tsx:197
+#: ../html/src/components/states-picker.tsx:200
 msgid "An error occurred on save."
 msgstr ""
 
@@ -1887,7 +1871,7 @@ msgid "Search in SCAP policies"
 msgstr ""
 
 #: ../html/src/components/policies-picker.tsx:165
-#: ../html/src/components/states-picker.tsx:470
+#: ../html/src/components/states-picker.tsx:491
 #: ../html/src/components/table/SearchField.tsx:66
 #: ../html/src/manager/header/search/search.tsx:80
 #: ../html/src/manager/header/search/search.tsx:89
@@ -1909,7 +1893,7 @@ msgid "Data Stream"
 msgstr ""
 
 #: ../html/src/components/policies-picker.tsx:177
-#: ../html/src/components/states-picker.tsx:503
+#: ../html/src/components/states-picker.tsx:524
 #: ../html/src/manager/admin/access-control/access-group-details.tsx:120
 #: ../html/src/manager/admin/access-control/access-group-list.tsx:111
 #: ../html/src/manager/admin/access-control/access-group-permissions.tsx:373
@@ -1917,7 +1901,7 @@ msgstr ""
 #: ../html/src/manager/admin/create-payg/create-payg.tsx:45
 #: ../html/src/manager/admin/list-payg/list-payg.tsx:78
 #: ../html/src/manager/admin/payg-shared/info/payg-info-form.tsx:21
-#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:14
+#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:12
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:105
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:172
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:109
@@ -1925,17 +1909,18 @@ msgstr ""
 #: ../html/src/manager/audit/subscription-matching/subscription-matching-pins.tsx:371
 #: ../html/src/manager/audit/subscription-matching/subscription-matching-subscriptions.tsx:80
 #: ../html/src/manager/content-management/list-projects/list-projects.tsx:107
-#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:45
+#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:43
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:43
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-form.tsx:34
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-view.tsx:45
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:301
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:329
+#: ../html/src/manager/systems/details/snapshots.tsx:163
 msgid "Description"
 msgstr "Aglam"
 
 #: ../html/src/components/policies-picker.tsx:178
-#: ../html/src/components/states-picker.tsx:504
+#: ../html/src/components/states-picker.tsx:525
 msgid "Assign"
 msgstr ""
 
@@ -1957,7 +1942,7 @@ msgid "Target child channels"
 msgstr ""
 
 #: ../html/src/components/product-migration/MigrationChannelsSelectorForm.tsx:188
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:88
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:94
 msgid "Allow vendor change"
 msgstr ""
 
@@ -1969,74 +1954,74 @@ msgstr ""
 msgid "Schedule Migration"
 msgstr ""
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:44
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:50
 msgid "Please review your selection and confirm below to schedule the migration."
 msgstr ""
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:48
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:54
 #: ../html/src/manager/header/search/search.tsx:10
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:103
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:182
 msgid "Systems"
 msgstr ""
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:63
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:69
 msgid "Product after migration"
 msgstr ""
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:69
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:75
 msgid "Channel subscriptions after migration"
 msgstr ""
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:94
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:100
 msgid "Schedule action for no sooner than"
 msgstr ""
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:108
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:116
 msgid "Before Migrating to SLES 16 — Please ensure"
 msgstr ""
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:110
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:118
 msgid "System is fully up to date"
 msgstr ""
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:111
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:119
 msgid "Sufficient disk space is available"
 msgstr ""
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:114
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:122
 msgid "Ensure SSH key-based access is available for at least one user. If root login is required, create /etc/ssh/sshd_config.d/50-permit-root-login.conf with: PermitRootLogin yes"
 msgstr ""
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:117
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:125
 msgid "KVM guests are shut down (if applicable)"
 msgstr ""
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:118
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:126
 msgid "Network configuration will be migrated from wicked to NetworkManager"
 msgstr ""
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:119
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:127
 msgid "AppArmor profiles will be migrated to SELinux"
 msgstr ""
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:127
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:135
 msgid "In order to detect any possible problems it is recommended to always do a Dry Run before scheduling the actual Product Migration."
 msgstr ""
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:138
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:146
 msgid "Back to channel selection"
 msgstr ""
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:145
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:153
 msgid "Dry run"
 msgstr ""
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:148
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:156
 msgid "Dry run is not available for this migration"
 msgstr ""
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:153
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:161
 #: ../html/src/manager/admin/hub/peripherals.tsx:37
 msgid "Migrate"
 msgstr ""
@@ -2081,7 +2066,7 @@ msgid "Normal Configuration Channel"
 msgstr ""
 
 #: ../html/src/components/ranking-table.tsx:44
-#: ../html/src/components/table/TableDataHandler.tsx:470
+#: ../html/src/components/table/TableDataHandler.tsx:471
 msgid "There are no entries to show."
 msgstr ""
 
@@ -2093,101 +2078,106 @@ msgstr ""
 msgid "Edit Configuration Channel"
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:109
+#: ../html/src/components/states-picker.tsx:111
 msgid "There are unsaved changes. Do you want to proceed?"
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:125
+#: ../html/src/components/states-picker.tsx:128
 msgid "State configuration must not be empty"
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:139
+#: ../html/src/components/states-picker.tsx:142
 msgid "Reboot state will be put last."
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:148
+#: ../html/src/components/states-picker.tsx:151
 msgid "'Reboot system' and 'Reboot system if needed' states cannot be used together."
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:175
+#: ../html/src/components/states-picker.tsx:178
 msgid "State assignments have been saved."
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:341
+#: ../html/src/components/states-picker.tsx:344
 msgid "No states assigned. Use search to find and assign states."
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:418
+#: ../html/src/components/states-picker.tsx:425
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:184
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:193
 msgid "Save Changes"
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:438
+#: ../html/src/components/states-picker.tsx:445
 msgid "Reorder"
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:464
+#: ../html/src/components/states-picker.tsx:468
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:265
+msgid "Use transactional update"
+msgstr ""
+
+#: ../html/src/components/states-picker.tsx:485
 msgid "Search in states"
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:464
+#: ../html/src/components/states-picker.tsx:485
 msgid "Search in configuration channels"
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:480
+#: ../html/src/components/states-picker.tsx:501
 msgid "Edit State Ranks"
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:480
+#: ../html/src/components/states-picker.tsx:501
 msgid "Edit Channel Ranks"
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:484
+#: ../html/src/components/states-picker.tsx:505
 msgid "Edit the ranking of the states by dragging them. They are listed in order from highest to lowest rank. In other words, the bottom ones will be applied first."
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:487
+#: ../html/src/components/states-picker.tsx:508
 msgid "Edit the ranking of the configuration channels by dragging them. They are listed in order from highest to lowest rank. Files from a particular channel will override files with the same filepath and name from channels below it. In other words, the bottom ones will be applied first."
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:493
+#: ../html/src/components/states-picker.tsx:514
 msgid "There are no states assigned."
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:501
+#: ../html/src/components/states-picker.tsx:522
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:284
 msgid "State Name"
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:502
+#: ../html/src/components/states-picker.tsx:523
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:297
 msgid "State Label"
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:502
+#: ../html/src/components/states-picker.tsx:523
 #: ../html/src/components/table/nested-data.example.tsx:56
 msgid "Channel Label"
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:565
+#: ../html/src/components/states-picker.tsx:586
 msgid "Select the systems to schedule for immediate state execution and confirm."
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:576
+#: ../html/src/components/states-picker.tsx:597
 msgid "This table is empty"
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:583
-#: ../html/src/components/states-picker.tsx:624
+#: ../html/src/components/states-picker.tsx:604
+#: ../html/src/components/states-picker.tsx:645
 msgid "System Name"
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:603
+#: ../html/src/components/states-picker.tsx:624
 msgid "Execute States"
 msgstr ""
 
-#: ../html/src/components/states-picker.tsx:608
+#: ../html/src/components/states-picker.tsx:629
 msgid "Select Sytems"
 msgstr ""
 
@@ -2389,14 +2379,6 @@ msgstr ""
 
 #: ../html/src/core/intl/index.example.tsx:7
 msgid "Please see <link>Format.JS docs</link> for the message syntax."
-msgstr ""
-
-#: ../html/src/core/intl/index.example.tsx:23
-msgid ""
-"Always use plural forms for numbers: {fooCount, plural,\n"
-"            one {only one item}\n"
-"            other {{fooCount} items}\n"
-"          }."
 msgstr ""
 
 #: ../html/src/core/intl/index.test.tsx:9
@@ -2783,11 +2765,11 @@ msgid "Hub Details"
 msgstr ""
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:80
-msgid "No hub is currently configured for this server. Refresh this page after configuring this server as a peripheral, to see the hub details"
+msgid "No hub is currently configured for this server. "
 msgstr ""
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:89
-msgid "This server is currently registered as peripheral of hub {fqdn}. This page shows the details of the hub server."
+msgid "This server is currently registered as peripheral of hub {fqdn}. "
 msgstr ""
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:108
@@ -2811,7 +2793,7 @@ msgid "{fqdn} - Peripheral Details"
 msgstr ""
 
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:51
-msgid "The server {fqdn} is currently registered as peripheral of this hub. This page shows the details of the peripheral server."
+msgid "The server {fqdn} is currently registered as peripheral of this hub. "
 msgstr ""
 
 #: ../html/src/manager/admin/hub/peripherals.tsx:24
@@ -2844,7 +2826,7 @@ msgid "Filter by any value"
 msgstr ""
 
 #: ../html/src/manager/admin/list-payg/list-payg.tsx:68
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:52
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:50
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:13
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:484
 msgid "Host"
@@ -2945,42 +2927,49 @@ msgid "Edit Information"
 msgstr ""
 
 #: ../html/src/manager/admin/payg-shared/info/payg-info-edit.tsx:51
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:85
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:83
 msgid "Editing properties.."
 msgstr ""
 
-#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:24
+#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:22
 msgid "Last Status Update"
 msgstr ""
+
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:50
+#, fuzzy
+#| msgid "Edit"
+msgid "Edit "
+msgstr "Ẓreg"
 
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:65
 msgid "Editing ssh connection data.."
 msgstr ""
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:44
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:42
 msgid "When editing the SSH connection all needed credentials must be re-provided."
 msgstr ""
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:60
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:58
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:17
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:497
 msgid "SSH Port"
 msgstr ""
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:71
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:69
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:21
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:513
+#: ../html/src/manager/systems/details/snapshots.tsx:155
 msgid "User"
 msgstr "Aseqdac"
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:80
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:78
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:31
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:442
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:560
 msgid "SSH Private Key"
 msgstr ""
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:102
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:100
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:37
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:454
 msgid "SSH Private Key Passphrase"
@@ -3043,10 +3032,6 @@ msgstr ""
 msgid "Selected channels were scheduled successfully for syncing."
 msgstr ""
 
-#: ../html/src/manager/admin/setup/products/products.tsx:319
-msgid "The following channel installations for \"{product}\" failed. Please check log files."
-msgstr ""
-
 #: ../html/src/manager/admin/setup/products/products.tsx:350
 msgid "A refresh of the product data is currently running in the background. Please try again later."
 msgstr ""
@@ -3101,6 +3086,18 @@ msgstr ""
 msgid "Recommended"
 msgstr ""
 
+#: ../html/src/manager/admin/setup/products/products.tsx:854
+msgid " channels sync failed"
+msgstr ""
+
+#: ../html/src/manager/admin/setup/products/products.tsx:862
+msgid " channels sync in progress"
+msgstr ""
+
+#: ../html/src/manager/admin/setup/products/products.tsx:870
+msgid " channels synced"
+msgstr ""
+
 #: ../html/src/manager/admin/setup/products/products.tsx:894
 msgid "To enable this product, the parent product should be selected first"
 msgstr ""
@@ -3117,7 +3114,7 @@ msgstr ""
 #: ../html/src/manager/content-management/shared/components/panels/sources/channels/child-channel.tsx:78
 #: ../html/src/manager/systems/activation-key/child-channels.tsx:144
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:494
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:558
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:560
 msgid "recommended"
 msgstr ""
 
@@ -3348,15 +3345,15 @@ msgstr ""
 msgid "AppStreams"
 msgstr ""
 
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:59
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:61
 msgid "Please review the changes below before scheduling an action to apply the changes."
 msgstr ""
 
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:77
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:79
 msgid "Streams to be enabled:"
 msgstr ""
 
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:88
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:90
 msgid "Streams to be disabled:"
 msgstr ""
 
@@ -3381,15 +3378,13 @@ msgid "Affected, patches available in channels which are not assigned"
 msgstr ""
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:45
-msgid "The client is affected by a vulnerability and we have a patch for it, but the channel(s) offering the patch are not assigned to the client."
+#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:53
+#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:89
+msgid "The client is affected by a vulnerability and we have a patch for it,"
 msgstr ""
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:51
 msgid "Affected, patches available in a Product Migration target"
-msgstr ""
-
-#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:53
-msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch requires migrating the product to a newer version."
 msgstr ""
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:59
@@ -3426,15 +3421,11 @@ msgid "Affected, patch is unavailable in relevant channels"
 msgstr ""
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:81
-msgid "The client is affected by a vulnerability for which a patch has been released, but the patch can't be found in the relevant channels."
+msgid "The client is affected by a vulnerability for which a patch has been released,"
 msgstr ""
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:87
 msgid "Affected, partial patch available in assigned channel"
-msgstr ""
-
-#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:89
-msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch will only update some of the vulnerable packages."
 msgstr ""
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:95
@@ -3554,6 +3545,12 @@ msgstr ""
 msgid "An unexpected error occurred."
 msgstr ""
 
+#: ../html/src/manager/audit/scap/create-scap-content.tsx:91
+#, fuzzy
+#| msgid "Delete"
+msgid "Edit SCAP Content"
+msgstr "Kkes"
+
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:108
 msgid "SCAP Datastream File"
 msgstr ""
@@ -3578,6 +3575,15 @@ msgstr ""
 
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:133
 msgid "Upload the XCCDF file (*-xccdf.xml)"
+msgstr ""
+
+#: ../html/src/manager/audit/scap/create-scap-content.tsx:145
+#: ../html/src/manager/audit/scap/create-scap-policy.tsx:313
+#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:139
+#: ../html/src/manager/images/image-profile-edit.tsx:495
+#: ../html/src/manager/images/image-store-edit.tsx:212
+#: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:199
+msgid "Update"
 msgstr ""
 
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:125
@@ -3617,22 +3623,25 @@ msgstr ""
 msgid "Back to List"
 msgstr ""
 
-#: ../html/src/manager/audit/scap/create-scap-policy.tsx:313
-#: ../html/src/manager/images/image-profile-edit.tsx:495
-#: ../html/src/manager/images/image-store-edit.tsx:212
-#: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:199
-msgid "Update"
-msgstr ""
-
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:83
 msgid "An error occurred while saving the tailoring file."
 msgstr ""
+
+#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:94
+#, fuzzy
+#| msgid "Edit "
+msgid "Edit Tailoring File"
+msgstr "Ẓreg "
 
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:113
 #, fuzzy
 #| msgid "Create"
 msgid "Current File"
 msgstr "Snulfu-d"
+
+#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:122
+msgid "Replace File (optional)"
+msgstr ""
 
 #: ../html/src/manager/audit/scap/list-scap-content.tsx:42
 msgid "SCAP content has been deleted."
@@ -4203,7 +4212,7 @@ msgstr ""
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:47
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:79
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties.utils.ts:4
-#: ../html/src/manager/images/image-build.tsx:391
+#: ../html/src/manager/images/image-build.tsx:401
 #: ../html/src/manager/images/image-view.tsx:702
 #: ../html/src/manager/systems/details/mgr-server-info.tsx:87
 msgid "Version"
@@ -4242,7 +4251,7 @@ msgstr ""
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:237
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:69
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:133
-#: ../html/src/manager/images/image-build.tsx:423
+#: ../html/src/manager/images/image-build.tsx:435
 #: ../html/src/manager/images/image-profiles.tsx:199
 #: ../html/src/manager/images/image-view-overview.tsx:630
 #: ../html/src/manager/images/image-view-overview.tsx:739
@@ -4630,7 +4639,7 @@ msgstr ""
 msgid "Version {version} successfully built into {environmentName}"
 msgstr ""
 
-#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:51
+#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:49
 msgid "Insert before"
 msgstr ""
 
@@ -4759,19 +4768,19 @@ msgid "Version {version} successfully promoted into {environmentName}"
 msgstr ""
 
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-create.tsx:14
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:55
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:53
 msgid "Project Properties"
 msgstr ""
 
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:37
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:35
 msgid "(draft - not built) - Check the changes below"
 msgstr ""
 
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:51
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:49
 msgid "Edit Properties"
 msgstr ""
 
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:68
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:66
 msgid "Project properties updated successfully"
 msgstr ""
 
@@ -4805,7 +4814,7 @@ msgstr ""
 
 #: ../html/src/manager/content-management/shared/components/panels/sources/channels/channels-selection.tsx:198
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:543
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:616
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:618
 msgid "Child Channels"
 msgstr ""
 
@@ -4831,7 +4840,7 @@ msgstr ""
 
 #: ../html/src/manager/content-management/shared/components/panels/sources/channels/child-channel.tsx:83
 #: ../html/src/manager/systems/activation-key/child-channels.tsx:149
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:563
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:565
 msgid "mandatory"
 msgstr ""
 
@@ -4843,7 +4852,7 @@ msgstr ""
 #: ../html/src/manager/content-management/shared/components/panels/sources/channels/recommended-toggle.tsx:26
 #: ../html/src/manager/systems/activation-key/child-channels.tsx:173
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:434
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:605
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:607
 msgid "include recommended"
 msgstr ""
 
@@ -4854,6 +4863,7 @@ msgstr ""
 #: ../html/src/manager/maintenance/edit/schedule-edit.tsx:105
 #: ../html/src/manager/notifications/notifications-list.tsx:139
 #: ../html/src/manager/state/highstate-summary.tsx:90
+#: ../html/src/manager/systems/details/snapshots.tsx:147
 msgid "Type"
 msgstr ""
 
@@ -4870,7 +4880,7 @@ msgid "Sources edited successfully"
 msgstr ""
 
 #: ../html/src/manager/content-management/shared/components/panels/sources/sources.tsx:144
-#: ../html/src/manager/images/image-build.tsx:312
+#: ../html/src/manager/images/image-build.tsx:322
 msgid "Software Channels"
 msgstr ""
 
@@ -4883,22 +4893,22 @@ msgid "The page you requested, {currentUrl}, was not found."
 msgstr ""
 
 #: ../html/src/manager/errors/not-found.tsx:10
-msgid "If you typed this address into your browser, double-check the spelling and capitalization. The address you are copying may also be outdated."
+msgid "If you typed this address into your browser, double-check the spelling and capitalization."
 msgstr ""
 
 #: ../html/src/manager/errors/not-found.tsx:16
-msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your browser to try a different link, or use the top (or left) navigation bars to find the page you are looking for."
+msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
 msgstr ""
 
 #: ../html/src/manager/errors/not-found.tsx:23
-msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was created. Use the top (or left) navigation bars to find the page you are looking for, and if you find the document be sure to update your bookmark."
+msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was "
 msgstr ""
 
 #: ../html/src/manager/errors/not-found.tsx:30
-msgid "If you feel you've reached this page in error, please contact us with details of how you received this message."
+msgid "If you feel you've reached this page in error, please contact us with details of how you received "
 msgstr ""
 
-#: ../html/src/manager/groups/config-channels/group-config-channels.tsx:27
+#: ../html/src/manager/groups/config-channels/group-config-channels.tsx:29
 msgid "Applying the config channels has been scheduled for each minion server in this group"
 msgstr ""
 
@@ -4952,68 +4962,68 @@ msgstr ""
 msgid "There was an error while scheduling a task. Please make sure that the task scheduler is running."
 msgstr ""
 
-#: ../html/src/manager/images/image-build.tsx:213
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1046
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:384
+#: ../html/src/manager/images/image-build.tsx:223
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1059
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:386
 msgid "Action has been successfully added to the Action Chain "
 msgstr ""
 
-#: ../html/src/manager/images/image-build.tsx:218
+#: ../html/src/manager/images/image-build.tsx:228
 msgid "Building the image has been "
 msgstr ""
 
-#: ../html/src/manager/images/image-build.tsx:219
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:273
-#: ../html/src/manager/minion/config-channels/minion-config-channels.tsx:29
+#: ../html/src/manager/images/image-build.tsx:229
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:277
+#: ../html/src/manager/minion/config-channels/minion-config-channels.tsx:31
 #: ../html/src/manager/minion/packages/use-package-states.api.tsx:50
 #: ../html/src/manager/systems/proxy.tsx:69
 #: ../html/src/manager/systems/proxy.tsx:73
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:393
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:395
 msgid "scheduled"
 msgstr ""
 
-#: ../html/src/manager/images/image-build.tsx:250
+#: ../html/src/manager/images/image-build.tsx:260
 msgid "Profile Summary"
 msgstr ""
 
-#: ../html/src/manager/images/image-build.tsx:256
+#: ../html/src/manager/images/image-build.tsx:266
 msgid "Edit Profile Summary"
 msgstr ""
 
-#: ../html/src/manager/images/image-build.tsx:276
+#: ../html/src/manager/images/image-build.tsx:286
 msgid "No profile selected"
 msgstr ""
 
-#: ../html/src/manager/images/image-build.tsx:287
+#: ../html/src/manager/images/image-build.tsx:297
 #: ../html/src/manager/images/image-profile-edit.tsx:539
 msgid "Image Type"
 msgstr ""
 
-#: ../html/src/manager/images/image-build.tsx:291
+#: ../html/src/manager/images/image-build.tsx:301
 #: ../html/src/manager/images/image-import.tsx:255
 msgid "Image Store"
 msgstr ""
 
-#: ../html/src/manager/images/image-build.tsx:295
+#: ../html/src/manager/images/image-build.tsx:305
 msgid "Path"
 msgstr ""
 
-#: ../html/src/manager/images/image-build.tsx:299
+#: ../html/src/manager/images/image-build.tsx:309
 #: ../html/src/manager/images/image-import.tsx:230
 #: ../html/src/manager/images/image-profile-edit.tsx:398
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:582
 msgid "Activation Key"
 msgstr ""
 
-#: ../html/src/manager/images/image-build.tsx:355
+#: ../html/src/manager/images/image-build.tsx:365
 msgid "Build Image"
 msgstr ""
 
-#: ../html/src/manager/images/image-build.tsx:371
+#: ../html/src/manager/images/image-build.tsx:381
 msgid "Image Profile"
 msgstr ""
 
-#: ../html/src/manager/images/image-build.tsx:401
+#: ../html/src/manager/images/image-build.tsx:411
 #: ../html/src/manager/images/image-import.tsx:290
 msgid "Build Host"
 msgstr ""
@@ -5093,6 +5103,10 @@ msgid "Create additional custom info keys"
 msgstr ""
 
 #: ../html/src/manager/images/image-profile-edit.tsx:517
+msgid "Edit Image Profile: '"
+msgstr ""
+
+#: ../html/src/manager/images/image-profile-edit.tsx:517
 #: ../html/src/manager/images/image-profiles.tsx:147
 #: ../html/src/manager/images/image-profiles.tsx:148
 msgid "Create Image Profile"
@@ -5157,6 +5171,10 @@ msgstr ""
 
 #: ../html/src/manager/images/image-store-edit.tsx:165
 msgid "Use credentials"
+msgstr ""
+
+#: ../html/src/manager/images/image-store-edit.tsx:234
+msgid "Edit Image Store: '"
 msgstr ""
 
 #: ../html/src/manager/images/image-store-edit.tsx:234
@@ -5241,12 +5259,28 @@ msgstr ""
 msgid "Go to event"
 msgstr ""
 
+#: ../html/src/manager/images/image-view-overview.tsx:56
+msgid " is queued"
+msgstr ""
+
 #: ../html/src/manager/images/image-view-overview.tsx:63
 msgid "In progress"
 msgstr ""
 
+#: ../html/src/manager/images/image-view-overview.tsx:68
+msgid " in progress"
+msgstr ""
+
 #: ../html/src/manager/images/image-view-overview.tsx:75
 msgid "Successful"
+msgstr ""
+
+#: ../html/src/manager/images/image-view-overview.tsx:80
+msgid " is successful"
+msgstr ""
+
+#: ../html/src/manager/images/image-view-overview.tsx:92
+msgid " has failed"
 msgstr ""
 
 #: ../html/src/manager/images/image-view-overview.tsx:99
@@ -5267,6 +5301,12 @@ msgstr ""
 #: ../html/src/manager/images/image-view.tsx:534
 msgid "Built externally"
 msgstr ""
+
+#: ../html/src/manager/images/image-view-overview.tsx:134
+#, fuzzy
+#| msgid "Status"
+msgid " Status"
+msgstr "Addad"
 
 #: ../html/src/manager/images/image-view-overview.tsx:139
 msgid "Picked Up"
@@ -5313,11 +5353,6 @@ msgstr ""
 
 #: ../html/src/manager/images/image-view-overview.tsx:354
 msgid "Edit store"
-msgstr ""
-
-#: ../html/src/manager/images/image-view-overview.tsx:469
-#: ../html/src/manager/images/image-view.tsx:801
-msgid "Instance Details for \"{name}\""
 msgstr ""
 
 #: ../html/src/manager/images/image-view-overview.tsx:524
@@ -5456,6 +5491,7 @@ msgid "Advisory"
 msgstr ""
 
 #: ../html/src/manager/images/image-view-patches.tsx:101
+#: ../html/src/manager/systems/details/snapshots.tsx:117
 msgid "Updated"
 msgstr ""
 
@@ -5777,10 +5813,6 @@ msgstr ""
 msgid "Current Schedule"
 msgstr ""
 
-#: ../html/src/manager/maintenance/edit/calendar-edit.tsx:117
-msgid "Url \"{url}\" is invalid"
-msgstr ""
-
 #: ../html/src/manager/maintenance/edit/calendar-edit.tsx:142
 msgid "Calendar data"
 msgstr ""
@@ -5810,12 +5842,12 @@ msgid "Refreshing the calendar will reschedule all affected actions."
 msgstr ""
 
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:40
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:250
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:274
 msgid "Update "
 msgstr ""
 
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:40
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:250
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:274
 msgid "Create "
 msgstr ""
 
@@ -5868,12 +5900,24 @@ msgstr ""
 msgid "Below is a list of Maintenance Calendars available to the current user."
 msgstr ""
 
+#: ../html/src/manager/maintenance/list/maintenance-windows-list.tsx:48
+msgid "schedule"
+msgstr ""
+
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:29
 msgid "No schedules created. Use Create to add a schedule."
 msgstr ""
 
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:86
 msgid "This will remove the schedule from all the systems assigned to it."
+msgstr ""
+
+#: ../html/src/manager/maintenance/maintenance-windows.tsx:144
+msgid "successfully"
+msgstr ""
+
+#: ../html/src/manager/maintenance/maintenance-windows.tsx:177
+msgid "Error when deleting the "
 msgstr ""
 
 #: ../html/src/manager/maintenance/maintenance-windows.tsx:190
@@ -6022,66 +6066,62 @@ msgstr "Ẓreg"
 msgid "Edit variables"
 msgstr "Ẓreg "
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:139
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:141
 msgid "Loading playbook contents.."
 msgstr ""
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:145
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:242
-#: ../html/src/manager/state/highstate.tsx:121
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:147
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:258
+#: ../html/src/manager/state/highstate.tsx:123
 msgid "Test mode"
 msgstr ""
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:150
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:152
 msgid "Back to playbook list"
 msgstr ""
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:156
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:158
 msgid "Schedule playbook execution"
 msgstr ""
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:166
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:168
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:80
 msgid "Change Playbook"
 msgstr ""
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:167
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:169
 msgid "Choose a different Playbook"
 msgstr ""
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:173
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:175
 msgid "Save the current Playbook"
 msgstr ""
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:183
-msgid "Playbook \"{name}\""
-msgstr ""
-
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:192
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:194
 msgid "Schedule Playbook Execution"
 msgstr ""
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:211
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:215
 msgid "Inventory Path"
 msgstr ""
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:225
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:229
 msgid "Flush Ansible fact cache"
 msgstr ""
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:226
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:230
 msgid "Clear the fact cache for every host in inventory"
 msgstr ""
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:235
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:239
 msgid "Playbook Content"
 msgstr ""
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:265
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:269
 msgid "Action has been successfully added to action chain"
 msgstr ""
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:272
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:276
 msgid "Playbook execution has been"
 msgstr ""
 
@@ -6139,31 +6179,31 @@ msgstr ""
 msgid "Name and value"
 msgstr ""
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:310
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:316
 msgid "Remediation has been "
 msgstr ""
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:399
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:405
 msgid "Saving..."
 msgstr ""
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:399
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:405
 msgid "Save Custom Remediation"
 msgstr ""
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:408
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:414
 msgid "Delete Custom Remediation"
 msgstr ""
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:461
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:467
 msgid "Original"
 msgstr ""
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:472
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:478
 msgid "Custom"
 msgstr ""
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:495
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:503
 msgid "Apply Remediation"
 msgstr ""
 
@@ -6171,7 +6211,7 @@ msgstr ""
 msgid "OpenSCAP is not available on this system. Please install the package ''{package}'' to enable SCAP scanning."
 msgstr ""
 
-#: ../html/src/manager/minion/config-channels/minion-config-channels.tsx:28
+#: ../html/src/manager/minion/config-channels/minion-config-channels.tsx:30
 msgid "Applying the config channels has been "
 msgstr ""
 
@@ -6303,237 +6343,241 @@ msgstr ""
 msgid "Scheduling proxy configuration action..."
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:88
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:90
 #: ../html/src/manager/proxy/container-config.tsx:139
 msgid "Request interrupted or invalid response received from the server."
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:137
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:139
 msgid "Proxy Configuration"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:141
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:143
 msgid "Convert an already onboarded minion to a proxy or update the configuration of an existing proxy."
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:151
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:153
 msgid "Convert Minion to Proxy"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:155
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:157
 #: ../html/src/manager/proxy/container-config.tsx:207
 msgid "Parent FQDN"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:156
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:158
 #: ../html/src/manager/proxy/container-config.tsx:210
 msgid "The FQDN of the parent (server or proxy) to connect to."
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:158
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:160
 #: ../html/src/manager/proxy/container-config.tsx:209
 msgid "e.g., server.domain.com"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:166
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:168
 #: ../html/src/manager/proxy/container-config.tsx:218
 msgid "Proxy SSH port"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:167
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:169
 #: ../html/src/manager/proxy/container-config.tsx:219
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:508
 msgid "Port range: 1 - 65535"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:176
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:178
 #: ../html/src/manager/proxy/container-config.tsx:228
 msgid "Max Squid cache size"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:177
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:179
 msgid "The maximum value of the Squid cache in Gigabytes"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:180
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:182
 msgid "e.g., 100"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:187
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:189
 #: ../html/src/manager/proxy/container-config.tsx:239
 msgid "Proxy admin email"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:188
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:190
 #: ../html/src/manager/proxy/container-config.tsx:240
 msgid "The container-based proxy administrator email address"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:189
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:191
 #: ../html/src/manager/proxy/container-config.tsx:241
 msgid "e.g., proxy.admin@mycompany.com"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:198
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:199
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:200
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:201
 msgid "Certificates"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:207
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:209
 msgid "Keep"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:208
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:210
 msgid "Replace"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:219
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:221
 msgid "Keeping the current certificates means no changes will be made to the Root CA, Intermediate CAs, Proxy certificate, or Proxy SSL private key."
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:230
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:232
 msgid "Root CA"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:231
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:233
 msgid "Certificate authority that issued the proxy certificate (PEM format)"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:240
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:242
 #: ../html/src/manager/proxy/container-config.tsx:342
 msgid "Intermediate CAs"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:250
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:252
 msgid "An intermediate CA certificate (PEM format)"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:262
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:263
 #: ../html/src/manager/proxy/container-config.tsx:363
 msgid "Proxy certificate"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:263
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:264
 msgid "SSL certificate issued for the proxy system (PEM format)"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:271
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:272
 #: ../html/src/manager/proxy/container-config.tsx:372
 msgid "Proxy SSL private key"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:272
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:273
 msgid "SSL private key for the proxy system (PEM format)"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:283
 #: ../html/src/manager/minion/proxy/proxy-config.tsx:284
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:285
 msgid "Source"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:292
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:293
 msgid "RPM"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:293
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:294
 msgid "Registry"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:303
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:304
 msgid "The availability of container images depends on your environment’s connectivity. In air-gapped/restricted environments, using RPM as the source mode is recommended to ensure all required images are available locally. Selecting an incompatible source mode may result in deployment failures."
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:313
 #: ../html/src/manager/minion/proxy/proxy-config.tsx:314
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:315
 msgid "Registry Source"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:321
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:322
 msgid "Simple"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:322
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:323
 msgid "Advanced"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:330
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:331
 msgid "Registry URL"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:338
-msgid "Containers Tag"
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:332
+msgid "e.g., "
 msgstr ""
 
 #: ../html/src/manager/minion/proxy/proxy-config.tsx:339
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:359
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:376
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:393
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:410
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:427
+msgid "Containers Tag"
+msgstr ""
+
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:340
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:360
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:377
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:394
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:411
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:428
 msgid "e.g. {registryTagExample}"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:350
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:351
 msgid "HTTPD URL"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:351
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:352
 msgid "e.g., {registryUrlExample}/proxy-httpd"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:358
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:359
 msgid "HTTPD Tag"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:367
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:368
 msgid "Salt Broker URL"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:368
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:369
 msgid "e.g. {registryUrlExample}/proxy-salt-broker"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:375
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:376
 msgid "Salt Broker Tag"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:384
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:385
 msgid "Squid URL"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:385
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:386
 msgid "e.g. {registryUrlExample}/proxy-squid"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:392
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:393
 msgid "Squid Tag"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:401
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:402
 msgid "SSH URL"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:402
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:403
 msgid "e.g. {registryUrlExample}/proxy-ssh"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:409
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:410
 msgid "SSH Tag"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:418
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:419
 msgid "TFTPD URL"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:419
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:420
 msgid "e.g. {registryUrlExample}/proxy-tftpd"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:426
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:427
 msgid "TFTPD Tag"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:437
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:438
 msgid "Apply"
 msgstr ""
 
@@ -6547,7 +6591,7 @@ msgid "Install Program Temporary Fixes (PTFs)"
 msgstr ""
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:27
-msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. These packages are only meant to address a specific open issue. Please follow the instructions from customer support before proceeding with the installation."
+msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. "
 msgstr ""
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:31
@@ -6567,7 +6611,7 @@ msgid "Remove Program Temporary Fixes (PTFs)"
 msgstr ""
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:27
-msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. These PTFs may be scheduled for removal by selecting them and clicking \"Remove PTF\" below. Please note that removing any non-obsolete PTF will result in the installation of the most recent versions of the packages that are part of the PTF."
+msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. "
 msgstr ""
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:32
@@ -6635,7 +6679,7 @@ msgid "All Messages"
 msgstr ""
 
 #: ../html/src/manager/notifications/notifications-list.tsx:223
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:148
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:154
 msgid "show details"
 msgstr ""
 
@@ -6683,7 +6727,7 @@ msgstr ""
 msgid "Error connecting to server. Refresh the page to try again."
 msgstr ""
 
-#: ../html/src/manager/organizations/config-channels/org-config-channels.tsx:27
+#: ../html/src/manager/organizations/config-channels/org-config-channels.tsx:29
 msgid "Applying the config channels has been scheduled for each minion server in this organization"
 msgstr ""
 
@@ -6945,21 +6989,21 @@ msgstr ""
 msgid "Action scheduled on selected minions"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:268
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:292
 msgid "Schedule Recurring Action"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:277
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:301
 #: ../html/src/manager/recurring/recurring-actions-list.tsx:193
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:35
 msgid "Action Type"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:300
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:324
 msgid "Configure states to execute"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:314
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:339
 msgid "SCAP Policies"
 msgstr ""
 
@@ -7003,11 +7047,11 @@ msgstr ""
 msgid "Group"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions.tsx:134
+#: ../html/src/manager/recurring/recurring-actions.tsx:135
 msgid "Error when deleting the action. Check if Taskomatic is running"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions.tsx:149
+#: ../html/src/manager/recurring/recurring-actions.tsx:150
 msgid "The below times are displayed in the server time zone {timeZone}. The scheduled time will be the server time."
 msgstr ""
 
@@ -7033,7 +7077,7 @@ msgstr ""
 
 #. Value options for filtering by Action Type in recurring actions list
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:10
-#: ../html/src/manager/state/highstate.tsx:148
+#: ../html/src/manager/state/highstate.tsx:150
 msgid "Highstate"
 msgstr ""
 
@@ -7251,11 +7295,11 @@ msgstr ""
 msgid "System Group"
 msgstr ""
 
-#: ../html/src/manager/state/highstate.tsx:70
+#: ../html/src/manager/state/highstate.tsx:72
 msgid "Applying the highstate has been <link>scheduled</link>."
 msgstr ""
 
-#: ../html/src/manager/state/highstate.tsx:129
+#: ../html/src/manager/state/highstate.tsx:131
 msgid "Apply Highstate"
 msgstr ""
 
@@ -7277,6 +7321,14 @@ msgstr ""
 
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:112
 msgid "Base Channel:"
+msgstr ""
+
+#: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:133
+msgid "${defaultChannelName}"
+msgstr ""
+
+#: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:143
+msgid "${this.getDefaultBase().name}"
 msgstr ""
 
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:153
@@ -7324,7 +7376,7 @@ msgstr ""
 #: ../html/src/manager/systems/all-list.tsx:173
 #: ../html/src/manager/systems/list-filter.tsx:50
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:145
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:590
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:592
 msgid "Base Channel"
 msgstr ""
 
@@ -7363,6 +7415,10 @@ msgstr ""
 
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:123
 msgid "Don't change"
+msgstr ""
+
+#: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:126
+msgid " (No system to disable)"
 msgstr ""
 
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:135
@@ -7480,7 +7536,7 @@ msgstr ""
 msgid "Are you sure you want to close this page while bootstrapping is in progress ?"
 msgstr ""
 
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:119
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:123
 #: ../html/src/manager/systems/coco/ssm-settings.tsx:65
 msgid "Confidential Computing Capability"
 msgstr ""
@@ -7537,6 +7593,67 @@ msgstr ""
 #: ../html/src/manager/systems/details/mgr-server-info.tsx:112
 #: ../html/src/manager/systems/details/mgr-server-info.tsx:113
 msgid "Regenerate Reporting Database Password"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:57
+#: ../html/src/manager/systems/details/snapshots.tsx:60
+msgid "Unable to load snapshot information."
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:87
+msgid "The action has been "
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:108
+msgid "Refresh Snapshots"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:112
+msgid "Btrfs Snapshots"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:125
+msgid "No snapshots available."
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:129
+msgid "#"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:136
+msgid "active"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:141
+msgid "default"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:150
+msgid "Pre #"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:154
+msgid "Date"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:158
+msgid "Used Space"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:162
+#, fuzzy
+#| msgid "Clear"
+msgid "Cleanup"
+msgstr "Sfeḍ"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:164
+#, fuzzy
+#| msgid "User"
+msgid "Userdata"
+msgstr "Aseqdac"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:191
+msgid "Unable to schedule snapshot refresh."
 msgstr ""
 
 #: ../html/src/manager/systems/list-filter.tsx:4
@@ -7636,64 +7753,64 @@ msgstr ""
 msgid "Virtual System"
 msgstr ""
 
-#: ../html/src/manager/systems/product-migration/migration-from-dry-run.tsx:58
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:96
+#: ../html/src/manager/systems/product-migration/migration-from-dry-run.tsx:64
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:102
 msgid "Product Migration - Schedule outcome"
 msgstr ""
 
-#: ../html/src/manager/systems/product-migration/migration-from-dry-run.tsx:61
+#: ../html/src/manager/systems/product-migration/migration-from-dry-run.tsx:67
 msgid "Product Migration - Confirm from dry run"
 msgstr ""
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:87
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:93
 msgid "Product Migration - Choose target product"
 msgstr ""
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:90
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:96
 msgid "Product Migration - Select channels"
 msgstr ""
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:93
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:99
 msgid "Product Migration - Schedule"
 msgstr ""
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:105
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:111
 msgid "Unknown base product"
 msgstr ""
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:118
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:124
 msgid "Show product details"
 msgstr ""
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:134
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:140
 msgid "The products installed on this system can be migrated"
 msgstr ""
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:137
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:143
 msgid "The products installed on this system cannot be migrated"
 msgstr ""
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:143
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:149
 msgid "The products installed on this system can be migrated."
 msgstr ""
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:162
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:168
 msgid "Base Product"
 msgstr ""
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:164
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:170
 msgid "Can be migrated?"
 msgstr ""
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:220
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:226
 msgid "Product details for {system}"
 msgstr ""
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:224
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:230
 msgid "These are the products currently installed on {system}:"
 msgstr ""
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:235
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:241
 msgid "The systems currently selected cannot be migrated in batch."
 msgstr ""
 
@@ -7790,12 +7907,12 @@ msgid "Desired base Channel"
 msgstr ""
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:225
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:474
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:476
 msgid "SUSE Channels"
 msgstr ""
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:230
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:500
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:502
 msgid "Custom Channels"
 msgstr ""
 
@@ -7804,13 +7921,13 @@ msgid "Systems subscribed to"
 msgstr ""
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:428
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:640
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:660
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:642
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:662
 msgid "(Couldn't determine new base channel)"
 msgstr ""
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:452
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:674
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:676
 msgid "system(s) to subscribe"
 msgstr ""
 
@@ -7819,7 +7936,7 @@ msgid "(none)"
 msgstr ""
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:468
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:685
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:687
 msgid "system(s) incompatible"
 msgstr ""
 
@@ -7848,83 +7965,83 @@ msgid "To unsubscribe selected systems from a channel, check Unsubscribed for th
 msgstr ""
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:561
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:728
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:732
 msgid "Systems to subscribe to"
 msgstr ""
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:652
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:654
 msgid "(None)"
 msgstr ""
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:662
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:664
 msgid " (system default)"
 msgstr ""
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:710
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:712
 msgid "Channel Changes Overview"
 msgstr ""
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:757
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:761
 msgid "Channel Changes Actions"
 msgstr ""
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:786
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:790
 msgid "Scheduled"
 msgstr ""
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:794
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:798
 msgid "Unknown error. Could not schedule channel change"
 msgstr ""
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:868
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:874
 msgid "of"
 msgstr ""
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:917
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:923
 msgid "Some changes scheduled successfully."
 msgstr ""
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1053
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1066
 msgid "Channel changes scheduled."
 msgstr ""
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1081
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1107
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:578
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1094
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1120
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:580
 msgid "Next"
 msgstr ""
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1100
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1131
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:681
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1113
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1146
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:683
 msgid "Prev"
 msgstr ""
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:247
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:463
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:248
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:465
 msgid "(none, disable service)"
 msgstr ""
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:392
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:394
 msgid "Changing the channels has been "
 msgstr ""
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:595
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:597
 msgid "You can change the base software channel your system is subscribed to. The system will be unsubscribed from all software channels, and subscribed to the new base software channel."
 msgstr ""
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:621
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:623
 msgid "This system is subscribed to the checked channels beneath, if any. Disabled checkboxes indicate channels that can't be manually subscribed or unsubscribed from."
 msgstr ""
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:640
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:641
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:719
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:720
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:642
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:643
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:721
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:722
 msgid "No child channels available."
 msgstr ""
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:673
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:675
 msgid "Confirm Software Channel Change"
 msgstr ""
 
@@ -8059,25 +8176,9 @@ msgstr ""
 msgid "Resource not found."
 msgstr ""
 
-#, fuzzy
-#~| msgid "Edit"
-#~ msgid "Edit "
-#~ msgstr "Ẓreg"
-
-#, fuzzy
-#~| msgid "Delete"
-#~ msgid "Edit SCAP Content"
-#~ msgstr "Kkes"
-
-#, fuzzy
-#~| msgid "Edit "
-#~ msgid "Edit Tailoring File"
-#~ msgstr "Ẓreg "
-
-#, fuzzy
-#~| msgid "Status"
-#~ msgid " Status"
-#~ msgstr "Addad"
+#: ../html/src/utils/network.ts:106
+msgid "HTTP Error code "
+msgstr ""
 
 #~ msgid "First"
 #~ msgstr "Amezwaru"

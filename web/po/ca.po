@@ -3,12 +3,16 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
+#: ../html/src/components/input/range/Range.tsx:52
+#: ../html/src/components/input/range/Range.tsx:53
+#: ../html/src/components/input/range/Range.tsx:65
+#: ../html/src/components/input/range/Range.tsx:66
 #: ../html/src/core/intl/index.test.tsx:11
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-02 11:40+0200\n"
+"POT-Creation-Date: 2026-10-23 15:51+0200\n"
 "PO-Revision-Date: 2026-10-03 13:13+0000\n"
 "Last-Translator: David Medina <medipas@gmail.com>\n"
 "Language-Team: Catalan <https://l10n.opensuse.org/projects/uyuni/web-5-2/ca/>\n"
@@ -19,71 +23,61 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.10\n"
 
-#: ../html/javascript/spacewalk-essentials.js:416
+#: ../html/javascript/spacewalk-essentials.js:425
 msgid "remaining"
 msgstr "restant"
 
-#: ../html/javascript/spacewalk-essentials.js:435
+#: ../html/javascript/spacewalk-essentials.js:444
 msgid "The browser Internet Explorer is not supported. Try using Firefox, Chrome or Edge"
 msgstr "El navegador Internet Explorer no està suportat. Proveu d'utilitzar el Firefox, Chrome o Edge"
 
-#: ../html/src/components/CoCoScansList.tsx:78
-#: ../html/src/components/package/PackageListActionScheduler.tsx:84
-#: ../html/src/components/product-migration/utils.tsx:95
-#: ../html/src/manager/appstreams/appstreams.tsx:61
-#: ../html/src/manager/state/highstate.tsx:63
-#: ../html/src/manager/systems/appstreams/ssm-appstreams-configure.tsx:60
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:71
-msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
-msgstr "L'acció s'ha afegit correctament a la cadena d'accions <link>\"{name}\"</link>."
-
-#: ../html/src/components/CoCoScansList.tsx:85
-#: ../html/src/components/package/PackageListActionScheduler.tsx:91
+#: ../html/src/components/CoCoScansList.tsx:87
+#: ../html/src/components/package/PackageListActionScheduler.tsx:94
 #: ../html/src/components/product-migration/utils.tsx:102
 #: ../html/src/manager/minion/details/support-data.tsx:78
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:78
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:80
 msgid "The action has been <link>scheduled</link>."
 msgstr "L'acció ha estat <link>programada</link>."
 
-#: ../html/src/components/CoCoScansList.tsx:100
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:90
+#: ../html/src/components/CoCoScansList.tsx:102
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:92
 msgid "Unable to schedule action. Please check the server logs for detailed information."
 msgstr "No s'ha pogut programar l'acció. Si us plau, comproveu els registres del servidor per obtenir informació detallada."
 
-#: ../html/src/components/CoCoScansList.tsx:132
+#: ../html/src/components/CoCoScansList.tsx:134
 msgid "Confirm Attestation Execution"
 msgstr "Confirma l'execució de la prova"
 
-#: ../html/src/components/CoCoScansList.tsx:140
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:162
+#: ../html/src/components/CoCoScansList.tsx:142
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:164
 #: ../html/src/manager/admin/hub/hub-details.tsx:45
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:40
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:60
 #: ../html/src/manager/maintenance/ssm/schedule-picker.tsx:126
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:157
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:159
 #: ../html/src/manager/minion/details/support-data.tsx:145
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:250
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:112
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:274
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:116
 msgid "Schedule"
 msgstr "Programa"
 
-#: ../html/src/components/CoCoScansList.tsx:147
-#: ../html/src/components/CoCoScansList.tsx:200
-#: ../html/src/components/package/PackageListActionScheduler.tsx:191
+#: ../html/src/components/CoCoScansList.tsx:149
+#: ../html/src/components/CoCoScansList.tsx:204
+#: ../html/src/components/package/PackageListActionScheduler.tsx:194
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:43
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:260
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:284
 msgid "Back to list"
 msgstr "Torna a la llista"
 
-#: ../html/src/components/CoCoScansList.tsx:163
+#: ../html/src/components/CoCoScansList.tsx:167
 msgid "Confidential Computing Attestations"
 msgstr "Acreditacions de computació confidencial"
 
-#: ../html/src/components/CoCoScansList.tsx:173
+#: ../html/src/components/CoCoScansList.tsx:177
 msgid "Schedule Attestation"
 msgstr "Prova de la planificació"
 
-#: ../html/src/components/CoCoScansList.tsx:195
+#: ../html/src/components/CoCoScansList.tsx:199
 msgid "Attestation Report details"
 msgstr "Detalls de l'informe d'autenticació"
 
@@ -94,10 +88,6 @@ msgstr "Sense escàners"
 #: ../html/src/components/FormulaForm.tsx:24
 msgid "Formula saved. Applying the highstate is not needed for this formula."
 msgstr "Fórmula desada. No es necessita aplicar l'estat alt per a aquesta fórmula."
-
-#: ../html/src/components/FormulaForm.tsx:136
-msgid "Multiple Group formulas detected. Only one formula for \"{name}\" can be used on each system!"
-msgstr "S'han detectat diverses fórmules de grup. Només es pot usar una fórmula per a {name} a cada sistema!"
 
 #: ../html/src/components/FormulaForm.tsx:167
 msgid "Please input required fields: {fields}"
@@ -127,142 +117,154 @@ msgstr "Sense nom"
 msgid "Search by formula's group name"
 msgstr "Cerca pel nom del grup de la fórmula"
 
-#: ../html/src/components/action-schedule.tsx:49
+#: ../html/src/components/action-schedule.test.tsx:71
+#: ../html/src/components/action-schedule.tsx:318
+msgid "Comment / Reason:"
+msgstr ""
+
+#: ../html/src/components/action-schedule.tsx:51
 msgid "new action chain"
 msgstr "nova cadena d'acció"
 
-#: ../html/src/components/action-schedule.tsx:210
+#: ../html/src/components/action-schedule.tsx:212
 msgid "There are multiple maintenance schedules for selected systems. Make sure that systems in the set use at most 1 maintenance schedule if you want to schedule by date or maintenance window."
 msgstr "Hi ha múltiples horaris de manteniment per als sistemes seleccionats. Assegureu-vos que els sistemes del conjunt utilitzen com a màxim 1 planificació de manteniment si voleu programar per data o finestra de manteniment."
 
-#: ../html/src/components/action-schedule.tsx:217
+#: ../html/src/components/action-schedule.tsx:219
 msgid "No upcoming maintenance windows"
 msgstr "No hi ha finestres de manteniment properes"
 
-#: ../html/src/components/action-schedule.tsx:262
+#: ../html/src/components/action-schedule.tsx:264
 msgid "Earliest:"
 msgstr "Més primerenc:"
 
-#: ../html/src/components/action-schedule.tsx:262
+#: ../html/src/components/action-schedule.tsx:264
 msgid "Maintenance Window:"
 msgstr "Finestra de manteniment:"
 
-#: ../html/src/components/action-schedule.tsx:292
+#: ../html/src/components/action-schedule.tsx:294
 msgid "Add to:"
 msgstr "Afegeix a:"
 
-#: ../html/src/components/action-schedule.tsx:310
+#: ../html/src/components/action-schedule.tsx:326
+#, fuzzy
+#| msgid "e.g. 12345"
+msgid "e.g. Ticket #12345"
+msgstr "p. ex. 12345"
+
+#: ../html/src/components/action-schedule.tsx:338
 msgid "Loading the scheduler..."
 msgstr "S'està carregant el planificador..."
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:147
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:149
 msgid "SCAP scan has been "
 msgstr "L'escaneig SCAP ha estat "
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:148
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:311
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:150
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:317
+#: ../html/src/manager/systems/details/snapshots.tsx:88
 msgid "scheduled."
 msgstr "programat."
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:171
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:173
 msgid "Schedule New XCCDF Scan"
 msgstr "Programa una exploració XCCDF nova"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:180
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:182
 #: ../html/src/components/policies-picker.tsx:117
 msgid "SCAP Policy"
 msgstr "Política d'SCAP"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:184
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:186
 msgid "No Policy Selected"
 msgstr "No s'ha seleccionat cap política"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:194
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:196
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:175
 #: ../html/src/manager/audit/scap/list-scap-content.tsx:111
 msgid "SCAP Content"
 msgstr "Contingut d'SCAP"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:198
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:200
 msgid "SCAP Content is required."
 msgstr "El contingut d'SCAP és obligatori."
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:227
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:229
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:196
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:325
 msgid "XCCDF Profile"
 msgstr "Perfil d'XCCDF"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:231
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:233
 msgid "XCCDF Profile is required."
 msgstr "Cal un perfil d'XCCDF."
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:238
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:240
 msgid "Select XCCDF profile..."
 msgstr "Selecciona el perfil d'XCCDF..."
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:253
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:255
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:212
 msgid "Tailoring File"
 msgstr "Fitxer de personalització"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:257
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:259
 msgid "Select Tailoring file..."
 msgstr "Seleccioneu el fitxer de personalització..."
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:276
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:278
 msgid "Profile from Tailoring File"
 msgstr "Perfil del fitxer de personalització"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:281
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:283
 msgid "Select profile..."
 msgstr "Selecciona el perfil..."
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:292
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:294
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:248
 msgid "Advanced Arguments"
 msgstr "Arguments avançats"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:296
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:298
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:252
 msgid "e.g: --rule <rule_id> --remediate"
 msgstr "p. ex.: --rule <id_regla> --remediate"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:297
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:299
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:253
 msgid "Additional command-line arguments for oscap"
 msgstr "Arguments addicionals de la línia d'ordres per a oscap"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:302
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:304
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:258
 msgid "OVAL Files"
 msgstr "Fitxers d'OVALS"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:306
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:308
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:262
 msgid "e.g: /usr/share/xml/scap/suse-sles15-cve.xml"
 msgstr "p. ex.: /usr/share/xml/scap/suse-sles15-color.xml"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:307
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:309
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:263
 msgid "Comma-separated list of OVAL files"
 msgstr "Llista de fitxers d'OVAL separats per comes"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:310
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:312
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:266
 msgid "Note: Paths to local OVAL definitions on target system (comma separated)"
 msgstr "Nota: camins a les definicions d'OVAL locals al sistema de destinació (separades per comes)"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:316
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:318
 msgid "Fetch Remote Content"
 msgstr "Obteniu contingut remot"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:332
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:334
 msgid "This requires internet and a lot of memory, make sure this minion has enough memory available!"
 msgstr "Això requereix internet i molta memòria, assegureu-vos que aquest minion tingui prou memòria disponible!"
 
-#: ../html/src/components/audit/schedule-scap-scan-form.tsx:357
-#: ../html/src/manager/state/highstate.tsx:142
+#: ../html/src/components/audit/schedule-scap-scan-form.tsx:361
+#: ../html/src/manager/state/highstate.tsx:144
 msgid "Create Recurring"
 msgstr "Crea recurrent"
 
@@ -296,7 +298,7 @@ msgstr "Cognom"
 #: ../html/src/manager/content-management/list-filters/list-filters.tsx:198
 #: ../html/src/manager/content-management/list-projects/list-projects.tsx:97
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:139
-#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:28
+#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:26
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-form.tsx:21
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-view.tsx:37
 #: ../html/src/manager/images/image-view.tsx:701
@@ -312,10 +314,6 @@ msgstr "Nom"
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:32
 msgid "Attestations"
 msgstr "Acreditacions"
-
-#: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:41
-msgid "No attestation report available. Schedule an execution to create one."
-msgstr "No hi ha cap informe d'atestat disponible. Programeu una execució per crear-ne un."
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:48
 msgid "Attestation"
@@ -338,7 +336,7 @@ msgstr "La prova {identifier} s'executa el dia {date} a les {time}"
 #: ../html/src/manager/systems/all-list.tsx:94
 #: ../html/src/manager/systems/list-filter.tsx:43
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:78
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:770
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:774
 msgid "System"
 msgstr "Sistema"
 
@@ -360,7 +358,7 @@ msgstr "Darrera modificació"
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:97
 #: ../html/src/manager/admin/list-payg/list-payg.tsx:84
-#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:18
+#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:16
 #: ../html/src/manager/admin/task-engine-status/taskotop.tsx:231
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:391
 #: ../html/src/manager/audit/scap/scap-policy-details.tsx:259
@@ -368,8 +366,8 @@ msgstr "Darrera modificació"
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:57
 #: ../html/src/manager/images/image-view-runtime.tsx:138
 #: ../html/src/manager/images/image-view.tsx:729
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:165
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:780
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:171
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:784
 #: ../html/src/manager/systems/virtual-list.tsx:93
 msgid "Status"
 msgstr "Estat"
@@ -410,7 +408,7 @@ msgstr "Accions"
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:52
 #: ../html/src/manager/recurring/recurring-actions-list.tsx:205
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:386
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:163
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:169
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:77
 msgid "Details"
 msgstr "Detalls"
@@ -546,7 +544,7 @@ msgstr "Seleccioneu una planificació"
 #: ../html/src/manager/minion/ansible/edit-ansible-path.tsx:15
 #: ../html/src/manager/minion/ansible/edit-ansible-vars-modal.tsx:98
 #: ../html/src/manager/minion/ansible/new-ansible-path.tsx:33
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:172
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:174
 #: ../html/src/manager/minion/packages/package-states.tsx:193
 msgid "Save"
 msgstr "Desa"
@@ -567,7 +565,7 @@ msgstr "N/A"
 msgid "Create {label}"
 msgstr "Crea {label}"
 
-#: ../html/src/components/config-channels.tsx:38
+#: ../html/src/components/config-channels.tsx:39
 msgid "Configuration Channels"
 msgstr "Canals de configuració"
 
@@ -609,7 +607,7 @@ msgstr "Esteu segur que voleu {action} el {name} seleccionat? ({count} {name}s s
 #: ../html/src/components/steps-progress-bar.tsx:62
 #: ../html/src/manager/admin/access-control/access-group-tab-container.tsx:48
 #: ../html/src/manager/admin/setup/proxy/proxy.tsx:56
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:62
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:64
 #: ../html/src/manager/content-management/list-filters/filter-edit.tsx:205
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:127
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:106
@@ -707,7 +705,7 @@ msgstr "Casella de selecció"
 #: ../html/src/components/formik/Form.example.tsx:39
 #: ../html/src/components/hub/RegisterPeripheralForm.tsx:181
 #: ../html/src/components/input/password/Password.example.tsx:23
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:77
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:75
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:25
 #: ../html/src/manager/admin/setup/proxy/proxy.tsx:74
 #: ../html/src/manager/images/image-store-edit.tsx:180
@@ -933,7 +931,7 @@ msgid "Sync"
 msgstr "Sincronitza"
 
 #: ../html/src/components/hub/ChannelSelectorTable.tsx:134
-#: ../html/src/components/states-picker.tsx:501
+#: ../html/src/components/states-picker.tsx:522
 msgid "Channel Name"
 msgstr "Nom del canal"
 
@@ -1045,12 +1043,12 @@ msgid "There are no ISSv1 slaves to migrate."
 msgstr "No hi ha esclaus ISSv1 per migrar."
 
 #: ../html/src/components/hub/MigrateSlavesForm.tsx:209
-#: ../html/src/components/states-picker.tsx:408
+#: ../html/src/components/states-picker.tsx:415
 #: ../html/src/manager/maintenance/details/maintenance-windows-details.tsx:28
 #: ../html/src/manager/maintenance/details/maintenance-windows-details.tsx:30
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:52
 #: ../html/src/manager/minion/ansible/ansible-var-yaml-editor.tsx:269
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:149
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:151
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:235
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:237
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:105
@@ -1260,7 +1258,7 @@ msgstr "Registra"
 #: ../html/src/manager/images/image-import.tsx:313
 #: ../html/src/manager/images/image-profile-edit.tsx:485
 #: ../html/src/manager/images/image-store-edit.tsx:201
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:442
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:443
 #: ../html/src/manager/proxy/container-config.tsx:384
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:416
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:178
@@ -1403,10 +1401,10 @@ msgstr "Filtra per nom"
 #: ../html/src/components/hub/SyncOrgsToPeripheralChannels.tsx:234
 #: ../html/src/components/hub/SyncOrgsToPeripheralChannels.tsx:270
 #: ../html/src/manager/audit/scap/list-tailoring-files.tsx:120
-#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:38
+#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:36
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:39
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-form.tsx:27
-#: ../html/src/manager/images/image-build.tsx:283
+#: ../html/src/manager/images/image-build.tsx:293
 #: ../html/src/manager/images/image-profile-edit.tsx:530
 #: ../html/src/manager/images/image-profiles.tsx:177
 #: ../html/src/manager/images/image-store-edit.tsx:256
@@ -1448,15 +1446,15 @@ msgid "You are about to make the following changes:"
 msgstr "Esteu a punt de fer els canvis següents:"
 
 #: ../html/src/components/hub/SyncOrgsToPeripheralChannels.tsx:302
-#: ../html/src/components/package/PackageListActionScheduler.tsx:182
-#: ../html/src/components/states-picker.tsx:410
-#: ../html/src/components/states-picker.tsx:612
+#: ../html/src/components/package/PackageListActionScheduler.tsx:185
+#: ../html/src/components/states-picker.tsx:417
+#: ../html/src/components/states-picker.tsx:633
 #: ../html/src/manager/admin/setup/products/products.tsx:1163
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:66
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:68
 #: ../html/src/manager/maintenance/edit/calendar-edit.tsx:198
 #: ../html/src/manager/maintenance/shared/cancel-actions-dialog.tsx:14
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1134
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:688
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1149
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:690
 msgid "Confirm"
 msgstr "Confirmació"
 
@@ -1499,22 +1497,22 @@ msgid "Valid"
 msgstr "Vàlid"
 
 #: ../html/src/components/hub/TokenTable.tsx:77
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:90
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:96
 #: ../html/src/manager/audit/scap/scap-policy-details.tsx:176
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:120
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:124
 #: ../html/src/manager/systems/coco/ssm-settings.tsx:66
 #: ../html/src/manager/systems/list-filter.tsx:38
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:126
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:132
 msgid "Yes"
 msgstr "Sí"
 
 #: ../html/src/components/hub/TokenTable.tsx:77
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:90
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:96
 #: ../html/src/manager/audit/scap/scap-policy-details.tsx:176
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:120
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:124
 #: ../html/src/manager/systems/coco/ssm-settings.tsx:66
 #: ../html/src/manager/systems/list-filter.tsx:39
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:126
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:132
 msgid "No"
 msgstr "No"
 
@@ -1700,8 +1698,8 @@ msgstr "Sense opcions"
 #: ../html/src/manager/minion/ansible/ansible-path-content.tsx:76
 #: ../html/src/manager/minion/ptf/ptf-overview.renderer.tsx:56
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:104
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:645
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:646
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:647
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:648
 msgid "Loading..."
 msgstr "Carregant..."
 
@@ -1759,22 +1757,22 @@ msgstr "Confirma la supressió"
 msgid "Paste the data"
 msgstr "Enganxa el nou valor"
 
-#: ../html/src/components/package/PackageListActionScheduler.tsx:105
+#: ../html/src/components/package/PackageListActionScheduler.tsx:108
 msgid "Unable to clear selection"
 msgstr "No s'ha pogut netejar la selecció"
 
-#: ../html/src/components/package/PackageListActionScheduler.tsx:109
+#: ../html/src/components/package/PackageListActionScheduler.tsx:112
 msgid "Unable to perform action."
 msgstr "No s'ha pogut fer l'acció."
 
-#: ../html/src/components/package/PackageListActionScheduler.tsx:210
-#: ../html/src/components/package/PackageListActionScheduler.tsx:243
+#: ../html/src/components/package/PackageListActionScheduler.tsx:213
+#: ../html/src/components/package/PackageListActionScheduler.tsx:248
 #: ../html/src/manager/packages/list.tsx:144
 msgid "Filter by package name"
 msgstr "Filtra pel nom del paquet"
 
-#: ../html/src/components/package/PackageListActionScheduler.tsx:216
-#: ../html/src/components/package/PackageListActionScheduler.tsx:248
+#: ../html/src/components/package/PackageListActionScheduler.tsx:219
+#: ../html/src/components/package/PackageListActionScheduler.tsx:253
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:158
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:167
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:177
@@ -1788,18 +1786,6 @@ msgstr "Nom del paquet"
 #: ../html/src/components/pagination.tsx:109
 msgid "Items {from} - {to} of {total}"
 msgstr "Elements {from} - {to} de {total}"
-
-#: ../html/src/components/pagination.tsx:139
-msgid ""
-"{total, plural,\n"
-"            one {<dropdown></dropdown> of # page}\n"
-"            other {<dropdown></dropdown> of # pages}\n"
-"        }"
-msgstr ""
-"{total, plural,\n"
-"            one {<dropdown></dropdown> d'# pàgina}\n"
-"            other {<dropdown></dropdown> de # pàgines}\n"
-"        }"
 
 #: ../html/src/components/picker/recurring-event-picker.tsx:56
 msgid "Sunday"
@@ -1865,10 +1851,6 @@ msgstr "Els dies estan limitats a 28 per tenir disponible una programació recur
 msgid "Custom Quartz format:"
 msgstr "Format de quars personalitzat:"
 
-#: ../html/src/components/picker/recurring-event-picker.tsx:491
-msgid "e.g. \"0 15 2 ? * 7\""
-msgstr "p. ex. \"0 15 2 ? * 7\""
-
 #: ../html/src/components/picker/recurring-event-picker.tsx:510
 msgid "Select a Schedule"
 msgstr "Seleccioneu una planificació"
@@ -1878,7 +1860,7 @@ msgid "Policy assignment has been saved."
 msgstr "L'assignació de política s'ha desat."
 
 #: ../html/src/components/policies-picker.tsx:94
-#: ../html/src/components/states-picker.tsx:197
+#: ../html/src/components/states-picker.tsx:200
 msgid "An error occurred on save."
 msgstr "S'ha produït un error en desar."
 
@@ -1891,7 +1873,7 @@ msgid "Search in SCAP policies"
 msgstr "Cerca a les polítiques d'SCAP"
 
 #: ../html/src/components/policies-picker.tsx:165
-#: ../html/src/components/states-picker.tsx:470
+#: ../html/src/components/states-picker.tsx:491
 #: ../html/src/components/table/SearchField.tsx:66
 #: ../html/src/manager/header/search/search.tsx:80
 #: ../html/src/manager/header/search/search.tsx:89
@@ -1911,7 +1893,7 @@ msgid "Data Stream"
 msgstr "Flux de dades"
 
 #: ../html/src/components/policies-picker.tsx:177
-#: ../html/src/components/states-picker.tsx:503
+#: ../html/src/components/states-picker.tsx:524
 #: ../html/src/manager/admin/access-control/access-group-details.tsx:120
 #: ../html/src/manager/admin/access-control/access-group-list.tsx:111
 #: ../html/src/manager/admin/access-control/access-group-permissions.tsx:373
@@ -1919,7 +1901,7 @@ msgstr "Flux de dades"
 #: ../html/src/manager/admin/create-payg/create-payg.tsx:45
 #: ../html/src/manager/admin/list-payg/list-payg.tsx:78
 #: ../html/src/manager/admin/payg-shared/info/payg-info-form.tsx:21
-#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:14
+#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:12
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:105
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:172
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:109
@@ -1927,17 +1909,18 @@ msgstr "Flux de dades"
 #: ../html/src/manager/audit/subscription-matching/subscription-matching-pins.tsx:371
 #: ../html/src/manager/audit/subscription-matching/subscription-matching-subscriptions.tsx:80
 #: ../html/src/manager/content-management/list-projects/list-projects.tsx:107
-#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:45
+#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:43
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:43
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-form.tsx:34
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-view.tsx:45
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:301
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:329
+#: ../html/src/manager/systems/details/snapshots.tsx:163
 msgid "Description"
 msgstr "Descripció"
 
 #: ../html/src/components/policies-picker.tsx:178
-#: ../html/src/components/states-picker.tsx:504
+#: ../html/src/components/states-picker.tsx:525
 msgid "Assign"
 msgstr "Assigna"
 
@@ -1959,7 +1942,7 @@ msgid "Target child channels"
 msgstr "Canal fill de destinació"
 
 #: ../html/src/components/product-migration/MigrationChannelsSelectorForm.tsx:188
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:88
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:94
 msgid "Allow vendor change"
 msgstr "Permet el canvi de proveïdor"
 
@@ -1971,74 +1954,74 @@ msgstr "Torna a la selecció de destinacions"
 msgid "Schedule Migration"
 msgstr "Programa la migració"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:44
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:50
 msgid "Please review your selection and confirm below to schedule the migration."
 msgstr "Reviseu la selecció i confirmeu-la a continuació per programar la migració."
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:48
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:54
 #: ../html/src/manager/header/search/search.tsx:10
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:103
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:182
 msgid "Systems"
 msgstr "Tipus de sistema"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:63
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:69
 msgid "Product after migration"
 msgstr "Producte després de la migració"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:69
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:75
 msgid "Channel subscriptions after migration"
 msgstr "Subscripcions a canals després de la migració"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:94
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:100
 msgid "Schedule action for no sooner than"
 msgstr "Programa una acció per a no abans de"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:108
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:116
 msgid "Before Migrating to SLES 16 — Please ensure"
 msgstr "Abans de migrar a SLES 16, assegureu-vos del següent:"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:110
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:118
 msgid "System is fully up to date"
 msgstr "El sistema està totalment actualitzat"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:111
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:119
 msgid "Sufficient disk space is available"
 msgstr "Hi ha prou espai de disc disponible"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:114
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:122
 msgid "Ensure SSH key-based access is available for at least one user. If root login is required, create /etc/ssh/sshd_config.d/50-permit-root-login.conf with: PermitRootLogin yes"
 msgstr "Assegureu-vos que l'accés basat en clau SSH estigui disponible per a almenys un usuari. Si cal iniciar sessió com a arrel, creeu /etc/ssh/sshd_config.d/50-permit-root-login.conf amb: PermitRootLogin yes"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:117
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:125
 msgid "KVM guests are shut down (if applicable)"
 msgstr "Els convidats de KVM estan apagats (si escau)"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:118
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:126
 msgid "Network configuration will be migrated from wicked to NetworkManager"
 msgstr "La configuració de xarxa es migrarà de Wicked a NetworkManager"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:119
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:127
 msgid "AppArmor profiles will be migrated to SELinux"
 msgstr "Els perfils d'AppArmor es migraran a SELinux"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:127
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:135
 msgid "In order to detect any possible problems it is recommended to always do a Dry Run before scheduling the actual Product Migration."
 msgstr "Per tal de detectar possibles problemes, es recomana fer sempre un simulacre abans de programar la migració del producte."
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:138
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:146
 msgid "Back to channel selection"
 msgstr "Torna a la selecció de canals"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:145
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:153
 msgid "Dry run"
 msgstr "Execució de prova"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:148
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:156
 msgid "Dry run is not available for this migration"
 msgstr "L'execució de prova no està disponible per a aquesta migració"
 
-#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:153
+#: ../html/src/components/product-migration/MigrationConfirmScheduleForm.tsx:161
 #: ../html/src/manager/admin/hub/peripherals.tsx:37
 msgid "Migrate"
 msgstr "Migra"
@@ -2086,7 +2069,7 @@ msgid "Normal Configuration Channel"
 msgstr "Canal de configuració normal"
 
 #: ../html/src/components/ranking-table.tsx:44
-#: ../html/src/components/table/TableDataHandler.tsx:470
+#: ../html/src/components/table/TableDataHandler.tsx:471
 msgid "There are no entries to show."
 msgstr "No hi ha entrades per mostrar."
 
@@ -2098,101 +2081,108 @@ msgstr "Canal de configuració: {name}"
 msgid "Edit Configuration Channel"
 msgstr "Edita el canal de configuració"
 
-#: ../html/src/components/states-picker.tsx:109
+#: ../html/src/components/states-picker.tsx:111
 msgid "There are unsaved changes. Do you want to proceed?"
 msgstr "Hi ha canvis sense desar. Voleu continuar?"
 
-#: ../html/src/components/states-picker.tsx:125
+#: ../html/src/components/states-picker.tsx:128
 msgid "State configuration must not be empty"
 msgstr "La configuració de l'estat no pot estar buida"
 
-#: ../html/src/components/states-picker.tsx:139
+#: ../html/src/components/states-picker.tsx:142
 msgid "Reboot state will be put last."
 msgstr "L'estat de reinici es posarà al final."
 
-#: ../html/src/components/states-picker.tsx:148
+#: ../html/src/components/states-picker.tsx:151
 msgid "'Reboot system' and 'Reboot system if needed' states cannot be used together."
 msgstr "Els estats \"sistema de reinici\" i \"sistema de reinici si és necessari\" no es poden utilitzar junts."
 
-#: ../html/src/components/states-picker.tsx:175
+#: ../html/src/components/states-picker.tsx:178
 msgid "State assignments have been saved."
 msgstr "S'han desat les assignacions d'estat."
 
-#: ../html/src/components/states-picker.tsx:341
+#: ../html/src/components/states-picker.tsx:344
 msgid "No states assigned. Use search to find and assign states."
 msgstr "No s'ha assignat cap estat. Utilitza la cerca per trobar i assignar estats."
 
-#: ../html/src/components/states-picker.tsx:418
+#: ../html/src/components/states-picker.tsx:425
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:184
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:193
 msgid "Save Changes"
 msgstr "Desa els canvis"
 
-#: ../html/src/components/states-picker.tsx:438
+#: ../html/src/components/states-picker.tsx:445
 msgid "Reorder"
 msgstr "Reordena"
 
-#: ../html/src/components/states-picker.tsx:464
+#: ../html/src/components/states-picker.tsx:468
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:265
+#, fuzzy
+#| msgid "Registration date:"
+msgid "Use transactional update"
+msgstr "Data d'inscripció:"
+
+#: ../html/src/components/states-picker.tsx:485
 msgid "Search in states"
 msgstr "Cerca en estats"
 
-#: ../html/src/components/states-picker.tsx:464
+#: ../html/src/components/states-picker.tsx:485
 msgid "Search in configuration channels"
 msgstr "Cerca als canals de configuració"
 
-#: ../html/src/components/states-picker.tsx:480
+#: ../html/src/components/states-picker.tsx:501
 msgid "Edit State Ranks"
 msgstr "Edita els rangs d'estat"
 
-#: ../html/src/components/states-picker.tsx:480
+#: ../html/src/components/states-picker.tsx:501
 msgid "Edit Channel Ranks"
 msgstr "Edita els ranxos del canal"
 
-#: ../html/src/components/states-picker.tsx:484
+#: ../html/src/components/states-picker.tsx:505
 msgid "Edit the ranking of the states by dragging them. They are listed in order from highest to lowest rank. In other words, the bottom ones will be applied first."
 msgstr "Editeu la classificació dels estats arrossegant-los. Es llisten en ordre de classificació de més alt a més baix. En altres paraules, els inferiors s'aplicaran primer."
 
-#: ../html/src/components/states-picker.tsx:487
+#: ../html/src/components/states-picker.tsx:508
 msgid "Edit the ranking of the configuration channels by dragging them. They are listed in order from highest to lowest rank. Files from a particular channel will override files with the same filepath and name from channels below it. In other words, the bottom ones will be applied first."
 msgstr "Editeu la classificació dels canals de configuració arrossegant-los. Es llisten en ordre de classificació de més alt a més baix. Els fitxers d'un canal concret substituiran els fitxers amb el mateix camí de fitxer i nom dels canals inferiors. En altres paraules, els inferiors s'aplicaran primer."
 
-#: ../html/src/components/states-picker.tsx:493
+#: ../html/src/components/states-picker.tsx:514
 msgid "There are no states assigned."
 msgstr "No hi ha estats assignats."
 
-#: ../html/src/components/states-picker.tsx:501
+#: ../html/src/components/states-picker.tsx:522
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:284
 msgid "State Name"
 msgstr "Nom de l'estat"
 
-#: ../html/src/components/states-picker.tsx:502
+#: ../html/src/components/states-picker.tsx:523
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:297
 msgid "State Label"
 msgstr "Etiqueta d'estat"
 
-#: ../html/src/components/states-picker.tsx:502
+#: ../html/src/components/states-picker.tsx:523
 #: ../html/src/components/table/nested-data.example.tsx:56
 msgid "Channel Label"
 msgstr "Etiqueta del canal"
 
-#: ../html/src/components/states-picker.tsx:565
+#: ../html/src/components/states-picker.tsx:586
 msgid "Select the systems to schedule for immediate state execution and confirm."
 msgstr "Seleccioneu els sistemes a programar per a l'execució immediata de l'estat i confirmeu."
 
-#: ../html/src/components/states-picker.tsx:576
+#: ../html/src/components/states-picker.tsx:597
 msgid "This table is empty"
 msgstr "Aquesta taula està buida"
 
-#: ../html/src/components/states-picker.tsx:583
-#: ../html/src/components/states-picker.tsx:624
+#: ../html/src/components/states-picker.tsx:604
+#: ../html/src/components/states-picker.tsx:645
 msgid "System Name"
 msgstr "Nom del sistema"
 
-#: ../html/src/components/states-picker.tsx:603
+#: ../html/src/components/states-picker.tsx:624
 msgid "Execute States"
 msgstr "Executa els Estats"
 
-#: ../html/src/components/states-picker.tsx:608
+#: ../html/src/components/states-picker.tsx:629
 msgid "Select Sytems"
 msgstr "Selecciona els elements"
 
@@ -2395,18 +2385,6 @@ msgstr "Requereix aquest canal"
 #: ../html/src/core/intl/index.example.tsx:7
 msgid "Please see <link>Format.JS docs</link> for the message syntax."
 msgstr "Si voleu saber la sintaxi del missatge, consulteu la <link>documentació de Format.JS</link>."
-
-#: ../html/src/core/intl/index.example.tsx:23
-msgid ""
-"Always use plural forms for numbers: {fooCount, plural,\n"
-"            one {only one item}\n"
-"            other {{fooCount} items}\n"
-"          }."
-msgstr ""
-"Feu servir sempre formes plurals per als nombres: {fooCount, plural,\n"
-"un {només un element}\n"
-"altres {{fooCount} elements}\n"
-"}."
 
 #: ../html/src/core/intl/index.test.tsx:9
 msgid "foo"
@@ -2790,11 +2768,13 @@ msgid "Hub Details"
 msgstr "Detalls del Hub"
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:80
-msgid "No hub is currently configured for this server. Refresh this page after configuring this server as a peripheral, to see the hub details"
-msgstr "Actualment no hi ha cap concentrador configurat per a aquest servidor. Actualitzeu aquesta pàgina després de configurar aquest servidor com a perifèric per veure els detalls del concentrador."
+msgid "No hub is currently configured for this server. "
+msgstr "Actualment no hi ha cap hub configurat per a aquest servidor. "
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:89
-msgid "This server is currently registered as peripheral of hub {fqdn}. This page shows the details of the hub server."
+#, fuzzy
+#| msgid "This server is currently registered as peripheral of hub {fqdn}. This page shows the details of the hub server."
+msgid "This server is currently registered as peripheral of hub {fqdn}. "
 msgstr "Actualment, aquest servidor està registrat com a perifèric del concentrador {fqdn}. Aquesta pàgina mostra els detalls del servidor concentrador."
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:108
@@ -2818,7 +2798,9 @@ msgid "{fqdn} - Peripheral Details"
 msgstr "{fqdn} - Detalls del perifèric"
 
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:51
-msgid "The server {fqdn} is currently registered as peripheral of this hub. This page shows the details of the peripheral server."
+#, fuzzy
+#| msgid "The server {fqdn} is currently registered as peripheral of this hub. This page shows the details of the peripheral server."
+msgid "The server {fqdn} is currently registered as peripheral of this hub. "
 msgstr "El servidor {fqdn} està registrat actualment com a perifèric d'aquest concentrador. Aquesta pàgina mostra els detalls del servidor perifèric."
 
 #: ../html/src/manager/admin/hub/peripherals.tsx:24
@@ -2851,7 +2833,7 @@ msgid "Filter by any value"
 msgstr "Filtra per qualsevol valor"
 
 #: ../html/src/manager/admin/list-payg/list-payg.tsx:68
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:52
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:50
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:13
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:484
 msgid "Host"
@@ -2952,42 +2934,47 @@ msgid "Edit Information"
 msgstr "Edita la informació"
 
 #: ../html/src/manager/admin/payg-shared/info/payg-info-edit.tsx:51
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:85
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:83
 msgid "Editing properties.."
 msgstr "S'estan editant les propietats."
 
-#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:24
+#: ../html/src/manager/admin/payg-shared/info/payg-info-view.tsx:22
 msgid "Last Status Update"
 msgstr "Última actualització d'estat"
+
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:50
+msgid "Edit "
+msgstr "Edita: "
 
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:65
 msgid "Editing ssh connection data.."
 msgstr "S'estan editant les dades de connexió ssh."
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:44
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:42
 msgid "When editing the SSH connection all needed credentials must be re-provided."
 msgstr "En editar la connexió SSH s'han de tornar a proporcionar totes les credencials necessàries."
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:60
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:58
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:17
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:497
 msgid "SSH Port"
 msgstr "Port SSH"
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:71
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:69
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:21
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:513
+#: ../html/src/manager/systems/details/snapshots.tsx:155
 msgid "User"
 msgstr "Usuari"
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:80
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:78
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:31
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:442
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:560
 msgid "SSH Private Key"
 msgstr "Clau privada SSH"
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:102
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:100
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:37
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:454
 msgid "SSH Private Key Passphrase"
@@ -3050,10 +3037,6 @@ msgstr "Han fallat les següents instal·lacions de productes. Si us plau, compr
 msgid "Selected channels were scheduled successfully for syncing."
 msgstr "Els canals seleccionats s'han programat correctament per sincronitzar."
 
-#: ../html/src/manager/admin/setup/products/products.tsx:319
-msgid "The following channel installations for \"{product}\" failed. Please check log files."
-msgstr "Les instal·lacions de canals següents per a \"{product}\" han fallat. Si us plau, reviseu els fitxers de registre."
-
 #: ../html/src/manager/admin/setup/products/products.tsx:350
 msgid "A refresh of the product data is currently running in the background. Please try again later."
 msgstr "Una actualització de les dades del producte s'està executant actualment en segon pla. Torneu-ho a provar més tard."
@@ -3108,6 +3091,18 @@ msgstr "Canals"
 msgid "Recommended"
 msgstr "Recomanat"
 
+#: ../html/src/manager/admin/setup/products/products.tsx:854
+msgid " channels sync failed"
+msgstr " ha fallat la sincronització dels canals"
+
+#: ../html/src/manager/admin/setup/products/products.tsx:862
+msgid " channels sync in progress"
+msgstr " sincronització de canals en curs"
+
+#: ../html/src/manager/admin/setup/products/products.tsx:870
+msgid " channels synced"
+msgstr " canals sincronitzats"
+
 #: ../html/src/manager/admin/setup/products/products.tsx:894
 msgid "To enable this product, the parent product should be selected first"
 msgstr "Per a habilitar aquest producte, primer s'ha de seleccionar el producte pare"
@@ -3124,7 +3119,7 @@ msgstr "Aquest producte està reflectit."
 #: ../html/src/manager/content-management/shared/components/panels/sources/channels/child-channel.tsx:78
 #: ../html/src/manager/systems/activation-key/child-channels.tsx:144
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:494
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:558
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:560
 msgid "recommended"
 msgstr "recomanat"
 
@@ -3355,15 +3350,15 @@ msgstr "L'actualització de la selecció de mòduls AppStream ha estat <link>pro
 msgid "AppStreams"
 msgstr "AppStreams"
 
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:59
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:61
 msgid "Please review the changes below before scheduling an action to apply the changes."
 msgstr "Reviseu els canvis següents abans de programar una acció per aplicar-los."
 
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:77
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:79
 msgid "Streams to be enabled:"
 msgstr "Fluxos a activar:"
 
-#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:88
+#: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:90
 msgid "Streams to be disabled:"
 msgstr "Fluxos a desactivar:"
 
@@ -3388,16 +3383,14 @@ msgid "Affected, patches available in channels which are not assigned"
 msgstr "Afectats, hi ha pedaços disponibles en canals que no estan assignats"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:45
-msgid "The client is affected by a vulnerability and we have a patch for it, but the channel(s) offering the patch are not assigned to the client."
-msgstr "El client està afectat per una vulnerabilitat i tenim un pedaç per a això, però el(s) canal(s) que ofereixen el pedaç no estan assignats al client."
+#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:53
+#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:89
+msgid "The client is affected by a vulnerability and we have a patch for it,"
+msgstr "El client està afectat per una vulnerabilitat i tenim un pedaç per a això,"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:51
 msgid "Affected, patches available in a Product Migration target"
 msgstr "Afectats, hi ha pedaços disponibles en un objectiu de migració de productes"
-
-#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:53
-msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch requires migrating the product to a newer version."
-msgstr "El client està afectat per una vulnerabilitat i tenim un pedaç per a això, però aplicar-lo requereix migrar el producte a una versió més recent."
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:59
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:60
@@ -3433,16 +3426,12 @@ msgid "Affected, patch is unavailable in relevant channels"
 msgstr "Afectat, el pedaç no està disponible als canals pertinents"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:81
-msgid "The client is affected by a vulnerability for which a patch has been released, but the patch can't be found in the relevant channels."
-msgstr "El client està afectat per una vulnerabilitat per a la qual s'ha publicat un pedaç, però no es pot trobar als canals pertinents."
+msgid "The client is affected by a vulnerability for which a patch has been released,"
+msgstr "El client es veu afectat per una vulnerabilitat per la qual s'ha alliberat un pegat,"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:87
 msgid "Affected, partial patch available in assigned channel"
 msgstr "Afectat, hi ha un pedaç parcial disponible al canal assignat"
-
-#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:89
-msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch will only update some of the vulnerable packages."
-msgstr "El client està afectat per una vulnerabilitat i tenim un pedaç per a això, però aplicar-lo només actualitzarà alguns dels paquets vulnerables."
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:95
 msgid "Unknown, CVE metadata not available"
@@ -3561,6 +3550,10 @@ msgstr "S'ha produït un error en carregar el contingut d'SCAP."
 msgid "An unexpected error occurred."
 msgstr "S'ha produït un error inesperat."
 
+#: ../html/src/manager/audit/scap/create-scap-content.tsx:91
+msgid "Edit SCAP Content"
+msgstr "Edita contingut d'SCAP"
+
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:108
 msgid "SCAP Datastream File"
 msgstr "Fitxer de flux de dades d'SCAP"
@@ -3586,6 +3579,15 @@ msgstr "Fitxer d'XCCDF"
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:133
 msgid "Upload the XCCDF file (*-xccdf.xml)"
 msgstr "Carrega el fitxer d'XCCDF (*-xccdf.xml)"
+
+#: ../html/src/manager/audit/scap/create-scap-content.tsx:145
+#: ../html/src/manager/audit/scap/create-scap-policy.tsx:313
+#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:139
+#: ../html/src/manager/images/image-profile-edit.tsx:495
+#: ../html/src/manager/images/image-store-edit.tsx:212
+#: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:199
+msgid "Update"
+msgstr "Actualitza"
 
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:125
 msgid "SCAP Content is required"
@@ -3624,20 +3626,21 @@ msgstr "Això requereix accés a Internet i molta memòria. Assegureu-vos que el
 msgid "Back to List"
 msgstr "Torna a la llista"
 
-#: ../html/src/manager/audit/scap/create-scap-policy.tsx:313
-#: ../html/src/manager/images/image-profile-edit.tsx:495
-#: ../html/src/manager/images/image-store-edit.tsx:212
-#: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:199
-msgid "Update"
-msgstr "Actualitza"
-
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:83
 msgid "An error occurred while saving the tailoring file."
 msgstr "S'ha produït un error en desar el fitxer de personalització."
 
+#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:94
+msgid "Edit Tailoring File"
+msgstr "Edita el fitxer de personalització"
+
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:113
 msgid "Current File"
 msgstr "Fitxer actual"
+
+#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:122
+msgid "Replace File (optional)"
+msgstr "Reemplaça el fitxer (opcional)"
 
 #: ../html/src/manager/audit/scap/list-scap-content.tsx:42
 msgid "SCAP content has been deleted."
@@ -4198,7 +4201,7 @@ msgstr "Epoch"
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:47
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:79
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties.utils.ts:4
-#: ../html/src/manager/images/image-build.tsx:391
+#: ../html/src/manager/images/image-build.tsx:401
 #: ../html/src/manager/images/image-view.tsx:702
 #: ../html/src/manager/systems/details/mgr-server-info.tsx:87
 msgid "Version"
@@ -4237,7 +4240,7 @@ msgstr "Emès"
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:237
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:69
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:133
-#: ../html/src/manager/images/image-build.tsx:423
+#: ../html/src/manager/images/image-build.tsx:435
 #: ../html/src/manager/images/image-profiles.tsx:199
 #: ../html/src/manager/images/image-view-overview.tsx:630
 #: ../html/src/manager/images/image-view-overview.tsx:739
@@ -4619,7 +4622,7 @@ msgstr "Historial de la versió {version}"
 msgid "Version {version} successfully built into {environmentName}"
 msgstr "La versió {version} s'ha incorporat correctament a {environmentName}"
 
-#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:51
+#: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-form.tsx:49
 msgid "Insert before"
 msgstr "Insereix abans"
 
@@ -4746,19 +4749,19 @@ msgid "Version {version} successfully promoted into {environmentName}"
 msgstr "La versió {version} s'ha promocionat correctament a {environmentName}"
 
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-create.tsx:14
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:55
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:53
 msgid "Project Properties"
 msgstr "Propietats del projecte"
 
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:37
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:35
 msgid "(draft - not built) - Check the changes below"
 msgstr "(esborrany - no construït) - Comprova els canvis següents"
 
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:51
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:49
 msgid "Edit Properties"
 msgstr "Edita les propietats"
 
-#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:68
+#: ../html/src/manager/content-management/shared/components/panels/properties/properties-edit.tsx:66
 msgid "Project properties updated successfully"
 msgstr "Les propietats del projecte s'han actualitzat correctament"
 
@@ -4792,7 +4795,7 @@ msgstr "Trieu el canal que s'ha d'escollir com a nou canal base"
 
 #: ../html/src/manager/content-management/shared/components/panels/sources/channels/channels-selection.tsx:198
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:543
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:616
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:618
 msgid "Child Channels"
 msgstr "Canals fills"
 
@@ -4818,7 +4821,7 @@ msgstr "Aquest canal és obligatori"
 
 #: ../html/src/manager/content-management/shared/components/panels/sources/channels/child-channel.tsx:83
 #: ../html/src/manager/systems/activation-key/child-channels.tsx:149
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:563
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:565
 msgid "mandatory"
 msgstr "obligatori"
 
@@ -4830,7 +4833,7 @@ msgstr "no hi ha canals fills"
 #: ../html/src/manager/content-management/shared/components/panels/sources/channels/recommended-toggle.tsx:26
 #: ../html/src/manager/systems/activation-key/child-channels.tsx:173
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:434
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:605
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:607
 msgid "include recommended"
 msgstr "inclou les recomanades"
 
@@ -4841,6 +4844,7 @@ msgstr "inclou les recomanades"
 #: ../html/src/manager/maintenance/edit/schedule-edit.tsx:105
 #: ../html/src/manager/notifications/notifications-list.tsx:139
 #: ../html/src/manager/state/highstate-summary.tsx:90
+#: ../html/src/manager/systems/details/snapshots.tsx:147
 msgid "Type"
 msgstr "Tipus"
 
@@ -4857,7 +4861,7 @@ msgid "Sources edited successfully"
 msgstr "Les fonts s'han editat correctament"
 
 #: ../html/src/manager/content-management/shared/components/panels/sources/sources.tsx:144
-#: ../html/src/manager/images/image-build.tsx:312
+#: ../html/src/manager/images/image-build.tsx:322
 msgid "Software Channels"
 msgstr "Canals de programari"
 
@@ -4870,22 +4874,28 @@ msgid "The page you requested, {currentUrl}, was not found."
 msgstr "No s'ha trobat la pàgina que heu sol·licitat, {currentUrl}."
 
 #: ../html/src/manager/errors/not-found.tsx:10
-msgid "If you typed this address into your browser, double-check the spelling and capitalization. The address you are copying may also be outdated."
+#, fuzzy
+#| msgid "If you typed this address into your browser, double-check the spelling and capitalization. The address you are copying may also be outdated."
+msgid "If you typed this address into your browser, double-check the spelling and capitalization."
 msgstr "Si heu escrit aquesta adreça al navegador, comproveu-ne l'ortografia i les majúscules. És possible que l'adreça també estigui desactualitzada."
 
 #: ../html/src/manager/errors/not-found.tsx:16
-msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your browser to try a different link, or use the top (or left) navigation bars to find the page you are looking for."
+#, fuzzy
+#| msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your browser to try a different link, or use the top (or left) navigation bars to find the page you are looking for."
+msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
 msgstr "Si heu seguit un enllaç, és possible que sigui incorrecte o que estigui obsolet. Feu clic al botó de retrocés del navegador per provar un altre enllaç o useu les barres de navegació superiors (o laterals) per trobar la pàgina que busqueu."
 
 #: ../html/src/manager/errors/not-found.tsx:23
-msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was created. Use the top (or left) navigation bars to find the page you are looking for, and if you find the document be sure to update your bookmark."
-msgstr "Si heu fet servir un marcador, és possible que la pàgina s'hagi mogut a una ubicació diferent des que es va crear. Feu servir les barres de navegació superiors (o esquerra) per trobar la pàgina que busqueu i, si trobeu el document, assegureu-vos d'actualitzar el marcador."
+msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was "
+msgstr "Si heu utilitzat un punt, la pàgina pot haver-se mogut a una ubicació diferent des que el punt de llibre era "
 
 #: ../html/src/manager/errors/not-found.tsx:30
-msgid "If you feel you've reached this page in error, please contact us with details of how you received this message."
+#, fuzzy
+#| msgid "If you feel you've reached this page in error, please contact us with details of how you received this message."
+msgid "If you feel you've reached this page in error, please contact us with details of how you received "
 msgstr "Si creieu que heu arribat a aquesta pàgina per error, poseu-vos en contacte amb nosaltres i indiqueu-nos com heu rebut aquest missatge."
 
-#: ../html/src/manager/groups/config-channels/group-config-channels.tsx:27
+#: ../html/src/manager/groups/config-channels/group-config-channels.tsx:29
 msgid "Applying the config channels has been scheduled for each minion server in this group"
 msgstr "S'ha programat l'aplicació dels canals de configuració per a cada servidor minion d'aquest grup"
 
@@ -4939,68 +4949,68 @@ msgstr "S'ha programat la construcció de la imatge."
 msgid "There was an error while scheduling a task. Please make sure that the task scheduler is running."
 msgstr "S'ha produït un error en programar una tasca. Assegureu-vos que el programador de tasques s'està executant."
 
-#: ../html/src/manager/images/image-build.tsx:213
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1046
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:384
+#: ../html/src/manager/images/image-build.tsx:223
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1059
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:386
 msgid "Action has been successfully added to the Action Chain "
 msgstr "L'acció s'ha afegit amb èxit a la cadena d'acció "
 
-#: ../html/src/manager/images/image-build.tsx:218
+#: ../html/src/manager/images/image-build.tsx:228
 msgid "Building the image has been "
 msgstr "S'ha construït la imatge "
 
-#: ../html/src/manager/images/image-build.tsx:219
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:273
-#: ../html/src/manager/minion/config-channels/minion-config-channels.tsx:29
+#: ../html/src/manager/images/image-build.tsx:229
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:277
+#: ../html/src/manager/minion/config-channels/minion-config-channels.tsx:31
 #: ../html/src/manager/minion/packages/use-package-states.api.tsx:50
 #: ../html/src/manager/systems/proxy.tsx:69
 #: ../html/src/manager/systems/proxy.tsx:73
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:393
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:395
 msgid "scheduled"
 msgstr "planificada"
 
-#: ../html/src/manager/images/image-build.tsx:250
+#: ../html/src/manager/images/image-build.tsx:260
 msgid "Profile Summary"
 msgstr "Resum del perfil"
 
-#: ../html/src/manager/images/image-build.tsx:256
+#: ../html/src/manager/images/image-build.tsx:266
 msgid "Edit Profile Summary"
 msgstr "Edita el resum del perfil"
 
-#: ../html/src/manager/images/image-build.tsx:276
+#: ../html/src/manager/images/image-build.tsx:286
 msgid "No profile selected"
 msgstr "No s'ha seleccionat cap perfil"
 
-#: ../html/src/manager/images/image-build.tsx:287
+#: ../html/src/manager/images/image-build.tsx:297
 #: ../html/src/manager/images/image-profile-edit.tsx:539
 msgid "Image Type"
 msgstr "Tipus d'imatge"
 
-#: ../html/src/manager/images/image-build.tsx:291
+#: ../html/src/manager/images/image-build.tsx:301
 #: ../html/src/manager/images/image-import.tsx:255
 msgid "Image Store"
 msgstr "Botiga d'imatges"
 
-#: ../html/src/manager/images/image-build.tsx:295
+#: ../html/src/manager/images/image-build.tsx:305
 msgid "Path"
 msgstr "Camí"
 
-#: ../html/src/manager/images/image-build.tsx:299
+#: ../html/src/manager/images/image-build.tsx:309
 #: ../html/src/manager/images/image-import.tsx:230
 #: ../html/src/manager/images/image-profile-edit.tsx:398
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:582
 msgid "Activation Key"
 msgstr "Tecla d'activació"
 
-#: ../html/src/manager/images/image-build.tsx:355
+#: ../html/src/manager/images/image-build.tsx:365
 msgid "Build Image"
 msgstr "Construeix la imatge"
 
-#: ../html/src/manager/images/image-build.tsx:371
+#: ../html/src/manager/images/image-build.tsx:381
 msgid "Image Profile"
 msgstr "Perfil de la imatge"
 
-#: ../html/src/manager/images/image-build.tsx:401
+#: ../html/src/manager/images/image-build.tsx:411
 #: ../html/src/manager/images/image-import.tsx:290
 msgid "Build Host"
 msgstr "Construeix l'amfitrió"
@@ -5080,6 +5090,10 @@ msgid "Create additional custom info keys"
 msgstr "Crea claus d'informació personalitzades addicionals"
 
 #: ../html/src/manager/images/image-profile-edit.tsx:517
+msgid "Edit Image Profile: '"
+msgstr "Edita el perfil de la imatge: '"
+
+#: ../html/src/manager/images/image-profile-edit.tsx:517
 #: ../html/src/manager/images/image-profiles.tsx:147
 #: ../html/src/manager/images/image-profiles.tsx:148
 msgid "Create Image Profile"
@@ -5145,6 +5159,10 @@ msgstr "Esteu segur que voleu suprimir els perfils seleccionats? ({count} perfil
 #: ../html/src/manager/images/image-store-edit.tsx:165
 msgid "Use credentials"
 msgstr "Utilitza credencials"
+
+#: ../html/src/manager/images/image-store-edit.tsx:234
+msgid "Edit Image Store: '"
+msgstr "Edita la botiga d'imatges: '"
 
 #: ../html/src/manager/images/image-store-edit.tsx:234
 msgid "Create Image Store"
@@ -5228,13 +5246,29 @@ msgstr "En cua"
 msgid "Go to event"
 msgstr "Ves a l'esdeveniment"
 
+#: ../html/src/manager/images/image-view-overview.tsx:56
+msgid " is queued"
+msgstr " està en cua"
+
 #: ../html/src/manager/images/image-view-overview.tsx:63
 msgid "In progress"
 msgstr "En curs"
 
+#: ../html/src/manager/images/image-view-overview.tsx:68
+msgid " in progress"
+msgstr " en curs"
+
 #: ../html/src/manager/images/image-view-overview.tsx:75
 msgid "Successful"
 msgstr "Èxit"
+
+#: ../html/src/manager/images/image-view-overview.tsx:80
+msgid " is successful"
+msgstr " és exitós"
+
+#: ../html/src/manager/images/image-view-overview.tsx:92
+msgid " has failed"
+msgstr " ha fallat"
 
 #: ../html/src/manager/images/image-view-overview.tsx:99
 #: ../html/src/manager/images/image-view-overview.tsx:100
@@ -5254,6 +5288,10 @@ msgstr "No hi ha informació"
 #: ../html/src/manager/images/image-view.tsx:534
 msgid "Built externally"
 msgstr "Construït externament"
+
+#: ../html/src/manager/images/image-view-overview.tsx:134
+msgid " Status"
+msgstr " Estat"
 
 #: ../html/src/manager/images/image-view-overview.tsx:139
 msgid "Picked Up"
@@ -5301,11 +5339,6 @@ msgstr "Edita el perfil"
 #: ../html/src/manager/images/image-view-overview.tsx:354
 msgid "Edit store"
 msgstr "Edita la botiga"
-
-#: ../html/src/manager/images/image-view-overview.tsx:469
-#: ../html/src/manager/images/image-view.tsx:801
-msgid "Instance Details for \"{name}\""
-msgstr "Detalls de la instància per a {name}"
 
 #: ../html/src/manager/images/image-view-overview.tsx:524
 #: ../html/src/manager/images/image-view-overview.tsx:525
@@ -5443,6 +5476,7 @@ msgid "Advisory"
 msgstr "Assessor"
 
 #: ../html/src/manager/images/image-view-patches.tsx:101
+#: ../html/src/manager/systems/details/snapshots.tsx:117
 msgid "Updated"
 msgstr "Actualitzat"
 
@@ -5764,10 +5798,6 @@ msgstr "Sistemes de cerca"
 msgid "Current Schedule"
 msgstr "Planificació actual"
 
-#: ../html/src/manager/maintenance/edit/calendar-edit.tsx:117
-msgid "Url \"{url}\" is invalid"
-msgstr "L'URL {url} no és vàlid"
-
 #: ../html/src/manager/maintenance/edit/calendar-edit.tsx:142
 msgid "Calendar data"
 msgstr "Dades del calendari"
@@ -5797,12 +5827,12 @@ msgid "Refreshing the calendar will reschedule all affected actions."
 msgstr "En actualitzar el calendari es reprogramaran totes les accions afectades."
 
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:40
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:250
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:274
 msgid "Update "
 msgstr "Actualitza "
 
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:40
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:250
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:274
 msgid "Create "
 msgstr "Crea "
 
@@ -5855,6 +5885,10 @@ msgstr "A continuació es mostra una llista de Planes de manteniment disponibles
 msgid "Below is a list of Maintenance Calendars available to the current user."
 msgstr "A continuació es mostra una llista de calendaris de manteniment disponibles per a l'usuari actual."
 
+#: ../html/src/manager/maintenance/list/maintenance-windows-list.tsx:48
+msgid "schedule"
+msgstr "planificació"
+
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:29
 msgid "No schedules created. Use Create to add a schedule."
 msgstr "No s'ha creat cap planificació. Utilitzeu Crea per a afegir una planificació."
@@ -5862,6 +5896,14 @@ msgstr "No s'ha creat cap planificació. Utilitzeu Crea per a afegir una planifi
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:86
 msgid "This will remove the schedule from all the systems assigned to it."
 msgstr "Això eliminarà la planificació de tots els sistemes assignats a ella."
+
+#: ../html/src/manager/maintenance/maintenance-windows.tsx:144
+msgid "successfully"
+msgstr "amb èxit"
+
+#: ../html/src/manager/maintenance/maintenance-windows.tsx:177
+msgid "Error when deleting the "
+msgstr "Error en cancel·lar el "
 
 #: ../html/src/manager/maintenance/maintenance-windows.tsx:190
 msgid "Calendar successfully refreshed"
@@ -6005,66 +6047,62 @@ msgstr "Edita YAML"
 msgid "Edit variables"
 msgstr "Edita les variables"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:139
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:141
 msgid "Loading playbook contents.."
 msgstr "S'estan carregant els continguts de la llibreta de reproducció."
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:145
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:242
-#: ../html/src/manager/state/highstate.tsx:121
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:147
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:258
+#: ../html/src/manager/state/highstate.tsx:123
 msgid "Test mode"
 msgstr "Mode de prova"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:150
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:152
 msgid "Back to playbook list"
 msgstr "Torna a la llista de llibres de reproducció"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:156
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:158
 msgid "Schedule playbook execution"
 msgstr "Planificació de l'execució de la llibreta"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:166
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:168
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:80
 msgid "Change Playbook"
 msgstr "Canvia el llibre de reproducció"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:167
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:169
 msgid "Choose a different Playbook"
 msgstr "Trieu un altre llibre de jugades"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:173
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:175
 msgid "Save the current Playbook"
 msgstr "Desa el llibre de jugades actual"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:183
-msgid "Playbook \"{name}\""
-msgstr "Llibret {name}"
-
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:192
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:194
 msgid "Schedule Playbook Execution"
 msgstr "Planificació de l'execució del llibre de reproducció"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:211
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:215
 msgid "Inventory Path"
 msgstr "Camí de l'inventari"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:225
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:229
 msgid "Flush Ansible fact cache"
 msgstr "Neteja la memòria cau de fets visibles"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:226
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:230
 msgid "Clear the fact cache for every host in inventory"
 msgstr "Neteja la memòria cau dels fets per a cada amfitrió a l'inventari"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:235
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:239
 msgid "Playbook Content"
 msgstr "Contingut del llibre de reproducció"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:265
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:269
 msgid "Action has been successfully added to action chain"
 msgstr "L'acció s'ha afegit amb èxit a la cadena d'acció"
 
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:272
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:276
 msgid "Playbook execution has been"
 msgstr "L'execució del llibre de reproducció ha estat"
 
@@ -6118,31 +6156,31 @@ msgstr "Afegeix-hi una cadena"
 msgid "Name and value"
 msgstr "Nom i valor"
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:310
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:316
 msgid "Remediation has been "
 msgstr "La correcció ha estat "
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:399
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:405
 msgid "Saving..."
 msgstr "Desant..."
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:399
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:405
 msgid "Save Custom Remediation"
 msgstr "Desa la correcció personalitzada"
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:408
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:414
 msgid "Delete Custom Remediation"
 msgstr "Suprimeix la correcció personalitzada"
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:461
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:467
 msgid "Original"
 msgstr "Original"
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:472
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:478
 msgid "Custom"
 msgstr "Personalitzat"
 
-#: ../html/src/manager/minion/audit/rule-result-detail.tsx:495
+#: ../html/src/manager/minion/audit/rule-result-detail.tsx:503
 msgid "Apply Remediation"
 msgstr "Aplica la correcció"
 
@@ -6150,7 +6188,7 @@ msgstr "Aplica la correcció"
 msgid "OpenSCAP is not available on this system. Please install the package ''{package}'' to enable SCAP scanning."
 msgstr "OpenSCAP no està disponible en aquest sistema. Si us plau, instal·leu el paquet ''{package}'' per habilitar l'escaneig d'SCAP."
 
-#: ../html/src/manager/minion/config-channels/minion-config-channels.tsx:28
+#: ../html/src/manager/minion/config-channels/minion-config-channels.tsx:30
 msgid "Applying the config channels has been "
 msgstr "S'han aplicat els canals de configuració "
 
@@ -6282,237 +6320,241 @@ msgstr "S'ha programat l'acció de configuració del servidor intermediari."
 msgid "Scheduling proxy configuration action..."
 msgstr "Es programa l'acció de configuració del servidor intermediari..."
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:88
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:90
 #: ../html/src/manager/proxy/container-config.tsx:139
 msgid "Request interrupted or invalid response received from the server."
 msgstr "Sol·licitud de resposta interrompuda o no vàlida rebuda del servidor."
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:137
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:139
 msgid "Proxy Configuration"
 msgstr "Configuració del servidor intermediari"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:141
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:143
 msgid "Convert an already onboarded minion to a proxy or update the configuration of an existing proxy."
 msgstr "Converteix un minion ja integrat en un servidor intermediari o actualitza la configuració d'un servidor intermediari existent."
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:151
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:153
 msgid "Convert Minion to Proxy"
 msgstr "Converteix Minion a Proxy"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:155
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:157
 #: ../html/src/manager/proxy/container-config.tsx:207
 msgid "Parent FQDN"
 msgstr "FQDN pare"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:156
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:158
 #: ../html/src/manager/proxy/container-config.tsx:210
 msgid "The FQDN of the parent (server or proxy) to connect to."
 msgstr "El FQDN del pare (servidor o servidor intermediari) al qual connectar-se."
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:158
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:160
 #: ../html/src/manager/proxy/container-config.tsx:209
 msgid "e.g., server.domain.com"
 msgstr "p. ex., server.domain.com"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:166
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:168
 #: ../html/src/manager/proxy/container-config.tsx:218
 msgid "Proxy SSH port"
 msgstr "Port SSH del proxy"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:167
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:169
 #: ../html/src/manager/proxy/container-config.tsx:219
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:508
 msgid "Port range: 1 - 65535"
 msgstr "Gamma de ports: 1 - 65535"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:176
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:178
 #: ../html/src/manager/proxy/container-config.tsx:228
 msgid "Max Squid cache size"
 msgstr "Mida màxima de la memòria cau del calamar"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:177
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:179
 msgid "The maximum value of the Squid cache in Gigabytes"
 msgstr "El valor màxim de la memòria cau de Squid en gigabytes"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:180
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:182
 msgid "e.g., 100"
 msgstr "p. ex., 100"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:187
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:189
 #: ../html/src/manager/proxy/container-config.tsx:239
 msgid "Proxy admin email"
 msgstr "Correu electrònic de l'administrador del servidor intermediari"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:188
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:190
 #: ../html/src/manager/proxy/container-config.tsx:240
 msgid "The container-based proxy administrator email address"
 msgstr "L'adreça electrònica de l'administrador del servidor intermediari basat en contenidors"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:189
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:191
 #: ../html/src/manager/proxy/container-config.tsx:241
 msgid "e.g., proxy.admin@mycompany.com"
 msgstr "p. ex., proxy.admin.mycompany.com"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:198
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:199
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:200
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:201
 msgid "Certificates"
 msgstr "Certificats"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:207
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:209
 msgid "Keep"
 msgstr "Mantén"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:208
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:210
 msgid "Replace"
 msgstr "Reemplaça"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:219
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:221
 msgid "Keeping the current certificates means no changes will be made to the Root CA, Intermediate CAs, Proxy certificate, or Proxy SSL private key."
 msgstr "Mantenir els certificats actuals significa que no es faran canvis als CA d'arrel, a les CA intermèdies, al certificat d'intermediari o a la clau privada SSL d'intermediari."
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:230
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:232
 msgid "Root CA"
 msgstr "CA d'arrel"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:231
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:233
 msgid "Certificate authority that issued the proxy certificate (PEM format)"
 msgstr "Autoritat de certificació que va emetre el certificat d'intermediari (format PEM)"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:240
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:242
 #: ../html/src/manager/proxy/container-config.tsx:342
 msgid "Intermediate CAs"
 msgstr "CA intermedi"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:250
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:252
 msgid "An intermediate CA certificate (PEM format)"
 msgstr "Un certificat CA intermedi (format PEM)"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:262
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:263
 #: ../html/src/manager/proxy/container-config.tsx:363
 msgid "Proxy certificate"
 msgstr "Certificat intermediari"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:263
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:264
 msgid "SSL certificate issued for the proxy system (PEM format)"
 msgstr "Certificat SSL emès per al sistema intermediari (format PEM)"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:271
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:272
 #: ../html/src/manager/proxy/container-config.tsx:372
 msgid "Proxy SSL private key"
 msgstr "Clau privada SSL del proxy"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:272
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:273
 msgid "SSL private key for the proxy system (PEM format)"
 msgstr "Clau privada SSL per al sistema intermediari (format PEM)"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:283
 #: ../html/src/manager/minion/proxy/proxy-config.tsx:284
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:285
 msgid "Source"
 msgstr "Font"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:292
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:293
 msgid "RPM"
 msgstr "RPM"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:293
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:294
 msgid "Registry"
 msgstr "Registre"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:303
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:304
 msgid "The availability of container images depends on your environment’s connectivity. In air-gapped/restricted environments, using RPM as the source mode is recommended to ensure all required images are available locally. Selecting an incompatible source mode may result in deployment failures."
 msgstr "La disponibilitat de les imatges de contenidor depèn de la connectivitat del vostre entorn. En entorns amb espais restringits o sense espai, es recomana usar RPM com a mode d'origen per garantir que totes les imatges necessàries estiguin disponibles localment. Seleccionar un mode d'origen incompatible pot provocar errors de desplegament."
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:313
 #: ../html/src/manager/minion/proxy/proxy-config.tsx:314
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:315
 msgid "Registry Source"
 msgstr "Font del registre"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:321
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:322
 msgid "Simple"
 msgstr "Simple"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:322
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:323
 msgid "Advanced"
 msgstr "Avançat"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:330
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:331
 msgid "Registry URL"
 msgstr "URL de registre"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:338
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:332
+msgid "e.g., "
+msgstr "p. ex., "
+
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:339
 msgid "Containers Tag"
 msgstr "Etiqueta de contenidors"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:339
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:359
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:376
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:393
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:410
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:427
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:340
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:360
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:377
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:394
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:411
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:428
 msgid "e.g. {registryTagExample}"
 msgstr "p. ex. {registryTagExample}"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:350
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:351
 msgid "HTTPD URL"
 msgstr "URL HTTPD"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:351
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:352
 msgid "e.g., {registryUrlExample}/proxy-httpd"
 msgstr "p. ex., {registryUrlExample}/proxy-httpd"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:358
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:359
 msgid "HTTPD Tag"
 msgstr "Etiqueta HTTPD"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:367
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:368
 msgid "Salt Broker URL"
 msgstr "URL de Salt Broker"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:368
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:369
 msgid "e.g. {registryUrlExample}/proxy-salt-broker"
 msgstr "p. ex. {registryUrlExample}/proxy-salt-broker"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:375
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:376
 msgid "Salt Broker Tag"
 msgstr "Etiqueta de Salt Broker"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:384
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:385
 msgid "Squid URL"
 msgstr "URL de Squid"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:385
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:386
 msgid "e.g. {registryUrlExample}/proxy-squid"
 msgstr "p. ex. {registryUrlExample}/proxy-squid"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:392
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:393
 msgid "Squid Tag"
 msgstr "Etiqueta de Squid"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:401
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:402
 msgid "SSH URL"
 msgstr "URL SSH"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:402
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:403
 msgid "e.g. {registryUrlExample}/proxy-ssh"
 msgstr "p. ex. {registryUrlExample}/proxy-ssh"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:409
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:410
 msgid "SSH Tag"
 msgstr "Etiqueta SSH"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:418
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:419
 msgid "TFTPD URL"
 msgstr "URL TFTPD"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:419
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:420
 msgid "e.g. {registryUrlExample}/proxy-tftpd"
 msgstr "p. ex. {registryUrlExample}/proxy-tftpd"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:426
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:427
 msgid "TFTPD Tag"
 msgstr "Etiqueta TFTPD"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:437
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:438
 msgid "Apply"
 msgstr "Aplica"
 
@@ -6526,8 +6568,8 @@ msgid "Install Program Temporary Fixes (PTFs)"
 msgstr "Instal·la les correccions temporals del programa (PTFs)"
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:27
-msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. These packages are only meant to address a specific open issue. Please follow the instructions from customer support before proceeding with the installation."
-msgstr "Les següents correccions temporals de programa (PTF) estan disponibles per a la instal·lació en aquest sistema. Aquests paquets només estan pensats per solucionar un problema obert específic. Seguiu les instruccions del servei d'atenció al client abans de continuar la instal·lació."
+msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. "
+msgstr "Les següents Correccions Temporals del Programa (PTFs) estan disponibles per a la instal·lació en aquest sistema. "
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:31
 msgid "No Program Temporary Fixes (PTFs) available."
@@ -6546,8 +6588,8 @@ msgid "Remove Program Temporary Fixes (PTFs)"
 msgstr "Elimina les correccions temporals del programa (PTF)"
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:27
-msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. These PTFs may be scheduled for removal by selecting them and clicking \"Remove PTF\" below. Please note that removing any non-obsolete PTF will result in the installation of the most recent versions of the packages that are part of the PTF."
-msgstr "Les següents correccions temporals de programa (PTF) estan actualment instal·lades en aquest sistema. Es pot programar l'eliminació d'aquests PTF seleccionant-los i fent clic a Elimina PTF a continuació. Tingueu en compte que l'eliminació de qualsevol PTF no obsolet comportarà la instal·lació de les versions més recents dels paquets que formen part del PTF."
+msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. "
+msgstr "Les següents Correccions Temporals del Programa (PTFs) estan instal·lades actualment en aquest sistema. "
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:32
 msgid "No Program Temporary Fixes (PTFs) installed."
@@ -6614,7 +6656,7 @@ msgid "All Messages"
 msgstr "Tots els missatges"
 
 #: ../html/src/manager/notifications/notifications-list.tsx:223
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:148
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:154
 msgid "show details"
 msgstr "mostra els detalls"
 
@@ -6662,7 +6704,7 @@ msgstr "S'ha tancat la connexió a Websocket. Refresca la pàgina per tornar-ho 
 msgid "Error connecting to server. Refresh the page to try again."
 msgstr "S'ha produït un error en connectar al servidor. Refresca la pàgina per tornar-ho a provar."
 
-#: ../html/src/manager/organizations/config-channels/org-config-channels.tsx:27
+#: ../html/src/manager/organizations/config-channels/org-config-channels.tsx:29
 msgid "Applying the config channels has been scheduled for each minion server in this organization"
 msgstr "S'ha programat l'aplicació dels canals de configuració per a cada servidor minion en aquesta organització"
 
@@ -6922,21 +6964,21 @@ msgstr "La planificació s'ha creat correctament."
 msgid "Action scheduled on selected minions"
 msgstr "Acció programada en els minions seleccionats"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:268
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:292
 msgid "Schedule Recurring Action"
 msgstr "Programa l'acció periòdica"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:277
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:301
 #: ../html/src/manager/recurring/recurring-actions-list.tsx:193
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:35
 msgid "Action Type"
 msgstr "Tipus d'acció"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:300
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:324
 msgid "Configure states to execute"
 msgstr "Configura els estats a executar"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:314
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:339
 msgid "SCAP Policies"
 msgstr "Polítiques d'SCAP"
 
@@ -6980,11 +7022,11 @@ msgstr "Minion"
 msgid "Group"
 msgstr "Grup"
 
-#: ../html/src/manager/recurring/recurring-actions.tsx:134
+#: ../html/src/manager/recurring/recurring-actions.tsx:135
 msgid "Error when deleting the action. Check if Taskomatic is running"
 msgstr "Error en suprimir l'acció. Comprova si el Taskomatic s'està executant"
 
-#: ../html/src/manager/recurring/recurring-actions.tsx:149
+#: ../html/src/manager/recurring/recurring-actions.tsx:150
 msgid "The below times are displayed in the server time zone {timeZone}. The scheduled time will be the server time."
 msgstr "Les hores següents es mostren a la zona horària del servidor {timeZone}. L'hora programada serà l'hora del servidor."
 
@@ -7010,7 +7052,7 @@ msgstr "Variables"
 
 #. Value options for filtering by Action Type in recurring actions list
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:10
-#: ../html/src/manager/state/highstate.tsx:148
+#: ../html/src/manager/state/highstate.tsx:150
 msgid "Highstate"
 msgstr "Altestat"
 
@@ -7226,11 +7268,11 @@ msgstr "Mostra tota la sortida d'estat alt"
 msgid "System Group"
 msgstr "Grup del sistema"
 
-#: ../html/src/manager/state/highstate.tsx:70
+#: ../html/src/manager/state/highstate.tsx:72
 msgid "Applying the highstate has been <link>scheduled</link>."
 msgstr "Aplicar l'estat alt ha estat <link>programat</link>."
 
-#: ../html/src/manager/state/highstate.tsx:129
+#: ../html/src/manager/state/highstate.tsx:131
 msgid "Apply Highstate"
 msgstr "Aplica l'estat alt"
 
@@ -7253,6 +7295,14 @@ msgstr "S'estan carregant els canals fills.."
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:112
 msgid "Base Channel:"
 msgstr "Canal base:"
+
+#: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:133
+msgid "${defaultChannelName}"
+msgstr "${defaultChannelName}"
+
+#: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:143
+msgid "${this.getDefaultBase().name}"
+msgstr "${this.getDefaultBase().name}"
 
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:153
 msgid "Child Channels:"
@@ -7299,7 +7349,7 @@ msgstr "Últim registre d'entrada"
 #: ../html/src/manager/systems/all-list.tsx:173
 #: ../html/src/manager/systems/list-filter.tsx:50
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:145
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:590
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:592
 msgid "Base Channel"
 msgstr "Canal base"
 
@@ -7339,6 +7389,10 @@ msgstr "({count} AppStreams)"
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:123
 msgid "Don't change"
 msgstr "Sense canvi"
+
+#: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:126
+msgid " (No system to disable)"
+msgstr " (No hi ha cap sistema per inhabilitar.)"
 
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:135
 msgid "Enable "
@@ -7455,7 +7509,7 @@ msgstr "Gestiona completament el sistema via SSH (no instal·larà un agent)"
 msgid "Are you sure you want to close this page while bootstrapping is in progress ?"
 msgstr "Esteu segur que voleu tancar aquesta pàgina mentre l'arrencada està en curs?"
 
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:119
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:123
 #: ../html/src/manager/systems/coco/ssm-settings.tsx:65
 msgid "Confidential Computing Capability"
 msgstr "Capacitat de computació confidencial"
@@ -7513,6 +7567,81 @@ msgstr "Darrera sincronització de la base de dades d'informes"
 #: ../html/src/manager/systems/details/mgr-server-info.tsx:113
 msgid "Regenerate Reporting Database Password"
 msgstr "Regenera la contrasenya de la base de dades d'informes"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:57
+#: ../html/src/manager/systems/details/snapshots.tsx:60
+#, fuzzy
+#| msgid "Unable to perform action."
+msgid "Unable to load snapshot information."
+msgstr "No s'ha pogut fer l'acció."
+
+#: ../html/src/manager/systems/details/snapshots.tsx:87
+#, fuzzy
+#| msgid "Remediation has been "
+msgid "The action has been "
+msgstr "La correcció ha estat "
+
+#: ../html/src/manager/systems/details/snapshots.tsx:108
+#, fuzzy
+#| msgid "Refresh Data"
+msgid "Refresh Snapshots"
+msgstr "Actualitza les dades"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:112
+msgid "Btrfs Snapshots"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:125
+#, fuzzy
+#| msgid "No streams available"
+msgid "No snapshots available."
+msgstr "No hi ha cap flux disponible"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:129
+msgid "#"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:136
+#, fuzzy
+#| msgid "Inactive"
+msgid "active"
+msgstr "Inactiu"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:141
+msgid "default"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:150
+msgid "Pre #"
+msgstr ""
+
+#: ../html/src/manager/systems/details/snapshots.tsx:154
+#, fuzzy
+#| msgid "Datetime"
+msgid "Date"
+msgstr "Data i hora"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:158
+#, fuzzy
+#| msgid "Used by Schedule"
+msgid "Used Space"
+msgstr "Utilitzat per planificació"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:162
+#, fuzzy
+#| msgid "Clear Menu"
+msgid "Cleanup"
+msgstr "Neteja el menú"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:164
+#, fuzzy
+#| msgid "User"
+msgid "Userdata"
+msgstr "Usuari"
+
+#: ../html/src/manager/systems/details/snapshots.tsx:191
+msgid "Unable to schedule snapshot refresh."
+msgstr ""
 
 #: ../html/src/manager/systems/list-filter.tsx:4
 msgid "Manager Server"
@@ -7611,64 +7740,64 @@ msgstr "Grups"
 msgid "Virtual System"
 msgstr "Sistema virtual"
 
-#: ../html/src/manager/systems/product-migration/migration-from-dry-run.tsx:58
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:96
+#: ../html/src/manager/systems/product-migration/migration-from-dry-run.tsx:64
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:102
 msgid "Product Migration - Schedule outcome"
 msgstr "Migració de productes - Programació del resultat"
 
-#: ../html/src/manager/systems/product-migration/migration-from-dry-run.tsx:61
+#: ../html/src/manager/systems/product-migration/migration-from-dry-run.tsx:67
 msgid "Product Migration - Confirm from dry run"
 msgstr "Migració de productes - Confirmació a partir de l'execució de prova"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:87
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:93
 msgid "Product Migration - Choose target product"
 msgstr "Migració de productes - Trieu el producte de destinació"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:90
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:96
 msgid "Product Migration - Select channels"
 msgstr "Migració de productes - Seleccioneu els canals"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:93
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:99
 msgid "Product Migration - Schedule"
 msgstr "Migració de productes - Planificació"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:105
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:111
 msgid "Unknown base product"
 msgstr "Producte de base desconegut"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:118
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:124
 msgid "Show product details"
 msgstr "Mostra els detalls del producte"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:134
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:140
 msgid "The products installed on this system can be migrated"
 msgstr "Els productes instal·lats en aquest sistema es poden migrar"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:137
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:143
 msgid "The products installed on this system cannot be migrated"
 msgstr "Els productes instal·lats en aquest sistema no es poden migrar"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:143
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:149
 msgid "The products installed on this system can be migrated."
 msgstr "Els productes instal·lats en aquest sistema es poden migrar."
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:162
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:168
 msgid "Base Product"
 msgstr "Producte de base"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:164
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:170
 msgid "Can be migrated?"
 msgstr "Es pot migrar?"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:220
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:226
 msgid "Product details for {system}"
 msgstr "Detalls del producte per a {system}"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:224
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:230
 msgid "These are the products currently installed on {system}:"
 msgstr "Aquests són els productes instal·lats actualment a {system}:"
 
-#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:235
+#: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:241
 msgid "The systems currently selected cannot be migrated in batch."
 msgstr "Els sistemes seleccionats actualment no es poden migrar per lots."
 
@@ -7765,12 +7894,12 @@ msgid "Desired base Channel"
 msgstr "Canal base desitjat"
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:225
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:474
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:476
 msgid "SUSE Channels"
 msgstr "Canals SUSE"
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:230
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:500
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:502
 msgid "Custom Channels"
 msgstr "Canals personalitzats"
 
@@ -7779,13 +7908,13 @@ msgid "Systems subscribed to"
 msgstr "Sistemes subscrits a"
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:428
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:640
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:660
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:642
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:662
 msgid "(Couldn't determine new base channel)"
 msgstr "(No es pot determinar el canal base nou)"
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:452
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:674
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:676
 msgid "system(s) to subscribe"
 msgstr "sistema(s) a subscriure"
 
@@ -7794,7 +7923,7 @@ msgid "(none)"
 msgstr "(cap)"
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:468
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:685
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:687
 msgid "system(s) incompatible"
 msgstr "sistema(s) incompatible"
 
@@ -7823,83 +7952,83 @@ msgid "To unsubscribe selected systems from a channel, check Unsubscribed for th
 msgstr "Per a cancel·lar la subscripció als sistemes seleccionats d'un canal, marqueu Cancel·la la subscripció per a aquest canal."
 
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:561
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:728
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:732
 msgid "Systems to subscribe to"
 msgstr "Sistemes als quals subscriure's"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:652
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:654
 msgid "(None)"
 msgstr "(Cap)"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:662
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:664
 msgid " (system default)"
 msgstr " (predeterminat del sistema)"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:710
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:712
 msgid "Channel Changes Overview"
 msgstr "Visió general dels canvis del canal"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:757
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:761
 msgid "Channel Changes Actions"
 msgstr "Accions de canvis de canal"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:786
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:790
 msgid "Scheduled"
 msgstr "Programat"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:794
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:798
 msgid "Unknown error. Could not schedule channel change"
 msgstr "Error desconegut. No s'ha pogut planificar el canvi del canal"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:868
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:874
 msgid "of"
 msgstr "de"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:917
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:923
 msgid "Some changes scheduled successfully."
 msgstr "Alguns canvis s'han programat correctament."
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1053
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1066
 msgid "Channel changes scheduled."
 msgstr "S'han programat canvis de canal."
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1081
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1107
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:578
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1094
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1120
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:580
 msgid "Next"
 msgstr "Següent"
 
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1100
-#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1131
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:681
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1113
+#: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:1146
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:683
 msgid "Prev"
 msgstr "Prev"
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:247
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:463
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:248
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:465
 msgid "(none, disable service)"
 msgstr "(cap, inhabilita el servei)"
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:392
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:394
 msgid "Changing the channels has been "
 msgstr "Canviar els canals ha estat "
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:595
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:597
 msgid "You can change the base software channel your system is subscribed to. The system will be unsubscribed from all software channels, and subscribed to the new base software channel."
 msgstr "Podeu canviar el canal de programari base al qual està subscrit el vostre sistema. El sistema es donarà de baixa de tots els canals de programari, i se subscriurà al nou canal de programari base."
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:621
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:623
 msgid "This system is subscribed to the checked channels beneath, if any. Disabled checkboxes indicate channels that can't be manually subscribed or unsubscribed from."
 msgstr "Aquest sistema està subscrit als canals comprovats de sota, si n'hi ha. Les caselles de selecció desactivades indiquen canals que no es poden subscriure o cancel·lar manualment."
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:640
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:641
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:719
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:720
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:642
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:643
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:721
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:722
 msgid "No child channels available."
 msgstr "No hi ha canals infantils disponibles."
 
-#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:673
+#: ../html/src/manager/systems/subscribe-channels/subscribe-channels.tsx:675
 msgid "Confirm Software Channel Change"
 msgstr "Confirmeu el canvi del canal de programari"
 
@@ -8034,89 +8163,79 @@ msgstr "Error d'autorització. Torneu a carregar la pàgina o torneu a intentar 
 msgid "Resource not found."
 msgstr "No s'ha trobat el recurs."
 
-#~ msgid "No hub is currently configured for this server. "
-#~ msgstr "Actualment no hi ha cap hub configurat per a aquest servidor. "
+#: ../html/src/utils/network.ts:106
+msgid "HTTP Error code "
+msgstr "Codi d'error HTTP "
 
-#~ msgid "Edit "
-#~ msgstr "Edita: "
+#~ msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
+#~ msgstr "L'acció s'ha afegit correctament a la cadena d'accions <link>\"{name}\"</link>."
 
-#~ msgid " channels sync failed"
-#~ msgstr " ha fallat la sincronització dels canals"
+#~ msgid "Multiple Group formulas detected. Only one formula for \"{name}\" can be used on each system!"
+#~ msgstr "S'han detectat diverses fórmules de grup. Només es pot usar una fórmula per a {name} a cada sistema!"
 
-#~ msgid " channels sync in progress"
-#~ msgstr " sincronització de canals en curs"
+#~ msgid "No attestation report available. Schedule an execution to create one."
+#~ msgstr "No hi ha cap informe d'atestat disponible. Programeu una execució per crear-ne un."
 
-#~ msgid " channels synced"
-#~ msgstr " canals sincronitzats"
+#~ msgid ""
+#~ "{total, plural,\n"
+#~ "            one {<dropdown></dropdown> of # page}\n"
+#~ "            other {<dropdown></dropdown> of # pages}\n"
+#~ "        }"
+#~ msgstr ""
+#~ "{total, plural,\n"
+#~ "            one {<dropdown></dropdown> d'# pàgina}\n"
+#~ "            other {<dropdown></dropdown> de # pàgines}\n"
+#~ "        }"
 
-#~ msgid "The client is affected by a vulnerability and we have a patch for it,"
-#~ msgstr "El client està afectat per una vulnerabilitat i tenim un pedaç per a això,"
+#~ msgid "e.g. \"0 15 2 ? * 7\""
+#~ msgstr "p. ex. \"0 15 2 ? * 7\""
 
-#~ msgid "The client is affected by a vulnerability for which a patch has been released,"
-#~ msgstr "El client es veu afectat per una vulnerabilitat per la qual s'ha alliberat un pegat,"
+#~ msgid ""
+#~ "Always use plural forms for numbers: {fooCount, plural,\n"
+#~ "            one {only one item}\n"
+#~ "            other {{fooCount} items}\n"
+#~ "          }."
+#~ msgstr ""
+#~ "Feu servir sempre formes plurals per als nombres: {fooCount, plural,\n"
+#~ "un {només un element}\n"
+#~ "altres {{fooCount} elements}\n"
+#~ "}."
 
-#~ msgid "Edit SCAP Content"
-#~ msgstr "Edita contingut d'SCAP"
+#~ msgid "No hub is currently configured for this server. Refresh this page after configuring this server as a peripheral, to see the hub details"
+#~ msgstr "Actualment no hi ha cap concentrador configurat per a aquest servidor. Actualitzeu aquesta pàgina després de configurar aquest servidor com a perifèric per veure els detalls del concentrador."
 
-#~ msgid "Edit Tailoring File"
-#~ msgstr "Edita el fitxer de personalització"
+#~ msgid "The following channel installations for \"{product}\" failed. Please check log files."
+#~ msgstr "Les instal·lacions de canals següents per a \"{product}\" han fallat. Si us plau, reviseu els fitxers de registre."
 
-#~ msgid "Replace File (optional)"
-#~ msgstr "Reemplaça el fitxer (opcional)"
+#~ msgid "The client is affected by a vulnerability and we have a patch for it, but the channel(s) offering the patch are not assigned to the client."
+#~ msgstr "El client està afectat per una vulnerabilitat i tenim un pedaç per a això, però el(s) canal(s) que ofereixen el pedaç no estan assignats al client."
 
-#~ msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was "
-#~ msgstr "Si heu utilitzat un punt, la pàgina pot haver-se mogut a una ubicació diferent des que el punt de llibre era "
+#~ msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch requires migrating the product to a newer version."
+#~ msgstr "El client està afectat per una vulnerabilitat i tenim un pedaç per a això, però aplicar-lo requereix migrar el producte a una versió més recent."
 
-#~ msgid "Edit Image Profile: '"
-#~ msgstr "Edita el perfil de la imatge: '"
+#~ msgid "The client is affected by a vulnerability for which a patch has been released, but the patch can't be found in the relevant channels."
+#~ msgstr "El client està afectat per una vulnerabilitat per a la qual s'ha publicat un pedaç, però no es pot trobar als canals pertinents."
 
-#~ msgid "Edit Image Store: '"
-#~ msgstr "Edita la botiga d'imatges: '"
+#~ msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch will only update some of the vulnerable packages."
+#~ msgstr "El client està afectat per una vulnerabilitat i tenim un pedaç per a això, però aplicar-lo només actualitzarà alguns dels paquets vulnerables."
 
-#~ msgid " is queued"
-#~ msgstr " està en cua"
+#~ msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was created. Use the top (or left) navigation bars to find the page you are looking for, and if you find the document be sure to update your bookmark."
+#~ msgstr "Si heu fet servir un marcador, és possible que la pàgina s'hagi mogut a una ubicació diferent des que es va crear. Feu servir les barres de navegació superiors (o esquerra) per trobar la pàgina que busqueu i, si trobeu el document, assegureu-vos d'actualitzar el marcador."
 
-#~ msgid " in progress"
-#~ msgstr " en curs"
+#~ msgid "Instance Details for \"{name}\""
+#~ msgstr "Detalls de la instància per a {name}"
 
-#~ msgid " is successful"
-#~ msgstr " és exitós"
+#~ msgid "Url \"{url}\" is invalid"
+#~ msgstr "L'URL {url} no és vàlid"
 
-#~ msgid " has failed"
-#~ msgstr " ha fallat"
+#~ msgid "Playbook \"{name}\""
+#~ msgstr "Llibret {name}"
 
-#~ msgid " Status"
-#~ msgstr " Estat"
+#~ msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. These packages are only meant to address a specific open issue. Please follow the instructions from customer support before proceeding with the installation."
+#~ msgstr "Les següents correccions temporals de programa (PTF) estan disponibles per a la instal·lació en aquest sistema. Aquests paquets només estan pensats per solucionar un problema obert específic. Seguiu les instruccions del servei d'atenció al client abans de continuar la instal·lació."
 
-#~ msgid "schedule"
-#~ msgstr "planificació"
-
-#~ msgid "successfully"
-#~ msgstr "amb èxit"
-
-#~ msgid "Error when deleting the "
-#~ msgstr "Error en cancel·lar el "
-
-#~ msgid "e.g., "
-#~ msgstr "p. ex., "
-
-#~ msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. "
-#~ msgstr "Les següents Correccions Temporals del Programa (PTFs) estan disponibles per a la instal·lació en aquest sistema. "
-
-#~ msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. "
-#~ msgstr "Les següents Correccions Temporals del Programa (PTFs) estan instal·lades actualment en aquest sistema. "
-
-#~ msgid "${defaultChannelName}"
-#~ msgstr "${defaultChannelName}"
-
-#~ msgid "${this.getDefaultBase().name}"
-#~ msgstr "${this.getDefaultBase().name}"
-
-#~ msgid " (No system to disable)"
-#~ msgstr " (No hi ha cap sistema per inhabilitar.)"
-
-#~ msgid "HTTP Error code "
-#~ msgstr "Codi d'error HTTP "
+#~ msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. These PTFs may be scheduled for removal by selecting them and clicking \"Remove PTF\" below. Please note that removing any non-obsolete PTF will result in the installation of the most recent versions of the packages that are part of the PTF."
+#~ msgstr "Les següents correccions temporals de programa (PTF) estan actualment instal·lades en aquest sistema. Es pot programar l'eliminació d'aquests PTF seleccionant-los i fent clic a Elimina PTF a continuació. Tingueu en compte que l'eliminació de qualsevol PTF no obsolet comportarà la instal·lació de les versions més recents dels paquets que formen part del PTF."
 
 #~ msgid "Paste a PEM certificate"
 #~ msgstr "Enganxa un certificat PEM"
