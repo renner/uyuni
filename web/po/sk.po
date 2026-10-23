@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-23 15:51+0200\n"
-"PO-Revision-Date: 2026-10-23 16:27+0000\n"
+"PO-Revision-Date: 2026-10-23 17:12+0000\n"
 "Last-Translator: Ferdinand Galko <galko.ferdinand@gmail.com>\n"
 "Language-Team: Slovak <https://l10n.opensuse.org/projects/uyuni/web-5-2/sk/>\n"
 "Language: sk\n"
@@ -120,7 +120,7 @@ msgstr "Hľadať podľa názvu skupiny vzorca"
 #: ../html/src/components/action-schedule.test.tsx:71
 #: ../html/src/components/action-schedule.tsx:318
 msgid "Comment / Reason:"
-msgstr ""
+msgstr "Komentár / Dôvod:"
 
 #: ../html/src/components/action-schedule.tsx:51
 msgid "new action chain"
@@ -147,10 +147,8 @@ msgid "Add to:"
 msgstr "Pridať k:"
 
 #: ../html/src/components/action-schedule.tsx:326
-#, fuzzy
-#| msgid "e.g. 12345"
 msgid "e.g. Ticket #12345"
-msgstr "napr. 12345"
+msgstr "napr. Tiket #12345"
 
 #: ../html/src/components/action-schedule.tsx:338
 msgid "Loading the scheduler..."
@@ -7558,26 +7556,20 @@ msgstr "Znovu vygenerovať heslo databázy správ"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:57
 #: ../html/src/manager/systems/details/snapshots.tsx:60
-#, fuzzy
-#| msgid "Unable to perform action."
 msgid "Unable to load snapshot information."
-msgstr "Nie je možné vykonať akciu."
+msgstr "Nie je možné načítať informácie o snímke."
 
 #: ../html/src/manager/systems/details/snapshots.tsx:87
-#, fuzzy
-#| msgid "Remediation has been "
 msgid "The action has been "
-msgstr "Náprava bola "
+msgstr "Akcia bola "
 
 #: ../html/src/manager/systems/details/snapshots.tsx:108
-#, fuzzy
-#| msgid "Refresh Data"
 msgid "Refresh Snapshots"
-msgstr "Obnoviť údaje"
+msgstr "Obnoviť snímky"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:112
 msgid "Btrfs Snapshots"
-msgstr ""
+msgstr "Snímky Btrfs"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:125
 msgid "No snapshots available."
@@ -7585,49 +7577,39 @@ msgstr "Nie sú k dispozícii žiadne snímky."
 
 #: ../html/src/manager/systems/details/snapshots.tsx:129
 msgid "#"
-msgstr ""
+msgstr "#"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:136
-#, fuzzy
-#| msgid "Inactive"
 msgid "active"
-msgstr "Neaktívny"
+msgstr "aktívna"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:141
 msgid "default"
-msgstr ""
+msgstr "predvolená"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:150
 msgid "Pre #"
-msgstr ""
+msgstr "Pred #"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:154
-#, fuzzy
-#| msgid "Datetime"
 msgid "Date"
-msgstr "Dátum a čas"
+msgstr "Dátum"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:158
-#, fuzzy
-#| msgid "Used by Schedule"
 msgid "Used Space"
-msgstr "Použité podľa plánu"
+msgstr "Použité miesto"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:162
-#, fuzzy
-#| msgid "Clear Menu"
 msgid "Cleanup"
-msgstr "Ponuka Vymazať"
+msgstr "Vyčistenie"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:164
-#, fuzzy
-#| msgid "User"
 msgid "Userdata"
-msgstr "Používateľ"
+msgstr "Používateľské údaje"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:191
 msgid "Unable to schedule snapshot refresh."
-msgstr ""
+msgstr "Nie je možné naplánovať obnovu snímky."
 
 #: ../html/src/manager/systems/list-filter.tsx:4
 msgid "Manager Server"
