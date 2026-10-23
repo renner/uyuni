@@ -80,6 +80,15 @@ SCENARIO_HARD_LIMIT = ENV['SCENARIO_HARD_LIMIT'] ? ENV['SCENARIO_HARD_LIMIT'].to
 # up to ~13 h in BV) use this instead. It is 0 (watchdog disabled, rely on the external Layer 4
 # job timeout) unless explicitly set, so set it per pipeline: e.g. 3600 in CI, 50400 in BV.
 LONG_SCENARIO_HARD_LIMIT = ENV.fetch('LONG_SCENARIO_HARD_LIMIT', '9000').to_i
+# Whole-run deadline in seconds since this process started, 0 (default) disables it. Unlike the per-scenario
+# limits above it bounds the entire cucumber run, so that it fails on its own, report included, before an
+# external wall-clock limit (e.g. the `timeout` wrapping the run in the Jenkins pipeline) kills it without any.
+RUN_HARD_LIMIT = ENV.fetch('RUN_HARD_LIMIT', '0').to_i
+
+# Seconds left until the whole-run deadline (only meaningful when RUN_HARD_LIMIT is positive)
+def run_time_left
+  RUN_HARD_LIMIT - (Time.now.to_i - STARTTIME)
+end
 # Small positive wait for "is it there right now" existence gates. capybara-playwright-driver does
 # NOT support wait: 0 / wait: false: it requires wait > 0, and a 0 maps to Playwright's "disable
 # timeout" which means wait forever. Never use wait: 0 with the Playwright driver - use this instead.
@@ -345,6 +354,11 @@ After('@scope_cobbler') do |scenario|
   end
 end
 
+# Remove the files extracted from remote hosts to be attached in the browser
+After do
+  @attach_dirs&.each { |dir| FileUtils.rm_rf(dir) }
+end
+
 AfterStep do
   next unless capybara_session_created?
 
@@ -403,6 +417,12 @@ Around do |scenario, block|
     else
       SCENARIO_HARD_LIMIT
     end
+
+  # The whole-run deadline caps the limit, so the watchdog also fires for a scenario that would end after it
+  if RUN_HARD_LIMIT.positive?
+    limit = limit.positive? ? [limit, run_time_left].min : run_time_left
+    limit = [limit, 1].max
+  end
 
   # limit <= 0 disables the watchdog (e.g. @long_running with no LONG_SCENARIO_HARD_LIMIT set, such
   # as a 13 h product sync in BV); the external job wall-clock remains the backstop in that case.
@@ -521,6 +541,19 @@ end
 
 Before('@run_if_proxy_not_transactional_or_sles15sp7_minion_or_monitoring_server') do
   skip_this_scenario unless suse_proxy_non_transactional? || ENV.key?(ENV_VAR_BY_HOST['sles15sp7_minion']) || ENV.key?(ENV_VAR_BY_HOST['monitoring_server'])
+end
+
+# A product can be shared by several minion families, and the Setup Wizard refuses to add it
+# twice, so such a scenario is tagged @<family>_or_<family>_minion with every family that needs
+# the product, and runs as soon as one of those minions takes part in the run
+Before do |scenario|
+  scenario.source_tag_names.each do |tag|
+    families = tag[/\A@([a-z0-9]+(?:_or_[a-z0-9]+)+)_minion\z/, 1]
+    next if families.nil?
+
+    hosts = families.split('_or_').map { |family| "#{family}_minion" }
+    skip_this_scenario unless any_host_configured?(hosts)
+  end
 end
 
 Before('@sle_minion') do
@@ -769,12 +802,28 @@ Before('@sles160_sshminion') do
   skip_this_scenario unless ENV.key? ENV_VAR_BY_HOST['sles160_sshminion']
 end
 
+Before('@sles161_minion') do
+  skip_this_scenario unless ENV.key? ENV_VAR_BY_HOST['sles161_minion']
+end
+
+Before('@sles161_sshminion') do
+  skip_this_scenario unless ENV.key? ENV_VAR_BY_HOST['sles161_sshminion']
+end
+
 Before('@opensuse161arm_minion') do
   skip_this_scenario unless ENV.key? ENV_VAR_BY_HOST['opensuse161arm_minion']
 end
 
 Before('@opensuse161arm_sshminion') do
   skip_this_scenario unless ENV.key? ENV_VAR_BY_HOST['opensuse161arm_sshminion']
+end
+
+Before('@opensuse161ppc_minion') do
+  skip_this_scenario unless ENV.key? ENV_VAR_BY_HOST['opensuse161ppc_minion']
+end
+
+Before('@opensuse161ppc_sshminion') do
+  skip_this_scenario unless ENV.key? ENV_VAR_BY_HOST['opensuse161ppc_sshminion']
 end
 
 Before('@sles15sp5s390_minion') do

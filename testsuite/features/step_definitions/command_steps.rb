@@ -579,6 +579,15 @@ Then(/^the taskomatic logs should not contain errors$/) do
   end
 end
 
+Then(/^the logs messages should not contain SELinux denials$/) do
+  output, error, code = get_target('server').run('ausearch -m AVC,USER_AVC | audit2why', runs_in_container: false, check_errors: false)
+  no_matches = code == 1 && output.empty? && error.strip == '<no matches>'
+  unless no_matches
+    raise ScriptError, "SELinux audit query failed on server host (status #{code}):\n#{output}#{error}" unless code.zero? && error.empty?
+    raise ScriptError, "SELinux errors on server host:\n#{output}" unless output.empty?
+  end
+end
+
 Then(/^the log messages should not contain out of memory errors$/) do
   output, code = get_target('server').run('grep -i "Out of memory: Killed process" /var/log/messages', check_errors: false)
   raise ScriptError, "Out of memory errors in /var/log/messages:\n#{output}" if code.zero?
@@ -794,7 +803,7 @@ end
 When(/^I wait until mgr-sync refresh is finished$/) do
   # mgr-sync refresh is a slow operation, we don't use the default timeout
   cmd = 'spacecmd -u admin -p admin api sync.content.listProducts | grep SLES'
-  repeat_until_timeout(timeout: 1800, message: '\'mgr-sync refresh\' did not finish') do
+  repeat_until_timeout(timeout: 3600, message: '\'mgr-sync refresh\' did not finish') do
     # If the error code is different than 0 (grep matches) or 1 (no grep matches), the command failed.
     result, _code = get_target('server').run(cmd, successcodes: [0, 1], check_errors: true)
     break if result.include? 'SLES'
@@ -2008,6 +2017,20 @@ When(/^I (upgrade|install) "([^"]*)" on "([^"]*)" using the API(?: from (server|
     break if last_event['id'] > last_event_before_action['id'] && (last_event['summary'].include? 'Package Install/Upgrade')
   end
   wait_action_complete(last_event['id'], mgr_server: mgr_server)
+end
+
+When(/^I upgrade all packages on "([^"]*)" using the API, waiting at most (\d+) seconds$/) do |host, timeout|
+  system_name = get_system_name(host)
+  last_event_before_action = get_last_events(host).first
+  # '*' must be quoted, otherwise the shell on the server expands it
+  next unless trigger_upgrade(system_name, "'*'", allow_up_to_date: true)
+
+  last_event = last_event_before_action
+  repeat_until_timeout(timeout: DEFAULT_TIMEOUT, message: 'Waiting for the new event to be created') do
+    last_event = get_last_events(host).first
+    break if last_event['id'] > last_event_before_action['id'] && (last_event['summary'].include? 'Package Install/Upgrade')
+  end
+  wait_action_complete(last_event['id'], timeout: timeout.to_i)
 end
 
 When(/^I remove "([^"]*)" on "([^"]*)" using the API$/) do |package, host|

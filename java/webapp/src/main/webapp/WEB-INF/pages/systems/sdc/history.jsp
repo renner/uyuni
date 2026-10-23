@@ -70,6 +70,11 @@
                             ${current.historyStatus}
                         </c:otherwise>
                     </c:choose>
+                    <c:if test="${current.pendingRebootAction}">
+                        <span class="label label-warning">
+                            <bean:message key="system.event.history.waitingForReboot" />
+                        </span>
+                    </c:if>
                 </rl:column>
                 <rl:column headerkey="system.event.history.summary">
                     <c:choose>
@@ -80,6 +85,11 @@
                             ${current.summary} *
                         </c:otherwise>
                     </c:choose>
+                </rl:column>
+                <rl:column headerkey="actions.jsp.action_description" styleclass="action-description-col">
+                    <div class="action-description-wrapper">
+                        <c:out value="${current.actionDescription}" />
+                    </div>
                 </rl:column>
                 <rl:column headerkey="system.event.history.time">
                     <rhn:formatDate value="${current.completed}"/>

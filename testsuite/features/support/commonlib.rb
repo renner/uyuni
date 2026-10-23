@@ -161,6 +161,8 @@ def repeat_until_timeout(timeout: DEFAULT_TIMEOUT, retries: nil, message: nil, r
     last_result = nil
     # When we run the code coverage tracking tool together with our server, its performance decreases.
     timeout *= 2 if $code_coverage_mode
+    # Do not wait past the whole-run deadline: the run has to fail by itself, with its report, before it is killed
+    timeout = [run_time_left, 1].max.clamp(..timeout) if defined?(RUN_HARD_LIMIT) && RUN_HARD_LIMIT.positive?
     Timeout.timeout(timeout) do
       # HACK: Timeout.timeout might not raise Timeout::Error depending on the yielded code block
       # Pitfalls with this method have been long known according to the following articles:
@@ -1428,4 +1430,12 @@ end
 # @return [String] The environment variable name.
 def env_var_for_host(host)
   DEFAULT_HOST_BY_ROLE.key?(host) ? get_env_var_with_fallback(host) : ENV_VAR_BY_HOST[host]
+end
+
+# Checks whether at least one of the given hosts takes part in the current run
+#
+# @param host_keys [Array<String>] The keys in ENV_VAR_BY_HOST (e.g., ['liberty9_minion', 'rhel9_minion'])
+# @return [Boolean] true if any of the hosts has its environment variable set
+def any_host_configured?(host_keys)
+  host_keys.any? { |host_key| ENV_VAR_BY_HOST.key?(host_key) && ENV.key?(ENV_VAR_BY_HOST[host_key]) }
 end

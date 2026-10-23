@@ -14,6 +14,7 @@
  */
 package com.redhat.rhn.manager.kickstart.tree;
 
+import com.redhat.rhn.common.conf.ConfigDefaults;
 import com.redhat.rhn.common.validator.ValidatorError;
 import com.redhat.rhn.domain.channel.Channel;
 import com.redhat.rhn.domain.kickstart.KickstartFactory;
@@ -68,34 +69,50 @@ public class TreeCreateOperation extends BaseTreeEditOperation {
         String kopts = this.tree.getKernelOptions();
         StringJoiner kOptsJoiner = new StringJoiner(" ");
         kOptsJoiner.add(kopts);
+        String baseUrl = ConfigDefaults.get().getKickstartUrlScheme() + "://" + getServerFqdn();
 
         if (this.tree.getInstallType().isSUSE()) {
-            if (!kopts.contains("install=")) {
-                kOptsJoiner.add("install=http://" + getServerFqdn() + "/ks/dist/" + this.tree.getLabel());
-            }
-            // Configure URL for YaST self update or disable it
-            if (!kopts.contains("self_update=")) {
-                Optional<Channel> installerUpdates = tree.getChannel()
-                        .getAccessibleChildrenFor(getUser())
-                        .stream()
-                        .filter(Channel::isInstallerUpdates)
-                        .findFirst();
-                if (installerUpdates.isPresent()) {
-                    kOptsJoiner.add("self_update=http://" + getServerFqdn() + "/ks/dist/child/" +
-                            installerUpdates.get().getLabel() + "/" + this.tree.getLabel());
+            if (this.tree.getInstallType().isSLES16OrGreater()) {
+                if (!kopts.contains("root=")) {
+                    kOptsJoiner.add("root=live:" + baseUrl + "/ks/dist/" + this.tree.getLabel() +
+                            "/LiveOS/squashfs.img");
                 }
-                else {
-                    kOptsJoiner.add("self_update=0");
+                // Configure URL for the installer self update or disable it
+                if (!kopts.contains("inst.self_update=")) {
+                    kOptsJoiner.add("inst.self_update=" + getSelfUpdateOption());
+                }
+            }
+            else {
+                if (!kopts.contains("install=")) {
+                    kOptsJoiner.add("install=" + baseUrl + "/ks/dist/" + this.tree.getLabel());
+                }
+                // Configure URL for YaST self update or disable it
+                if (!kopts.contains("self_update=")) {
+                    kOptsJoiner.add("self_update=" + getSelfUpdateOption());
                 }
             }
         }
         else if (this.tree.getInstallType().isRhel8OrGreater() && !kopts.contains("inst.repo=")) {
-            kOptsJoiner.add("inst.repo=http://" + getServerFqdn() + "/ks/dist/" + this.tree.getLabel());
+            kOptsJoiner.add("inst.repo=" + baseUrl + "/ks/dist/" + this.tree.getLabel());
         }
 
         this.tree.setKernelOptions(kOptsJoiner.toString());
         return super.store();
 
+    }
+
+    private String getSelfUpdateOption() {
+        String baseUrl = ConfigDefaults.get().getKickstartUrlScheme() + "://" + getServerFqdn();
+        Optional<Channel> installerUpdates = tree.getChannel()
+                .getAccessibleChildrenFor(getUser())
+                .stream()
+                .filter(Channel::isInstallerUpdates)
+                .findFirst();
+        if (installerUpdates.isPresent()) {
+            return baseUrl + "/ks/dist/child/" +
+                    installerUpdates.get().getLabel() + "/" + this.tree.getLabel();
+        }
+        return "0";
     }
 
     private String getServerFqdn() {
