@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Mon Oct 26 18:51:47 CET 2026 - marina.latini@suse.com
+
+- version 5.2.4-0
+  * Increase advisory name char limit to 150 in Errata tables
+    (bsc#1273846)
+  * Support '/next' directory for easier schema upgrade during
+    development and when providing PTFs
+
+-------------------------------------------------------------------
 Mon Jun 22 15:29:38 CEST 2026 - michael.calmer@suse.com
 
 - version 5.2.3-0
