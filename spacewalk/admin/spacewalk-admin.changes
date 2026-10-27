@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Oct 27 09:24:09 CET 2026 - marina.latini@suse.com
+
+- version 5.2.5-0
+  * Set crypto-policy when FIPS is enabled (bsc#1270035)
+
+-------------------------------------------------------------------
 Fri May 29 15:51:26 CEST 2026 - michael.calmer@suse.com
 
 - version 5.2.4-0
