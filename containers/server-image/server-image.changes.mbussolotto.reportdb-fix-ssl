@@ -1,1 +1,0 @@
-- Disable internal DB SSL on every container start (bsc#1277589)

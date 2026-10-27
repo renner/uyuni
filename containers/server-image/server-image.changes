@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Tue Oct 27 09:28:11 CET 2026 - marina.latini@suse.com
+
+- version 5.2.16
+  * Add BuildName tag
+  * Remove salt-call from server image healthcheck (bsc#1276498)
+  * Disable internal DB SSL on every container start (bsc#1277589)
+  * Fix error handling at buildtime
+  * Drop javamail from the server Dockerfile
+
+-------------------------------------------------------------------
 Fri Aug 21 12:00:47 CEST 2026 - antonio.garofalo@suse.com
 
 - version 5.2.15
