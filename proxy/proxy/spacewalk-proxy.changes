@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Tue Oct 27 08:11:43 CET 2026 - marina.latini@suse.com
+
+- version 5.2.7-0
+  * Fix proxy 403 errors under mass patching (bsc#1277719)
+  * Do not use py3_compile macro
+  * Stream responses directly instead of buffering them in
+    temporary files, avoiding disk exhaustion during large client
+    updates (bsc#1275482)
+
+-------------------------------------------------------------------
 Tue Aug 25 18:26:11 CEST 2026 - marina.latini@suse.com
 
 - version 5.2.6-0
