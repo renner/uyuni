@@ -20,7 +20,7 @@
 %{!?productprettyname: %global productprettyname Uyuni}
 
 Name:           susemanager-schema
-Version:        5.2.15
+Version:        5.2.16
 Release:        0
 Summary:        SQL schema for %{productprettyname} server
 License:        GPL-2.0-only
