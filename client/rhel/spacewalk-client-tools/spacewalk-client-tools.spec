@@ -67,7 +67,7 @@
 %bcond_with    test
 
 Name:           spacewalk-client-tools
-Version:        5.2.7
+Version:        5.2.8
 Release:        0
 Summary:        Support programs and libraries for %{productprettyname}
 License:        GPL-2.0-only
