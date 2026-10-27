@@ -20,7 +20,7 @@
     </parent>
 
     <artifactId>spacewalk-java</artifactId>
-    <version>5.2.23</version>
+    <version>5.2.24</version>
     <packaging>pom</packaging>
 
     <modules>

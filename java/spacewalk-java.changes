@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Tue Oct 27 09:23:12 CET 2026 - marina.latini@suse.com
+
+- version 5.2.24-0
+  * Allow saving kickstart profiles without the deprecated auth
+    command (gh#uyuni-project/uyuni#6467, bsc#1286150)
+  * Clarify cloned patch reuse in the 'channel.software.clone' and
+    'errata.clone*' API documentation (bsc#1282231)
+
+-------------------------------------------------------------------
 Tue Oct 27 08:17:49 CET 2026 - marina.latini@suse.com
 
 - version 5.2.23-0
