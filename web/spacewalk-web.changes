@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Oct 27 09:07:57 CET 2026 - marina.latini@suse.com
+
+- version 5.2.16-0
+  * Fix recurring action cleanup and browser navigation.
+
+-------------------------------------------------------------------
 Tue Oct 27 08:08:14 CET 2026 - marina.latini@suse.com
 
 - version 5.2.15-0
