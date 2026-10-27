@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Oct 27 09:21:56 CET 2026 - marina.latini@suse.com
+
+- version 5.2.17-0
+  * Update postcss-selector-parser from version 7.1.0 to 7.1.7
+  * CVE-2026-104844: PostCSS: Quadratic complexity in flat selector
+    parsing allows CPU exhaustion (bsc#1284190)
+
+-------------------------------------------------------------------
 Tue Oct 27 09:07:57 CET 2026 - marina.latini@suse.com
 
 - version 5.2.16-0
