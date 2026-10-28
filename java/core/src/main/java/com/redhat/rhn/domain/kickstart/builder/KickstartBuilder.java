@@ -596,7 +596,9 @@ public class KickstartBuilder {
     }
 
     private void setAuth(KickstartWizardHelper cmd, KickstartData ksdata) {
-        cmd.createCommand("auth", "--enableshadow --passalgo=sha256", ksdata);
+        if (!ksdata.isRhel10OrGreater()) {
+            cmd.createCommand("auth", "--enableshadow --passalgo=sha256", ksdata);
+        }
     }
 
     private void setNetwork(KickstartWizardHelper cmd, KickstartData ksdata) {
