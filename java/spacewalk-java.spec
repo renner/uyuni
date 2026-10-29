@@ -256,9 +256,6 @@ Requires:       jackson-annotations
 Requires:       jackson-core
 Requires:       jackson-databind
 Requires:       openssl
-# libtcnative-1-0 is only recommended in tomcat.
-# We want it always to prevent warnings about openssl cannot be used
-Requires:       tomcat-native
 Requires(pre):  salt
 Requires(pre):  tomcat11
 Requires(pre):  uyuni-base-server
