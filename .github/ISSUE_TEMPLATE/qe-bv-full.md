@@ -1,8 +1,8 @@
 ---
 name: QE - Full Build Validation
 about: QE - Use this template for a the automated full BV
-title: "Automated full BV of X on Y"
-labels: ["qe-squad", "build validation"]
+title: "Automated full BV of {{VERSION}} on {{HOST_OS}}"
+labels: ["qe-squad", "build validation", "{{VERSION}}"]
 projects: ["SUSE/32"]
 assignees: ''
 

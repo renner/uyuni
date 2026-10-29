@@ -1,8 +1,8 @@
 ---
 name: QE - Build Validation
 about: QE - Use this template for a new build validation
-title: "BV "
-labels: ["qe-squad", "build validation", "epics"]
+title: "BV {{VERSION}}"
+labels: ["qe-squad", "build validation", "epics", "{{VERSION}}"]
 projects: ["SUSE/32"]
 assignees: ''
 
@@ -10,7 +10,7 @@ assignees: ''
 
 ## Information
 
-- Planned start date:
+- Planned start date: {{START_DATE}}
 - Real start date:
 - Planned deadline:
 - Real end date:

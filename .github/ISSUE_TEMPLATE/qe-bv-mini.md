@@ -1,8 +1,8 @@
 ---
 name: QE - Mini Build Validation
 about: QE - Use this template for a the automated mini BV
-title: "Automated mini BV of X on Y"
-labels: ["qe-squad", "build validation"]
+title: "Automated mini BV of {{VERSION}} on {{HOST_OS}}"
+labels: ["qe-squad", "build validation", "{{VERSION}}"]
 projects: ["SUSE/32"]
 assignees: ''
 

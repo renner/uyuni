@@ -1,8 +1,8 @@
 ---
 name: QE - Testing MLM major version upgrades (migration)
 about: Use this template for testing MLM major version upgrades (migration)
-title: "Test the major version upgrade from X to Y on "
-labels: ["qe-squad","manual tests", "major_upgrade"]
+title: "Test the major version upgrade from {{OLD_VERSION}} to {{NEW_VERSION}} on {{HOST_OS}}"
+labels: ["qe-squad","manual tests", "major_upgrade", "{{VERSION}}"]
 projects: ["SUSE/32"]
 assignees: ''
 
@@ -10,7 +10,7 @@ assignees: ''
 
 # Description
 
-This tests the major version upgrade (migration) from X to Y. For the proxy the necessary client tools need to be available.
+This tests the major version upgrade (migration) from {{OLD_VERSION}} to {{NEW_VERSION}}. For the proxy the necessary client tools need to be available.
 
 ## Information
 

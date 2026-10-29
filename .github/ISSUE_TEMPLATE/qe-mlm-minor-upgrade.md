@@ -1,8 +1,8 @@
 ---
 name: QE - Testing MLM minor version upgrades
 about: Use this template for testing MLM minor version upgrades
-title: "Test the minor version upgrade from X to Y"
-labels: ["qe-squad","manual tests"]
+title: "Test the minor version upgrade from {{OLD_VERSION}} to {{NEW_VERSION}} on {{HOST_OS}}"
+labels: ["qe-squad","manual tests", "{{VERSION}}"]
 projects: ["SUSE/32"]
 assignees: ''
 
@@ -10,7 +10,7 @@ assignees: ''
 
 # Description
 
-This tests the minor version upgrade from X to Y.
+This tests the minor version upgrade from {{OLD_VERSION}} to {{NEW_VERSION}}.
 
 ## Information
 
