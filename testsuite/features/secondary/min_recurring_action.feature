@@ -1,4 +1,4 @@
-# Copyright (c) 2020-2025 SUSE LLC
+# Copyright (c) 2020-2026 SUSE LLC
 # Licensed under the terms of the MIT license.
 
 @scope_recurring_actions
@@ -93,7 +93,7 @@ Feature: Recurring Actions
     And I select "Highstate" from "actionTypeDescription"
     And I check radio button "schedule-daily"
     And I enter 1 minutes from now as "time-daily_time"
-    And I click on the "disabled" toggler
+    And I click on the "Test mode" toggler
     And I click on "Create Schedule"
     Then I wait until I see "Schedule successfully created" text
     And I should see a "Minion Highstate Recurring Action" text
@@ -276,7 +276,7 @@ Feature: Recurring Actions
     And I wait until I see "Configure states to execute" text
     And I check radio button "schedule-daily"
     And I enter 1 minutes from now as "time-daily_time"
-    And I click on the "disabled" toggler
+    And I click on the "Test mode" toggler
     And I check "Package Profile Update-cbox"
     And I click on "Save Changes"
     And I wait until I see "Edit State Ranks" text
@@ -334,7 +334,7 @@ Feature: Recurring Actions
     And I enter "schedule_name" as "scheduleName"
     And I check radio button "schedule-daily"
     And I enter 1 minutes from now as "time-daily_time"
-    And I click on the "disabled" toggler
+    And I click on the "Test mode" toggler
     And I check "Hardware Profile Update-cbox"
     And I click on "Save Changes"
     And I wait until I see "Edit State Ranks" text
@@ -383,7 +383,7 @@ Feature: Recurring Actions
     And I should see a "schedule_name_org" text
     And I should see a "Organization" text
 
- Scenario: View details in list of all actions
+  Scenario: View details in list of all actions
     When I follow the left menu "Schedule > Recurring Actions"
     And I click the "schedule_name_minion" item details button
     Then I should see a "Every Wednesday at 01:35" text
