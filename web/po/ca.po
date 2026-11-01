@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-23 15:51+0200\n"
-"PO-Revision-Date: 2026-10-26 12:11+0000\n"
+"PO-Revision-Date: 2026-11-01 15:56+0000\n"
 "Last-Translator: David Medina <medipas@gmail.com>\n"
 "Language-Team: Catalan <https://l10n.opensuse.org/projects/uyuni/web-5-2/ca/>\n"
 "Language: ca\n"
@@ -148,7 +148,7 @@ msgstr "Afegeix a:"
 
 #: ../html/src/components/action-schedule.tsx:326
 msgid "e.g. Ticket #12345"
-msgstr "p. ex. Tiquet núm. 12345"
+msgstr "p. ex., Tiquet núm. 12345"
 
 #: ../html/src/components/action-schedule.tsx:338
 msgid "Loading the scheduler..."
