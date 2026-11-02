@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-23 15:51+0200\n"
-"PO-Revision-Date: 2026-10-16 09:46+0000\n"
+"PO-Revision-Date: 2026-11-02 02:17+0000\n"
 "Last-Translator: Andrei Stepanov <adem4ik@gmail.com>\n"
 "Language-Team: Russian <https://l10n.opensuse.org/projects/uyuni/web-5-2/ru/>\n"
 "Language: ru\n"
@@ -120,7 +120,7 @@ msgstr "Поиск по имени группы формулы"
 #: ../html/src/components/action-schedule.test.tsx:71
 #: ../html/src/components/action-schedule.tsx:318
 msgid "Comment / Reason:"
-msgstr ""
+msgstr "Комментарий / причина:"
 
 #: ../html/src/components/action-schedule.tsx:51
 msgid "new action chain"
@@ -147,10 +147,8 @@ msgid "Add to:"
 msgstr "Добавить в:"
 
 #: ../html/src/components/action-schedule.tsx:326
-#, fuzzy
-#| msgid "e.g. 12345"
 msgid "e.g. Ticket #12345"
-msgstr "например, 12345"
+msgstr "например, тикет #12345"
 
 #: ../html/src/components/action-schedule.tsx:338
 msgid "Loading the scheduler..."
@@ -2117,10 +2115,8 @@ msgstr "Изменить порядок"
 
 #: ../html/src/components/states-picker.tsx:468
 #: ../html/src/manager/recurring/recurring-actions-edit.tsx:265
-#, fuzzy
-#| msgid "Registration date:"
 msgid "Use transactional update"
-msgstr "Дата регистрации:"
+msgstr "Использовать транзакционное обновление"
 
 #: ../html/src/components/states-picker.tsx:485
 msgid "Search in states"
@@ -2768,16 +2764,12 @@ msgid "Hub Details"
 msgstr "Сведения о хабе"
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:80
-#, fuzzy
-#| msgid "A customized GPG key is currently configured for this hub."
 msgid "No hub is currently configured for this server. "
-msgstr "Для этого хаба настроен собственный ключ GPG."
+msgstr "Для этого сервера сейчас не настроен ни один хаб. "
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:89
-#, fuzzy
-#| msgid "This server is currently registered as peripheral of hub {fqdn}. This page shows the details of the hub server."
 msgid "This server is currently registered as peripheral of hub {fqdn}. "
-msgstr "Этот сервер сейчас зарегистрирован как периферийный сервер хаба {fqdn}. Эта страница показывает сведения о сервере хаба."
+msgstr "Этот сервер сейчас зарегистрирован как периферийный сервер хаба {fqdn}. "
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:108
 msgid "Successfully scheduled a channels synchronization."
@@ -2800,10 +2792,8 @@ msgid "{fqdn} - Peripheral Details"
 msgstr "{fqdn} — сведения о периферийном сервере"
 
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:51
-#, fuzzy
-#| msgid "The server {fqdn} is currently registered as peripheral of this hub. This page shows the details of the peripheral server."
 msgid "The server {fqdn} is currently registered as peripheral of this hub. "
-msgstr "Сервер {fqdn} сейчас зарегистрирован как периферийный сервер этого хаба. Эта страница показывает сведения о периферийном сервере."
+msgstr "Сервер {fqdn} сейчас зарегистрирован как периферийный сервер этого хаба. "
 
 #: ../html/src/manager/admin/hub/peripherals.tsx:24
 msgid "Peripherals Configuration"
@@ -2945,10 +2935,8 @@ msgid "Last Status Update"
 msgstr "Последнее обновление состояния"
 
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:50
-#, fuzzy
-#| msgid "Edit"
 msgid "Edit "
-msgstr "Редактировать"
+msgstr "Редактировать "
 
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:65
 msgid "Editing ssh connection data.."
@@ -3096,22 +3084,16 @@ msgid "Recommended"
 msgstr "Рекомендуется"
 
 #: ../html/src/manager/admin/setup/products/products.tsx:854
-#, fuzzy
-#| msgid "No channels synchronized."
 msgid " channels sync failed"
-msgstr "Каналы не синхронизированы."
+msgstr " не удалось синхронизировать каналы"
 
 #: ../html/src/manager/admin/setup/products/products.tsx:862
-#, fuzzy
-#| msgid "sync in progress"
 msgid " channels sync in progress"
-msgstr "синхронизация выполняется"
+msgstr " идёт синхронизация каналов"
 
 #: ../html/src/manager/admin/setup/products/products.tsx:870
-#, fuzzy
-#| msgid "No channels synchronized."
 msgid " channels synced"
-msgstr "Каналы не синхронизированы."
+msgstr " каналы синхронизированы"
 
 #: ../html/src/manager/admin/setup/products/products.tsx:894
 msgid "To enable this product, the parent product should be selected first"
@@ -3395,10 +3377,8 @@ msgstr "Затронуто, исправления доступны в нена�
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:45
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:53
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:89
-#, fuzzy
-#| msgid "The client is affected by a vulnerability for which a patch has not yet been released."
 msgid "The client is affected by a vulnerability and we have a patch for it,"
-msgstr "Клиент затронут уязвимостью, для которой исправление ещё не выпущено."
+msgstr "Клиент затронут уязвимостью, и у нас есть для неё исправление,"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:51
 msgid "Affected, patches available in a Product Migration target"
@@ -3438,10 +3418,8 @@ msgid "Affected, patch is unavailable in relevant channels"
 msgstr "Затронуто, исправление недоступно в соответствующих каналах"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:81
-#, fuzzy
-#| msgid "The client is affected by a vulnerability for which a patch has not yet been released."
 msgid "The client is affected by a vulnerability for which a patch has been released,"
-msgstr "Клиент затронут уязвимостью, для которой исправление ещё не выпущено."
+msgstr "Клиент затронут уязвимостью, для которой выпущено исправление,"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:87
 msgid "Affected, partial patch available in assigned channel"
@@ -3565,10 +3543,8 @@ msgid "An unexpected error occurred."
 msgstr "Произошла непредвиденная ошибка."
 
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:91
-#, fuzzy
-#| msgid "SCAP Content"
 msgid "Edit SCAP Content"
-msgstr "Содержимое SCAP"
+msgstr "Редактировать содержимое SCAP"
 
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:108
 msgid "SCAP Datastream File"
@@ -3647,10 +3623,8 @@ msgid "An error occurred while saving the tailoring file."
 msgstr "При сохранении файла адаптации произошла ошибка."
 
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:94
-#, fuzzy
-#| msgid "Tailoring File"
 msgid "Edit Tailoring File"
-msgstr "Файл адаптации"
+msgstr "Редактировать файл адаптации"
 
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:113
 msgid "Current File"
@@ -3658,7 +3632,7 @@ msgstr "Текущий файл"
 
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:122
 msgid "Replace File (optional)"
-msgstr ""
+msgstr "Заменить файл (необязательно)"
 
 #: ../html/src/manager/audit/scap/list-scap-content.tsx:42
 msgid "SCAP content has been deleted."
@@ -4892,26 +4866,20 @@ msgid "The page you requested, {currentUrl}, was not found."
 msgstr "Запрошенная вами страница {currentUrl} не найдена."
 
 #: ../html/src/manager/errors/not-found.tsx:10
-#, fuzzy
-#| msgid "If you typed this address into your browser, double-check the spelling and capitalization. The address you are copying may also be outdated."
 msgid "If you typed this address into your browser, double-check the spelling and capitalization."
-msgstr "Если вы ввели этот адрес в браузере, перепроверьте написание и регистр. Копируемый адрес также может быть устаревшим."
+msgstr "Если вы ввели этот адрес в браузере, перепроверьте написание и регистр."
 
 #: ../html/src/manager/errors/not-found.tsx:16
-#, fuzzy
-#| msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your browser to try a different link, or use the top (or left) navigation bars to find the page you are looking for."
 msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
-msgstr "Если вы перешли по ссылке, ссылка может быть неверной или устаревшей. Нажмите кнопку «Назад» в браузере, чтобы попробовать другую ссылку, или используйте верхнюю (или левую) панель навигации, чтобы найти нужную страницу."
+msgstr "Если вы перешли по ссылке, ссылка может быть неверной или устаревшей. Нажмите кнопку «Назад» в вашем "
 
 #: ../html/src/manager/errors/not-found.tsx:23
 msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was "
-msgstr ""
+msgstr "Если вы использовали закладку, страница могла переместиться в другое место с тех пор, как закладка была "
 
 #: ../html/src/manager/errors/not-found.tsx:30
-#, fuzzy
-#| msgid "If you feel you've reached this page in error, please contact us with details of how you received this message."
 msgid "If you feel you've reached this page in error, please contact us with details of how you received "
-msgstr "Если вы считаете, что попали на эту страницу по ошибке, свяжитесь с нами и сообщите подробности того, как вы получили это сообщение."
+msgstr "Если вы считаете, что попали на эту страницу по ошибке, свяжитесь с нами и сообщите подробности того, как вы получили "
 
 #: ../html/src/manager/groups/config-channels/group-config-channels.tsx:29
 msgid "Applying the config channels has been scheduled for each minion server in this group"
@@ -5108,10 +5076,8 @@ msgid "Create additional custom info keys"
 msgstr "Создать дополнительные пользовательские информационные ключи"
 
 #: ../html/src/manager/images/image-profile-edit.tsx:517
-#, fuzzy
-#| msgid "Image Profile"
 msgid "Edit Image Profile: '"
-msgstr "Профиль образа"
+msgstr "Редактировать профиль образа: '"
 
 #: ../html/src/manager/images/image-profile-edit.tsx:517
 #: ../html/src/manager/images/image-profiles.tsx:147
@@ -5181,10 +5147,8 @@ msgid "Use credentials"
 msgstr "Использовать учётные данные"
 
 #: ../html/src/manager/images/image-store-edit.tsx:234
-#, fuzzy
-#| msgid "Image Store"
 msgid "Edit Image Store: '"
-msgstr "Хранилище образов"
+msgstr "Редактировать хранилище образов: '"
 
 #: ../html/src/manager/images/image-store-edit.tsx:234
 msgid "Create Image Store"
@@ -5269,36 +5233,28 @@ msgid "Go to event"
 msgstr "Перейти к событию"
 
 #: ../html/src/manager/images/image-view-overview.tsx:56
-#, fuzzy
-#| msgid "Queued"
 msgid " is queued"
-msgstr "В очереди"
+msgstr " в очереди"
 
 #: ../html/src/manager/images/image-view-overview.tsx:63
 msgid "In progress"
 msgstr "Выполняется"
 
 #: ../html/src/manager/images/image-view-overview.tsx:68
-#, fuzzy
-#| msgid "In progress"
 msgid " in progress"
-msgstr "Выполняется"
+msgstr " выполняется"
 
 #: ../html/src/manager/images/image-view-overview.tsx:75
 msgid "Successful"
 msgstr "Успешно"
 
 #: ../html/src/manager/images/image-view-overview.tsx:80
-#, fuzzy
-#| msgid "Successful"
 msgid " is successful"
-msgstr "Успешно"
+msgstr " выполнено успешно"
 
 #: ../html/src/manager/images/image-view-overview.tsx:92
-#, fuzzy
-#| msgid " failed"
 msgid " has failed"
-msgstr " не удалось"
+msgstr " завершилось с ошибкой"
 
 #: ../html/src/manager/images/image-view-overview.tsx:99
 #: ../html/src/manager/images/image-view-overview.tsx:100
@@ -5320,10 +5276,8 @@ msgid "Built externally"
 msgstr "Собрано извне"
 
 #: ../html/src/manager/images/image-view-overview.tsx:134
-#, fuzzy
-#| msgid "Status"
 msgid " Status"
-msgstr "Состояние"
+msgstr " Состояние"
 
 #: ../html/src/manager/images/image-view-overview.tsx:139
 msgid "Picked Up"
@@ -5918,10 +5872,8 @@ msgid "Below is a list of Maintenance Calendars available to the current user."
 msgstr "Ниже приведён список календарей обслуживания, доступных текущему пользователю."
 
 #: ../html/src/manager/maintenance/list/maintenance-windows-list.tsx:48
-#, fuzzy
-#| msgid "scheduled"
 msgid "schedule"
-msgstr "запланировано"
+msgstr "расписание"
 
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:29
 msgid "No schedules created. Use Create to add a schedule."
@@ -5932,16 +5884,12 @@ msgid "This will remove the schedule from all the systems assigned to it."
 msgstr "Это удалит расписание со всех назначенных ему систем."
 
 #: ../html/src/manager/maintenance/maintenance-windows.tsx:144
-#, fuzzy
-#| msgid "Successful"
 msgid "successfully"
-msgstr "Успешно"
+msgstr "успешно"
 
 #: ../html/src/manager/maintenance/maintenance-windows.tsx:177
-#, fuzzy
-#| msgid "Error deregistering server"
 msgid "Error when deleting the "
-msgstr "Ошибка при отмене регистрации сервера"
+msgstr "Ошибка при удалении "
 
 #: ../html/src/manager/maintenance/maintenance-windows.tsx:190
 msgid "Calendar successfully refreshed"
@@ -6516,10 +6464,8 @@ msgid "Registry URL"
 msgstr "URL реестра"
 
 #: ../html/src/manager/minion/proxy/proxy-config.tsx:332
-#, fuzzy
-#| msgid "e.g., 100"
 msgid "e.g., "
-msgstr "например, 100"
+msgstr "например, "
 
 #: ../html/src/manager/minion/proxy/proxy-config.tsx:339
 msgid "Containers Tag"
@@ -6608,10 +6554,8 @@ msgid "Install Program Temporary Fixes (PTFs)"
 msgstr "Установка временных исправлений программы (PTF)"
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:27
-#, fuzzy
-#| msgid "No Program Temporary Fixes (PTFs) available."
 msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. "
-msgstr "Временные исправления программы (PTF) недоступны."
+msgstr "На этой системе доступны для установки следующие временные исправления программы (PTF). "
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:31
 msgid "No Program Temporary Fixes (PTFs) available."
@@ -6630,10 +6574,8 @@ msgid "Remove Program Temporary Fixes (PTFs)"
 msgstr "Удалить временные исправления программы (PTF)"
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:27
-#, fuzzy
-#| msgid "The following AppStream modules are currently available to the system."
 msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. "
-msgstr "В системе в настоящее время доступны следующие модули AppStream."
+msgstr "На этой системе в настоящее время установлены следующие временные исправления программы (PTF). "
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:32
 msgid "No Program Temporary Fixes (PTFs) installed."
@@ -7341,14 +7283,12 @@ msgid "Base Channel:"
 msgstr "Базовый канал:"
 
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:133
-#, fuzzy
-#| msgid "Channel Name"
 msgid "${defaultChannelName}"
-msgstr "Имя канала"
+msgstr "${defaultChannelName}"
 
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:143
 msgid "${this.getDefaultBase().name}"
-msgstr ""
+msgstr "${this.getDefaultBase().name}"
 
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:153
 msgid "Child Channels:"
@@ -7437,10 +7377,8 @@ msgid "Don't change"
 msgstr "Не изменять"
 
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:126
-#, fuzzy
-#| msgid " (system default)"
 msgid " (No system to disable)"
-msgstr " (системное значение по умолчанию)"
+msgstr " (нет системы для отключения)"
 
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:135
 msgid "Enable "
@@ -7618,78 +7556,60 @@ msgstr "Перегенерировать пароль базы данных от
 
 #: ../html/src/manager/systems/details/snapshots.tsx:57
 #: ../html/src/manager/systems/details/snapshots.tsx:60
-#, fuzzy
-#| msgid "Unable to perform action."
 msgid "Unable to load snapshot information."
-msgstr "Не удалось выполнить действие."
+msgstr "Не удалось загрузить сведения о снимках."
 
 #: ../html/src/manager/systems/details/snapshots.tsx:87
-#, fuzzy
-#| msgid "Remediation has been "
 msgid "The action has been "
-msgstr "Исправление было "
+msgstr "Действие было "
 
 #: ../html/src/manager/systems/details/snapshots.tsx:108
-#, fuzzy
-#| msgid "Refresh Data"
 msgid "Refresh Snapshots"
-msgstr "Обновить данные"
+msgstr "Обновить снимки"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:112
 msgid "Btrfs Snapshots"
-msgstr ""
+msgstr "Снимки Btrfs"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:125
-#, fuzzy
-#| msgid "No streams available"
 msgid "No snapshots available."
-msgstr "Потоки недоступны"
+msgstr "Снимки недоступны."
 
 #: ../html/src/manager/systems/details/snapshots.tsx:129
 msgid "#"
-msgstr ""
+msgstr "#"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:136
-#, fuzzy
-#| msgid "Inactive"
 msgid "active"
-msgstr "Неактивно"
+msgstr "активен"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:141
 msgid "default"
-msgstr ""
+msgstr "по умолчанию"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:150
 msgid "Pre #"
-msgstr ""
+msgstr "Пред. №"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:154
-#, fuzzy
-#| msgid "Datetime"
 msgid "Date"
-msgstr "Дата и время"
+msgstr "Дата"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:158
-#, fuzzy
-#| msgid "Used by Schedule"
 msgid "Used Space"
-msgstr "Используется расписанием"
+msgstr "Использовано места"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:162
-#, fuzzy
-#| msgid "Clear Menu"
 msgid "Cleanup"
-msgstr "Очистить меню"
+msgstr "Очистка"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:164
-#, fuzzy
-#| msgid "User"
 msgid "Userdata"
-msgstr "Пользователь"
+msgstr "Данные пользователя"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:191
 msgid "Unable to schedule snapshot refresh."
-msgstr ""
+msgstr "Не удалось запланировать обновление снимков."
 
 #: ../html/src/manager/systems/list-filter.tsx:4
 msgid "Manager Server"
@@ -8213,7 +8133,7 @@ msgstr "Ресурс не найден."
 
 #: ../html/src/utils/network.ts:106
 msgid "HTTP Error code "
-msgstr ""
+msgstr "Код ошибки HTTP "
 
 #~ msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
 #~ msgstr "Действие успешно добавлено в цепочку действий <link>«{name}»</link>."
