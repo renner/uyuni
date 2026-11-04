@@ -2,7 +2,7 @@
 name: QE - Testing new client OS migration
 about: Use this template for manually testing a new OS migration
 title: "Test the client migration from X to Y"
-labels: ["qe-squad","manual tests", "client-migration"]
+labels: ["qe-squad","manual tests", "client-migration", "{{VERSION}}"]
 projects: ["SUSE/32"]
 assignees: ''
 
@@ -10,7 +10,7 @@ assignees: ''
 
 # Description
 
-This manually tests the client migration from X to Y on MLM .
+This manually tests the client migration from X to Y on MLM {{VERSION}}.
 
 ## Information
 

@@ -1,7 +1,7 @@
 ---
 name: QE - RRTG
 about: Use this template for the RRTG role
-title: "RRTG Week "
+title: "RRTG Week {{WEEK_NUMBER}}"
 labels: ["qe-squad", "testsuite review", "testsuite"]
 projects: ["SUSE/32"]
 assignees: ''

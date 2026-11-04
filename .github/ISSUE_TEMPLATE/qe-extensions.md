@@ -1,8 +1,8 @@
 ---
 name: QE - Testing MLM Extensions
 about: Use this template for testing MLM Extensions
-title: "Test the MLM extension for X on Y"
-labels: ["qe-squad","manual tests"]
+title: "Test the MLM extension for {{VERSION}} on {{HOST_OS}}"
+labels: ["qe-squad","manual tests", "{{VERSION}}"]
 projects: ["SUSE/32"]
 assignees: ''
 
@@ -10,7 +10,7 @@ assignees: ''
 
 # Description
 
-This tests the MLM server, proxy and RBS extensions on architecture X.
+This tests the MLM server, proxy and RBS extensions on architecture {{ARCHITECTURE}}.
 
 ## Information
 

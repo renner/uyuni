@@ -1,7 +1,7 @@
 ---
 name: QE - VM Images
 about: Use this template for testing the VM images
-title: "Test MLM VM Images installation for version "
+title: "Test MLM VM Images installation for version {{VERSION}} {{ARCHITECTURE}}"
 labels: ["qe-squad","vm-images","manual tests"]
 projects: ["SUSE/32"]
 assignees: ''

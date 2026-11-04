@@ -1,7 +1,7 @@
 ---
 name: QE - SLE Maintenance Updates
 about: Use this template for the SLE Maintenance updates role
-title: "SLE Maintenance Update Testing Week "
+title: "SLE Maintenance Update Testing Week {{WEEK_NUMBER}}"
 labels: ["qe-squad", "sle-maintenance-update"]
 projects: ["SUSE/32"]
 assignees: ''
