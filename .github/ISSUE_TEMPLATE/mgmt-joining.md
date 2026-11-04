@@ -13,6 +13,7 @@ A few of the tasks are to be done by the new joiner and will be marked as such w
 - [ ] Go through the general [onboarding guide](https://geekos.io/onboarding) for new employees.
 - [ ] GitHub account with SUSE email address:
   - [ ] Add the joiner to the [to SUSE org](https://confluence.suse.com/pages/viewpage.action?spaceKey=IAM&title=Github+account+and+access)
+  - [ ] Create a [GitHub issue](https://github.com/rancherlabs/eio/issues) to add the joiner the [Multi-Linux-Manager organization](https://github.com/orgs/multi-linux-manager/people)
   - [ ] Add the joiner to the [Multi-Linux Manager Team](https://github.com/orgs/SUSE/teams/multi-linux-manager-team/members)
     - [ ] Add the joiner to the [relevant multi-linux-manager subteams](https://github.com/orgs/SUSE/teams/multi-linux-manager-team/teams)
   - [ ] Add the joiner to the [Uyuni organization and teams](https://github.com/orgs/uyuni-project/people)
@@ -23,7 +24,7 @@ A few of the tasks are to be done by the new joiner and will be marked as such w
 - [ ] Confluence:
   - [ ] Add the joiner to the [squads page](https://confluence.suse.com/display/SUSEMANAGER/Squads%2C+People+and+Topics)
   - [ ] Add the joiner to the [team overview page](https://confluence.suse.com/display/SUSEMANAGER/)
-  - [ ] Depending the role, add the joiner to the groups [multi-linux-teamleads](https://gitlab.suse.de/jira/ldap-server/-/blob/master/teams/user/multi-linux-teamleads.def) and [multi-linux-lt](https://gitlab.suse.de/jira/ldap-server/-/blob/master/teams/user/multi-linux-lt.def) with a GitLab MR
+  - [ ] Depending the role, add the joiner to the groups `multi-linux-teamleads` and `multi-linux-lt` with an [SD Service request](https://sd.suse.com/servicedesk/customer/portal/1/create/1) for the system `BCL Jira/Confluence`
 - [ ] Subscribe the joiner to the following mailing lists:
   - [ ] [galaxy-devel](https://mailman.suse.de/mailman/admin/galaxy-devel/members/add)
   - [ ] [multi-linux-manager](https://mailman.suse.de/mailman/admin/multi-linux-manager/members/add)
