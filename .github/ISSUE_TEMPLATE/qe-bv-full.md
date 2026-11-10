@@ -52,9 +52,20 @@ assignees: ''
 ## Migration Tests
 
 - [ ] Product and Salt migration tests
-  - [ ] SLES 15 SP6 minion → SP7
-  - [ ] SLES 15 SP6 SSH minion → SP7
-  - [ ] SL Micro 5.5 → 6.1
+  - [ ] SLES 15 SP5 minion → SLES 16.1
+  - [ ] SLES 15 SP6 minion → SLES 16.1
+  - [ ] SLES 15 SP7 minion → SLES 16.1
+  - [ ] SLES 16.0 minion → SLES 16.1
+  - [ ] SLES 16.0 SSH minion → SLES 16.1
+  - [ ] SL Micro 6.2 minion → SLES 16.1
+  - [ ] SLE Micro 5.4 → 5.5
+  - [ ] SLE Micro 5.5 → SL Micro 6.2
+  - [ ] openSUSE Leap 16.1 aarch64 minion → SLE 16.1
+  - [ ] openSUSE Leap 16.1 aarch64 SSH minion → SLE 16.1
+  - [ ] RHEL 7 minion → Liberty LTSS 7
+  - [ ] RHEL 7 SSH minion → Liberty LTSS 7
+  - [ ] RHEL 8, 9, 10 minions → Liberty 8, 9, 10 (Liberate)
+  - [ ] RHEL 8, 9, 10 SSH minions → Liberty 8, 9, 10 (Liberate)
   - [ ] OS Salt → Salt Bundle
 
 ## Retail
