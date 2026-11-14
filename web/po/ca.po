@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-23 15:51+0200\n"
-"PO-Revision-Date: 2026-11-01 15:56+0000\n"
+"PO-Revision-Date: 2026-11-15 14:13+0000\n"
 "Last-Translator: David Medina <medipas@gmail.com>\n"
 "Language-Team: Catalan <https://l10n.opensuse.org/projects/uyuni/web-5-2/ca/>\n"
 "Language: ca\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: ../html/javascript/spacewalk-essentials.js:425
 msgid "remaining"
@@ -2769,7 +2769,7 @@ msgstr "Actualment no hi ha cap hub configurat per a aquest servidor. "
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:89
 msgid "This server is currently registered as peripheral of hub {fqdn}. "
-msgstr "Actualment aquest servidor està registrat com a perifèric del concentrador {fqdn}. "
+msgstr "Actualment, aquest servidor està registrat com a perifèric del concentrador {fqdn}. "
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:108
 msgid "Successfully scheduled a channels synchronization."
@@ -4867,11 +4867,11 @@ msgstr "No s'ha trobat la pàgina que heu sol·licitat, {currentUrl}."
 
 #: ../html/src/manager/errors/not-found.tsx:10
 msgid "If you typed this address into your browser, double-check the spelling and capitalization."
-msgstr "Si heu escrit aquesta adreça al navegador, comproveu-ne bé l'ortografia i l'ús de majúscules."
+msgstr "Si heu escrit aquesta adreça al navegador, comproveu-ne l'ortografia i l'ús de majúscules."
 
 #: ../html/src/manager/errors/not-found.tsx:16
 msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
-msgstr "Si heu seguit un enllaç, és possible que l'enllaç sigui incorrecte o obsolet. Feu clic al botó Enrere al "
+msgstr "Si heu seguit un enllaç, és possible que sigui incorrecte o que estigui obsolet. Feu clic al botó enrere al "
 
 #: ../html/src/manager/errors/not-found.tsx:23
 msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was "
@@ -4879,7 +4879,7 @@ msgstr "Si heu utilitzat un punt, la pàgina pot haver-se mogut a una ubicació 
 
 #: ../html/src/manager/errors/not-found.tsx:30
 msgid "If you feel you've reached this page in error, please contact us with details of how you received "
-msgstr "Si creieu que heu arribat a aquesta pàgina per error, poseu-vos en contacte amb nosaltres i indiqueu-nos com hi heu arribat. "
+msgstr "Si creieu que heu arribat a aquesta pàgina per error, poseu-vos en contacte amb nosaltres i indiqueu-nos com heu rebut "
 
 #: ../html/src/manager/groups/config-channels/group-config-channels.tsx:29
 msgid "Applying the config channels has been scheduled for each minion server in this group"
