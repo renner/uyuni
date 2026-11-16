@@ -85,7 +85,7 @@ assignees: ''
 
 - [ ] Prepare the report according to the template in [Confluence](https://confluence.suse.com/x/d4GTdg)
 - [ ] Add the report to Confluence
-- [ ] Send the report to `galaxy-devel@suse.de`
+- [ ] Send the report to `multi-linux-all@suse.com`
 
 ---
 
