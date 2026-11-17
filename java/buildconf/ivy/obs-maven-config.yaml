@@ -20,25 +20,31 @@ repositories:
   52_GA:
     project: SUSE:SLE-15-SP7:Update:Products:MultiLinuxManager52
     repository: standard
+  52_Update:
+    project: SUSE:SLE-15-SP7:Update:Products:MultiLinuxManager52:Update
+    repository: standard
+  52_Devel:
+    project: Devel:Galaxy:Manager:5.2
+    repository: SLE_15_SP7
 
 artifacts:
   - artifact: antlr4-runtime
     package: antlr4-java
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: byte-buddy
     package: byte-buddy
     jar: byte-buddy\.jar
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: c3p0
     repository: 15_SP4_GA
   - artifact: classmate
     repository: 15_SP2_Update
   - artifact: jakarta.mail-api
     package: jakarta-mail
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: jakarta.mail
     package: angus-mail-core
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: commons-beanutils
     package: apache-commons-beanutils
     repository: 15_SP2_Update
@@ -59,10 +65,10 @@ artifacts:
     repository: 15_Update
   - artifact: commons-fileupload2-core
     package: apache-commons-fileupload2-core
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: commons-fileupload2-jakarta-servlet6
     package: apache-commons-fileupload2-jakarta-servlet6
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: commons-io
     package: apache-commons-io
     repository: 15_SP2_Update
@@ -82,7 +88,7 @@ artifacts:
     repository: 15_SP2_Update
   - artifact: commons-validator
     package: apache-commons-validator
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: commons-compress
     package: apache-commons-compress
     repository: 15_SP2_Update
@@ -91,7 +97,7 @@ artifacts:
   - artifact: cache-api
     package: jcache
     jar: jcache\.jar
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: geronimo-jta_1.1_spec
     package: geronimo-jta-1_1-api
     repository: 15_SP2_Update
@@ -102,7 +108,7 @@ artifacts:
   - artifact: hibernate-c3p0
     package: hibernate-c3p0
     jar: hibernate-c3p0
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: jackson-annotations
     repository: 15_SP2_Update
   - artifact: jackson-core
@@ -111,16 +117,16 @@ artifacts:
     repository: 15_SP2_Update
   - artifact: hibernate-models
     package: hibernate-models
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: hibernate-core
     package: hibernate-core
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: hibernate-jcache
     package: hibernate-jcache
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: ehcache
     jar: ehcache-jakarta
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: httpasyncclient
     package: httpcomponents-asyncclient
     jar: httpasyncclient-[0-9.]+
@@ -136,25 +142,25 @@ artifacts:
     package: httpcomponents-core
     repository: 15_SP2_Update
   - artifact: jade4j
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: jakarta.persistence-api
     package: jakarta-persistence-api
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: java-saml
     jar: java-saml\.jar
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: java-saml-core
     package: java-saml
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: jboss-logging
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: jctools-core
     package: jctools
     repository: 15_SP2_Update
   - artifact: jdom
     repository: 15_SP2_Update
   - artifact: jose4j
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: log4j-core
     package: log4j
     repository: 15_SP2_Update
@@ -187,42 +193,42 @@ artifacts:
     package: postgresql-jdbc
     repository: 15_SP4_GA
   - artifact: quartz
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: redstone-xmlrpc
     jar: redstone-xmlrpc-[0-9.]+
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: redstone-xmlrpc-client
     package: redstone-xmlrpc
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: salt-netapi-client
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: prometheus-metrics-core
     package: prometheus-metrics-java-core
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: prometheus-metrics-config
     package: prometheus-metrics-java-config
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: prometheus-metrics-model
     package: prometheus-metrics-java-model
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: prometheus-metrics-exporter-common
     package: prometheus-metrics-java-exporter-common
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: prometheus-metrics-exporter-httpserver
     package: prometheus-metrics-java-exporter-httpserver
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: prometheus-metrics-exporter-servlet-jakarta
     package: prometheus-metrics-java-exporter-servlet-jakarta
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: prometheus-metrics-exposition-textformats
     package: prometheus-metrics-java-exposition-textformats
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: simple-core
     # How comes that package is not noarch?
     arch: x86_64
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: sitemesh
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: slf4j-api
     package: slf4j
     jar: api
@@ -231,17 +237,17 @@ artifacts:
     repository: 15_SP2_Update
   - artifact: spark-core
     package: spark-core
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: spark-template-jade
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: stax2-api
     repository: 15_SP2_Update
   - artifact: struts
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: woodstox-core
     repository: 15_SP2_Update
   - artifact: xmlsec
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: velocity-engine-core
     repository: 15_SP2_Update
 
@@ -265,42 +271,42 @@ artifacts:
   - artifact: junit
     repository: 15_SP2_Update
   - artifact: ical4j
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: jetty-util
     repository: 15_SP2_Update
   - artifact: jakarta.xml.bind-api
     package: jaxb-api
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: jaxb-core
     package: jaxb-core
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: jaxb-runtime
     package: jaxb-runtime
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: txw2
     package: jaxb-txw2
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: jakarta.activation-api
     package: jakarta-activation
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: angus-activation
     package: angus-activation
     jar: angus-activation.jar
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: istack-commons-runtime
     package: jaxb-istack-commons-runtime
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: jakarta.websocket-api
     package: jakarta-websocket
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: jakarta.transaction-api
     package: jakarta-transactions
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: jakarta.servlet.jsp.jstl
     package: jakarta-jstl
     jar: jakarta.servlet.jsp.jstl.jar
-    repository: 52_GA
+    repository: 52_Devel
   - artifact: jakarta.servlet.jsp.jstl-api
     package: jakarta-jstl
     jar: jakarta.servlet.jsp.jstl-api.jar
-    repository: 52_GA
+    repository: 52_Devel
