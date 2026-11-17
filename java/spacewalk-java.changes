@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Tue Nov 17 14:06:58 CET 2026 - marina.latini@suse.com
+
+- version 5.2.25-0
+  * CVE-2026-109921: Check that the system can be accessed before
+    using its pillar (bsc#1290236)
+  * Remove gson version constraint
+  * Update java dependencies
+  * Fix regex in Ubuntu OVAL parser to match current Canonical
+    comment wording
+  * Log warning when non-empty OVAL definitions yield 0
+    vulnerable packages
+
+-------------------------------------------------------------------
 Tue Oct 27 09:23:12 CET 2026 - marina.latini@suse.com
 
 - version 5.2.24-0
