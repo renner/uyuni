@@ -16,11 +16,8 @@ assignees: ''
 
 ---
 
-- Jenkins pipeline:
-  - _Delete the line of the version you are not testing_
-  - [5.2](https://jenkins.mgr.suse.de/job/manager-5.2-micro-qe-mini-build-validation/)
-  - [5.1](https://jenkins.mgr.suse.de/job/manager-5.1-micro-qe-mini-build-validation/)
-- Server URL:
+- Jenkins pipeline: {{MINI_BV_JENKINS}}
+- Server URL: {{MINI_BV_URL}}
 
 ---
 
