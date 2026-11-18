@@ -16,11 +16,8 @@ assignees: ''
 
 ---
 
-- Jenkins pipeline:
-  - _Delete the line of the version you are not testing_
-  - [5.2](https://jenkins.mgr.suse.de/job/manager-5.2-sles-qe-build-validation/)
-  - [5.1](https://jenkins.mgr.suse.de/job/manager-5.1-sles-qe-build-validation/)
-- Server URL:
+- Jenkins pipeline: {{FULL_BV_JENKINS}}
+- Server URL: {{FULL_BV_URL}}
 
 ---
 
