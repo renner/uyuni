@@ -1,5 +1,5 @@
 # Copyright (c) 2026 SUSE LLC
-# Licensed under the terms of the MIT license.
+# SPDX-License-Identifier: MIT
 #
 # This feature can cause failures in:
 # If reportdb aggregation from peripheral fails:
@@ -54,9 +54,9 @@ Feature: Hub reportdb aggregation from peripheral servers
   @sle_minion
   Scenario: Re-run hub reporting task and verify synced_date refreshes
     Given "sle_minion" is registered on "peripheral1"
-    When I remember the latest synced_date of the hub reportdb "system" table
     And I am authorized for the "Admin" section on "peripheral1"
     And I schedule the reporting update task on "peripheral1"
+    When I remember the latest synced_date of the hub reportdb "system" table
     And I schedule the reporting update task on "hub"
     Then the hub reportdb "system" table should have a newer synced_date than remembered
 

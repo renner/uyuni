@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: MIT
+
 # Hub server-to-server run set.
 # Requires: one hub (SERVER), one peripheral (SERVER2) and one SLE minion (MINION, bootstrapped to
 # peripheral1). Without MINION the @sle_minion scenarios are skipped, and so are the reporting
