@@ -12252,17 +12252,17 @@ To amend this situation, please add SCC credentials &lt;a href="/rhn/admin/setup
         </context-group>
         <target state="translated">&lt;strong&gt;주변 서버&lt;/strong&gt; 유형이 적용되었습니다.</target>
       </trans-unit>
-    <trans-unit id="snapshots.refresh_list" xml:space="preserve">
+      <trans-unit id="snapshots.refresh_list" xml:space="preserve" approved="yes">
         <source>Refresh Snapshots</source>
         <context-group name="ctx">
           <context context-type="sourcefile">/rhn/schedule/ActionDetails.do</context>
         </context-group>
-      <target state="new"/>
-  </trans-unit>
-      <trans-unit id="internal_state.formulas" xml:space="preserve">
+        <target state="final">스냅샷 새로 고침</target>
+      </trans-unit>
+      <trans-unit id="internal_state.formulas" xml:space="preserve" approved="yes">
         <source>Apply formulas assigned to the target system</source>
-      <target state="new"/>
-  </trans-unit>
-      </body>
+        <target state="final">대상 시스템에 할당된 수식을 적용하십시오.</target>
+      </trans-unit>
+    </body>
   </file>
 </xliff>
