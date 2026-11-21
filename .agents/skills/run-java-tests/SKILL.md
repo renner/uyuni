@@ -1,6 +1,6 @@
 ---
 name: run-java-tests
-description: Run Java JUnit unit tests (java/core) in this repo from the sandbox, including the one-time Maven setup and database check. Use when asked to run or verify Java tests.
+description: Run java/core JUnit tests from the sandbox, including one-time Maven setup and database check. Use when asked to run or verify Java tests.
 ---
 
 # Running Java unit tests
@@ -53,6 +53,28 @@ mvn -q -f java --non-recursive initialize
 
 Network access to Maven Central works in the sandbox. Do not use `-o`
 (offline): plugins such as `maven-source-plugin` are not cached.
+
+The `initialize` step runs `obs-to-maven`, which downloads dependencies
+into `java/repository/manager-52` from `download.suse.de`. That host may
+not be reachable from a sandbox (it fails with `Name or service not known`).
+If `java/repository/manager-52` already exists, the step does nothing.
+
+Check whether the host is reachable:
+
+```bash
+getent hosts download.suse.de && echo suse-ok
+```
+
+- If it is reachable, or no sandbox is used, run all three commands
+  yourself.
+- If it is not reachable, do not try to work around it. Ask the user to
+  run the three commands above outside the sandbox, from the repository
+  root, with access to `download.suse.de` (for example over VPN), and print
+  them for the user. Continue once `java/repository/manager-52` exists
+  (about 50M).
+
+Add `-Dobs-to-maven.force=true` to the `initialize` command only to
+refresh an existing `java/repository`.
 
 ## 3. Run the tests
 

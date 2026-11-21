@@ -13,7 +13,7 @@ This is a large, long-lived Uyuni/Spacewalk monorepo. Treat code, manifests,
 build files, and CI workflows in the target branch as authoritative.
 
 Step-by-step procedures for recurring tasks (frontend checks, Java tests,
-Checkstyle, Python lint, writing changelogs, REUSE licensing) are skills in
+Checkstyle, Python lint, writing changelogs) are skills in
 `.agents/skills/<name>/SKILL.md`. If your tool does not load skills
 automatically, read the matching file before doing that task.
 
@@ -111,8 +111,9 @@ JUnit tests require a PostgreSQL test database. Use the `run-java-tests`
 skill for the database setup (including sandboxes) and test runs, and the
 `run-java-checkstyle` skill for style checks.
 
-Ant/Ivy is still used by parts of the containerized integration-test workflow;
-do not remove or rewrite it merely because Maven is used for local builds.
+CI runs the Java tests (`ant test-pr`) and Checkstyle (`ant checkstyle`) with
+Ant/Ivy in a container; Maven is the local equivalent. Do not remove or
+rewrite Ant/Ivy merely because Maven is used for local builds.
 
 ### Python
 
@@ -122,13 +123,19 @@ Run backend unit tests from `python/`:
 python3 -m pytest test/unit/
 ```
 
+Two tests fail outside the CI container: `test_rfc822time_japan_locale` needs
+the `ja_JP` locale, and `YumSrcTest::test_content_source_init` fails in
+`tearDown` when not run as root (the repo root is created with mode `0600`).
+`test_uln.py` is skipped when `ulnauth` is not installed.
+
 Python code follows Black and the repository Pylint configuration; run them
 with `python/linting/lint.sh` as described in the `run-python-lint` skill.
 Keep tests
 isolated with mocks and temporary paths; do not make unit tests depend on a
 developer's machine configuration.
 
-For `susemanager/`, use its Makefile targets. The `unittest` target prepares
+For `susemanager/`, use its Makefile targets (the tests need the `configobj`
+module). The `unittest` target prepares
 the import layout required by the tests:
 
 ```bash
@@ -136,28 +143,45 @@ make -C susemanager -f Makefile.susemanager unittest
 make -C susemanager -f Makefile.susemanager pylint
 ```
 
+For `spacecmd/`, install the package or put `spacecmd/src` on `PYTHONPATH`,
+then run the tests from `spacecmd/tests`:
+
+```bash
+cd spacecmd/tests && PYTHONPATH=../src python3 -m pytest
+```
+
+`python/test/integration` needs `psycopg2` and a PostgreSQL database with the
+schema loaded; CI runs it in a container.
+
 ### Database schema
 
 Change the individual schema source files and dependency declarations. Rebuild
 the aggregate from the repository root with:
 
 ```bash
+make -C schema/spacewalk -f Makefile.schema SCHEMA=susemanager-schema \
+  VERSION=5.0 RELEASE=testing common/data/rhnVersionInfo.sql
 make -C schema/spacewalk/postgres main
 ```
+
+The first command generates the git-ignored `rhnVersionInfo.sql` from its
+`.pre` file. Without it the second command fails with `UNUSED RULES (1)`.
 
 For an installed-schema change, add the corresponding forward migration when
 required into schema/spacewalk/upgrade/next. Preserve ordering and PostgreSQL
 compatibility; never hide migration failures.
 
-The reportdb schema in schema/reportdb/ is structured the same way.
+The reportdb schema in schema/reportdb/ is structured the same way. Its
+Makefile calls `blend` from `PATH`, so run
+`PATH=$PWD/schema/spacewalk:$PATH make -C schema/reportdb/postgres main`.
 
 ### Acceptance tests
 
 Acceptance tests live under `testsuite/` and use Ruby, Cucumber, Gherkin, and
 Playwright. Although the repository contains local-runner documentation, the
 suite depends on a large, specialized environment. Do not run acceptance tests
-locally as part of routine agent validation; rely on the repository's CI
-workflows for their execution.
+locally as part of routine agent validation; rely on the CI for their
+execution.
 
 Feature files describe user-visible behavior and must not expose CSS selectors
 or implementation details. Group Ruby step definitions by domain, not by
@@ -167,16 +191,26 @@ between scenarios.
 
 ## CI, packaging, and deployment
 
-- Pull requests are coordinated by
-  `.github/workflows/acceptance_tests_coordinator.yml`. Java changes may map to
-  recommended tests; otherwise CI runs the larger secondary suite in shards.
-- `.github/workflows/acceptance_tests_base.yml` builds and exercises a
-  containerized server with several client types. A local unit test is not a
-  substitute when a change affects end-to-end behavior.
+- Pull request CI does not run as GitHub Actions. The checks run on an
+  internal Jenkins (`ci.suse.de`) and report back as commit statuses with
+  names such as `java_pgsql_tests`, `java_lint_checkstyle`,
+  `frontend_checks`, `backend_unittests_pgsql`, `schema_migration_test_pgsql`,
+  `susemanager_unittests`, `spacecmd_unittests`, `ruby_rubocop` and
+  `changelog_test`. Not every check runs on every pull request: the checks
+  depend on which paths changed, as mapped in `.github/labeler.yml`.
+  `.github/PULL_REQUEST_TEMPLATE.md` lists the re-run checkboxes.
+- Each check runs a script from `susemanager-utils/testing/automation/` in a
+  container (image versions in `VERSION.SUSE-Manager`), for example
+  `java-unittests-pgsql.sh`, `java-checkstyle.sh` and `frontend-checks.sh`.
+  Read these scripts to see exactly what CI runs. The `changelog_test`
+  checker is external to this repository and only verifies that a changelog
+  entry exists.
+- The results and logs are only reachable from the company network (VPN).
+  Without it, only the status and the link are visible, for example via
+  `gh api repos/<owner>/<repo>/commits/<sha>/status`. A local unit test is
+  not a substitute when a change affects end-to-end behavior.
 - Frontend build and lint workflows use Node 22 and npm. Mirror their install
   flags when reproducing CI dependency resolution.
-- Scheduled acceptance tests run every 12 hours and can reveal failures beyond
-  pull-request test selection.
 - Packaging and release metadata is under `rel-eng/`; package and image builds
   are published through OBS. GitHub Actions does not directly deploy merges to
   production.

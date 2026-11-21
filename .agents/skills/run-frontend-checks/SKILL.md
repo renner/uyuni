@@ -1,6 +1,6 @@
 ---
 name: run-frontend-checks
-description: Install dependencies and run the frontend (web/) build, Jest tests, ESLint and TypeScript checks the same way as the GitHub "frontend-*" workflows, including selecting Node 22. Use when asked to build, test, lint or type-check the React/TypeScript frontend, or before finishing a change under web/.
+description: Install dependencies and run the web/ build, Jest, ESLint and TypeScript checks with Node 22, as the "frontend-*" CI workflows do. Use when building, testing or linting the frontend, or before finishing a web/ change.
 ---
 
 # Running frontend checks

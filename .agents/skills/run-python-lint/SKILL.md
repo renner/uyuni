@@ -1,6 +1,6 @@
 ---
 name: run-python-lint
-description: Run Black and Pylint on Python code with python/linting/lint.sh in the sandbox (local mode, no container), and handle Black reformatting of unchanged code in a separate commit. Use when asked to lint or format Python code or before finishing a Python change.
+description: Run Black and Pylint via python/linting/lint.sh locally (no container), committing Black reformatting of untouched code separately. Use when linting or formatting Python, or before finishing a Python change.
 ---
 
 # Running Black and Pylint on Python code

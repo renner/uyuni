@@ -1,6 +1,6 @@
 ---
 name: run-java-checkstyle
-description: Run Checkstyle on Java code (java/core, java/webapp, java/doclets, microservices/*) with the repository configuration. Use when asked to check Java code style or before finishing a Java change.
+description: Run Checkstyle with the repository config on java/core, java/webapp, java/doclets or microservices/*. Use when checking Java style or before finishing a Java change.
 ---
 
 # Running Checkstyle on Java code
@@ -37,11 +37,15 @@ mvn -f <module>/pom.xml checkstyle:check 2>&1 | grep -v -e WARNING -e Progress -
 `pipefail` keeps Maven's exit code instead of `tail`'s.
 
 Success ends with `You have 0 Checkstyle violations.` and `BUILD SUCCESS`.
-Violations are listed as `[ERROR] <file>:[line,col] ... [CheckName]`.
+Violations are listed as
+`[ERROR] <file>:[line,col] (category) CheckName: message`, followed by
+`BUILD FAILURE` and `You have N Checkstyle violations.`
 
 On a fresh checkout the first run downloads the plugin and takes a while;
-later runs take 5 to 40 seconds depending on the module. Network access to Maven Central works in the sandbox; do not use
-`-o`. For microservices that depend on `uyuni-java-common`, install it first
+later runs take 5 to 40 seconds depending on the module. Network access to
+Maven Central works in the sandbox; do not use `-o`. `microservices/coco-attestation`
+runs the check for each of its submodules, so it prints one result per
+submodule. For microservices that depend on `uyuni-java-common`, install it first
 (`mvn -q -f microservices/uyuni-java-common/pom.xml install`) if resolution
 fails.
 
@@ -57,6 +61,9 @@ fails.
   characters.
 - The check covers the whole module, not only changed files, so a failure
   may come from untouched code; compare with `git diff --stat` before fixing.
-- CI: the "Java checkstyle" workflow for `java/` runs
-  `ant -f java/manager-build.xml checkstyle`. The Ant target is compatible
-  with the Maven run; prefer Maven (`mvn ... checkstyle:check`).
+- CI: the pull request check `java_lint_checkstyle` runs Checkstyle for
+  changes under `java/`. It runs on the internal Jenkins (`ci.suse.de`), not
+  in `.github/workflows`; its result is only reachable over VPN.
+  `java/manager-build.xml`
+  also has an Ant `checkstyle` target (Checkstyle 10.12.7, same config).
+  Prefer Maven (`mvn ... checkstyle:check`).

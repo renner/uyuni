@@ -1,6 +1,6 @@
 ---
 name: write-changelog
-description: Write and validate a package changelog fragment (<package>.changes.<author>.<topic>) for a change, using the same checker as the GitHub "Changelogs" workflow. Use when a change needs a changelog entry or when asked to add or check a changelog.
+description: Write and check a package changelog fragment (<package>.changes.<author>.<topic>) following the repository rules. Use when a change needs a changelog entry or one must be checked.
 ---
 
 # Writing changelog entries
@@ -14,13 +14,14 @@ tests, build/CI changes, code cleanups, developer-only documentation,
 performance work without visible effect. If none of the changed files
 needs an entry, say so instead of writing one.
 
-The CI check is skipped when the PR description contains
-`[x] No changelog needed`; mention that option for internal changes.
+The PR check (`changelog_test`) only verifies that a changelog exists, not
+its format. For internal changes, mention the `[x] No changelog needed`
+checkbox in the PR description (it is in the PR template).
 
 ## Which file
 
-Never edit the consolidated `<package>.changes` file (CI fails if a
-`*.changes` file is modified). Add a fragment next to it:
+Never edit the consolidated `<package>.changes` file; it is merged from
+the fragments at release time. Add a fragment next to it:
 
 ```
 <package>.changes.<author>.<topic>
@@ -33,9 +34,9 @@ Never edit the consolidated `<package>.changes` file (CI fails if a
   directory for the convention, or ask.
 - `<topic>` is a short kebab-case description, e.g. `clm-hotfix-target-flag`.
 - A change touching several packages needs a fragment in each package.
-- Every package with changed files needs a fragment (otherwise
-  "Changelog not added"), and a fragment without other changes in its
-  package is rejected ("Changelog added without changes").
+- Every package with changed files needs a fragment (the PR check
+  fails otherwise), and a fragment must only be added
+  for a package that has other changes in the same change.
 
 ## Format
 
@@ -57,14 +58,13 @@ Never edit the consolidated `<package>.changes` file (CI fails if a
   or functions. One entry per visible change.
 - Trackers are written as in OBS (`bsc#1234567`, `jsc#SUMA-123`, `gh#...`).
   If used, they must also appear in the PR title or a commit message and
-  vice versa; `bsc#` bugs must exist in Bugzilla (SUSE Manager product).
+  vice versa. Do not invent tracker numbers.
 
 ## Quoting words that contain dots
 
-The checker flags any `.` (or `,;:`) directly followed by a non-space as
-"Wrong spacing". Wrap file names, configuration keys and other dotted
-names in backticks (or quotes) so they are ignored; quoted text is skipped
-for the capitalization and spacing checks:
+A `.` (or `,;:`) directly followed by a non-space counts as wrong spacing.
+Wrap file names, configuration keys and other dotted names in backticks (or
+quotes); quoted text is exempt from the capitalization and spacing rules:
 
 ```
 - Fix reading of `server.satellite.rhn_parent` from `rhn.conf`
@@ -73,35 +73,29 @@ for the capitalization and spacing checks:
 Only a dot that ends a sentence stays unquoted. Version numbers such as
 `5.1.2` are accepted unquoted.
 
-## Validate locally
+## Check locally
 
-The workflow runs `.github/workflows/changelogs/changelogs.py` with the
-changed files as arguments. It needs the `python-bugzilla` module. In the
-sandbox, install it into a throwaway venv outside the repository:
-
-```bash
-python3 -m venv /tmp/chlogvenv && /tmp/chlogvenv/bin/pip -q install 'python-bugzilla~=3.2.0'
-```
-
-Then, from the repository root, pass all changed files of the branch,
-committed or not, including untracked files such as new fragments:
+There is no automatic checker on this branch, so verify the fragment
+yourself. Run from the repository root with the fragment path:
 
 ```bash
-base=$(git merge-base <target-branch> HEAD)
-/tmp/chlogvenv/bin/python -I .github/workflows/changelogs/changelogs.py \
-    $(git diff --name-only "$base") $(git ls-files --others --exclude-standard)
+f=java/spacewalk-java.changes.<author>.<topic>
+awk 'length > 67 {print FILENAME": line "NR" is longer than 67"}' "$f"
+grep -nE ' +$' "$f"                                  # trailing whitespace
+grep -nE '^$' "$f"                                   # empty lines
+grep -nvE '^(- [A-Z`"]|  [^ ])' "$f"                 # bad line start
+sed 's/`[^`]*`//g' "$f" | grep -nE '[.,;:][^ ]'       # spacing outside backticks
+grep -nE '  ' "$f" | grep -vE '^[0-9]+:  [^ ]'      # double spaces
+sed 's/`[^`]*`//g' "$f" | grep -nE '[.!?] +[a-z]'     # lowercase after a dot
+sort "$f" | uniq -d                                  # duplicate lines
+tail -c1 "$f" | od -An -c                            # must print \n
 ```
 
-`<target-branch>` is the branch the PR goes to (for example
-`origin/master`). `git diff "$base"` compares the branch point with the
-working tree, so it covers commits, staged and unstaged edits, but not
-commits that landed on the target branch later. Check that the untracked
-list contains only files that belong to the change. The checker needs the
-other changed files to know which packages are affected; passing only the
-fragment fails with "Changelog added without changes". Without `--pr-number` and `--tracker-file`,
-PR/tracker/Bugzilla checks are skipped. Success prints
-`Changelog test passed`; otherwise each problem is listed with file and
-line.
+Every command except the last must print nothing; the last one must print
+`\n`. Version numbers such as `5.1.2` may show up in the spacing check, and
+abbreviations such as `e.g. for` in the lowercase check; those are fine.
+Also check by hand that the fragment is in the base directory of the right
+package, and that `git status` shows no `*.changes` file modified.
 
 ## Committing
 
