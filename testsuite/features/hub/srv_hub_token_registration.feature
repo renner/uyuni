@@ -1,5 +1,5 @@
 # Copyright (c) 2026 SUSE LLC
-# Licensed under the terms of the MIT license.
+# SPDX-License-Identifier: MIT
 #
 # This feature can cause failures in:
 # If token-based peripheral registration fails:
@@ -12,7 +12,6 @@ Feature: Hub peripheral registration using access tokens
   In order to register peripherals securely without sharing administrator credentials
   As an authorized user
   I want to register a peripheral using a pre-issued access token (plan A-03/A-04)
-
 
   Scenario: Issue a new access token on peripheral1 for the hub
     Given I am authorized for the "Admin" section on "peripheral1"

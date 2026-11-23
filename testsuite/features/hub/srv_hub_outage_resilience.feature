@@ -1,5 +1,5 @@
 # Copyright (c) 2026 SUSE LLC
-# Licensed under the terms of the MIT license.
+# SPDX-License-Identifier: MIT
 #
 # Prerequisites: srv_hub_minion_on_peripheral.feature must have completed successfully
 # (a managed minion on the peripheral must exist to test hub-outage behavior).
@@ -28,7 +28,7 @@ Feature: Hub outage resilience for peripherals and their minions
   # no longer installs a package while the hub is down -- that previously relied on the
   # andromeda-dummy test package, which only exists in the (now unused) Fake-RPM-SUSE-Channel.
 
-  Background:
+  Scenario:
     Given I am authorized for the "Admin" section
 
   Scenario: Pre-requisite: register peripheral1 as peripheral for outage resilience tests

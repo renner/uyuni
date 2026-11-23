@@ -18,6 +18,7 @@ Mechanical rules live in tooling, not here: RuboCop (`testsuite/.rubocop.yml`, r
 - Scenario and step names match what the code does: proxy vs server, the resource actually touched (#12583).
 - A new parameter on a shared helper, such as `RemoteNode`, is documented in its doc comment. Remove one that the final design no longer needs (#12654).
 - Do not future-proof. Handle the repo, format or platform that exists today (#12324).
+- Define helper methods in `features/support/`, not in `features/step_definitions/`. A step definition file holds only steps, each a thin call to a helper. When a step body must be reused, move it into a helper in `support/` and call it from both steps.
 
 ## Failures and error messages
 
