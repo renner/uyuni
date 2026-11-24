@@ -4,11 +4,11 @@
         <!-- Runtime dependencies -->
         <dependency org="manager-52" name="jakarta.transaction-api" rev="2.0.1" />
         <dependency org="manager-52" name="antlr4-runtime" rev="4.13.0" />
-        <dependency org="manager-52" name="byte-buddy" rev="1.18.3" />
+        <dependency org="manager-52" name="byte-buddy" rev="1.18.8" />
         <dependency org="manager-52" name="c3p0" rev="0.9.5.5" />
         <dependency org="manager-52" name="classmate" rev="1.5.1" />
         <dependency org="manager-52" name="jakarta.mail-api" rev="2.1.3" />
-        <dependency org="manager-52" name="jakarta.mail" rev="2.0.3" />
+        <dependency org="manager-52" name="jakarta.mail" rev="2.0.5" />
         <dependency org="manager-52" name="client" rev="2.1" />
         <dependency org="manager-52" name="common" rev="2.1" />
         <dependency org="manager-52" name="stringprep" rev="1.1" />
@@ -19,8 +19,8 @@
         <dependency org="manager-52" name="commons-collections" rev="3.2.2" />
         <dependency org="manager-52" name="commons-digester" rev="2.1" />
         <dependency org="manager-52" name="commons-discovery" rev="0.5" />
-        <dependency org="manager-52" name="commons-fileupload2-core" rev="2.0.0~M4" />
-        <dependency org="manager-52" name="commons-fileupload2-jakarta-servlet6" rev="2.0.0~M4" />
+        <dependency org="manager-52" name="commons-fileupload2-core" rev="2.0.0~M5" />
+        <dependency org="manager-52" name="commons-fileupload2-jakarta-servlet6" rev="2.0.0~M5" />
         <dependency org="manager-52" name="commons-io" rev="2.22.0" />
         <dependency org="manager-52" name="commons-jexl" rev="2.1.1" />
         <dependency org="manager-52" name="commons-lang3" rev="3.20.0" />

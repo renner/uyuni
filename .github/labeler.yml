@@ -59,7 +59,7 @@ python3:
 - changed-files:
   - any-glob-to-any-file:
     - java/**/*.py
-    - backend/**/*.py
+    - python/spacewalk/**/*.py
     - client/**/*.py
     - susemanager/**/*.py
     - spacecmd/*
@@ -168,8 +168,8 @@ ruby_rubocop:
 backend_unittests_pgsql:
 - changed-files:
   - any-glob-to-any-file:
-    - backend/*
-    - backend/**/*
+    - python/spacewalk/*
+    - python/spacewalk/**/*
 
 frontend_checks:
 - changed-files:
