@@ -124,12 +124,12 @@ jq -r '.[] | "\(.status)\t+\(.additions)/-\(.deletions)\t\(.filename)\(if .patch
 # One patch per commit (message + diff), numbered in PR order, large files omitted.
 if [ -s "$OUT/commits.json" ]; then
   i=0
-  jq -r '.[].sha' "$OUT/commits.json" | while read -r sha; do
+  while read -r sha; do
     i=$((i+1))
     gh api -H 'Accept: application/vnd.github.patch' "repos/$REPO/commits/$sha" 2>>"$OUT/errors.log" \
       | filter_large > "$OUT/commits/$(printf '%03d' "$i")-${sha:0:12}.patch" \
       || echo "  FAIL commit $sha"
-  done
+  done < <(jq -r '.[].sha' "$OUT/commits.json")
   echo "  ok   commits/*.patch ($i commits)"
 fi
 sort -u -o "$OMITTED" "$OMITTED"
@@ -245,4 +245,4 @@ echo
 echo "Done. Start with $OUT/SUMMARY.md"
 [ -s "$OUT/errors.log" ] && echo "Some steps reported errors: $OUT/errors.log" || rm -f "$OUT/errors.log"
 echo "Tip: to review in a local checkout, also run:"
-echo "  git fetch origin pull/$PR/head:pr-$PR"
+echo "  git fetch upstream pull/$PR/head:pr-$PR"

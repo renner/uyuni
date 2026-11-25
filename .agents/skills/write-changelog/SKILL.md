@@ -1,6 +1,7 @@
 ---
 name: write-changelog
-description: Write and check a package changelog fragment (<package>.changes.<author>.<topic>) following the repository rules. Use when a change needs a changelog entry or one must be checked.
+description: Write and check a package changelog fragment (package.changes.author.topic). Use when a change needs a changelog entry or one must be checked.
+allowed-tools: Bash(*/scripts/check-changelog.sh *) Bash(git status *)
 ---
 
 # Writing changelog entries
@@ -34,9 +35,9 @@ the fragments at release time. Add a fragment next to it:
   directory for the convention, or ask.
 - `<topic>` is a short kebab-case description, e.g. `clm-hotfix-target-flag`.
 - A change touching several packages needs a fragment in each package.
-- Every package with changed files needs a fragment (the PR check
-  fails otherwise), and a fragment must only be added
-  for a package that has other changes in the same change.
+- Add a fragment for exactly the packages that have other changed files
+  in the same change: each such package needs one (the PR check fails
+  otherwise), and no other package gets one.
 
 ## Format
 
@@ -76,29 +77,17 @@ Only a dot that ends a sentence stays unquoted. Version numbers such as
 ## Check locally
 
 There is no automatic checker on this branch, so verify the fragment
-yourself. Run from the repository root with the fragment path:
+with the bundled script. Run from the repository root with the fragment
+path:
 
 ```bash
-f=java/spacewalk-java.changes.<author>.<topic>
-awk 'length > 67 {print FILENAME": line "NR" is longer than 67"}' "$f"
-grep -nE ' +$' "$f"                                  # trailing whitespace
-grep -nE '^$' "$f"                                   # empty lines
-grep -nvE '^(- [A-Z`"]|  [^ ])' "$f"                 # bad line start
-sed 's/`[^`]*`//g' "$f" | grep -nE '[.,;:][^ ]'       # spacing outside backticks
-grep -nE '  ' "$f" | grep -vE '^[0-9]+:  [^ ]'      # double spaces
-sed 's/`[^`]*`//g' "$f" | grep -nE '[.!?] +[a-z]'     # lowercase after a dot
-sort "$f" | uniq -d                                  # duplicate lines
-tail -c1 "$f" | od -An -c                            # must print \n
+.agents/skills/write-changelog/scripts/check-changelog.sh java/spacewalk-java.changes.<author>.<topic>
 ```
 
-Every command except the last must print nothing; the last one must print
-`\n`. Version numbers such as `5.1.2` may show up in the spacing check, and
+It checks line length, whitespace, empty lines, line starts, spacing,
+double spaces, lowercase after a dot, duplicates and the final newline,
+prints each problem under its check name, and ends with `ok` when there is
+none. Version numbers such as `5.1.2` may show up in the spacing check, and
 abbreviations such as `e.g. for` in the lowercase check; those are fine.
 Also check by hand that the fragment is in the base directory of the right
 package, and that `git status` shows no `*.changes` file modified.
-
-## Committing
-
-Whether to prepare commits is up to the user. Only provide commit commands
-if the user asks for them; then follow the commit instructions from the
-global configuration.
