@@ -36,7 +36,7 @@ work around this. Instead:
 Run from the git root, outside the sandbox:
 
 ```bash
-echo 'pr-*/' >> .git/info/exclude   # once: keeps the output out of git status
+f=$(git rev-parse --git-path info/exclude); grep -qxF 'pr-*/' "$f" || echo 'pr-*/' >> "$f"   # once: keeps the output out of git status
 .agents/skills/collect-pr/collect-pr.sh <PR-URL> --ci-logs failed
 ```
 
@@ -72,5 +72,7 @@ as JSON, and `commit-statuses.json`. CI results of the selected jobs are in
 `ci/` (not created when no job qualifies, for example when all checks passed
 and `--ci-logs failed` is used) (`<check>.console.txt`, `.job.json` and, if published,
 `.testreport.json`). Logs are cut to the last `MAX_CI_LOG_BYTES` bytes
-(default 2000000). Every Jenkins log contains a harmless
-`git whatchanged ... --i-still-use-this` error; ignore it.
+(default 2000000). Do not read a console log whole: use `grep -n` for
+`ERROR`, `FAIL` or `BUILD` and `tail` for the end. Every Jenkins log
+contains a harmless `git whatchanged ... --i-still-use-this` error;
+ignore it.
