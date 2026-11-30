@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 08:50+0100\n"
-"PO-Revision-Date: 2026-10-23 17:12+0000\n"
+"PO-Revision-Date: 2026-12-01 18:14+0000\n"
 "Last-Translator: Ferdinand Galko <galko.ferdinand@gmail.com>\n"
 "Language-Team: Slovak <https://l10n.opensuse.org/projects/uyuni/web-5-2/sk/>\n"
 "Language: sk\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.10.1\n"
+"X-Generator: Weblate 2026.12\n"
 
 #: ../html/javascript/spacewalk-essentials.js:425
 msgid "remaining"
@@ -822,32 +822,28 @@ msgstr "Vzorce"
 
 #: ../html/src/components/formulas/EditGroup.tsx:172
 msgid "Max number of items reached"
-msgstr ""
+msgstr "Bol dosiahnutý maximálny počet položiek"
 
 #: ../html/src/components/formulas/EditGroup.tsx:261
 #: ../html/src/components/formulas/EditGroup.tsx:332
 #: ../html/src/components/formulas/EditGroup.tsx:508
 msgid "No items added yet. Use"
-msgstr ""
+msgstr "Zatiaľ neboli pridané žiadne položky. Použite"
 
 #: ../html/src/components/formulas/EditGroup.tsx:261
 #: ../html/src/components/formulas/EditGroup.tsx:332
 #: ../html/src/components/formulas/EditGroup.tsx:508
-#, fuzzy
-#| msgid "Created on"
 msgid "to create one."
-msgstr "Vytvorené dňa"
+msgstr "na vytvorenie jedného."
 
 #: ../html/src/components/formulas/EditGroup.tsx:356
 #: ../html/src/components/formulas/EditGroup.tsx:491
 msgid "Min number of items reached"
-msgstr ""
+msgstr "Bol dosiahnutý minimálny počet položiek"
 
 #: ../html/src/components/formulas/EditGroup.tsx:411
-#, fuzzy
-#| msgid "This field is used as a 'key' identifier in the resulting pillar data."
 msgid "This field is used as a 'key' identifier in the resulting pillar data. It must be unique across all items in this group and should not be changed once set."
-msgstr "Toto pole sa používa ako 'kľúčový' identifikátor vo výsledných pilierových údajoch."
+msgstr "Toto pole sa používa ako 'kľúčový' identifikátor vo výsledných pilierových údajoch. Musí byť jedinečný pre všetky položky v tejto skupine a po nastavení by sa nemal meniť."
 
 #: ../html/src/components/formulas/PasswordInput.tsx:70
 msgid "Generate new password"
