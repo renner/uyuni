@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Oct 27 09:25:46 CET 2026 - marina.latini@suse.com
+
+- version 5.2.6-0
+  * Add connect timeout to HTTPSConnection and apply
+    timeout before connect (bsc#1277719)
+  * Fix maxsplit positional argument deprecation (bsc#1274654)
+
+-------------------------------------------------------------------
 Fri May 22 08:32:15 CEST 2026 - michael.calmer@suse.com
 
 - version 5.2.5-0

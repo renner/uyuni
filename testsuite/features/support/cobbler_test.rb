@@ -1,4 +1,4 @@
-# Copyright (c) 2010-2023 SUSE LLC.
+# Copyright (c) 2010-2026 SUSE LLC.
 # Licensed under the terms of the MIT license.
 
 require 'digest'
@@ -415,10 +415,10 @@ class CobblerTest
   APACHE_CONFIG_LOCK = 'cobbler_apache_config.lock'.freeze
   private_constant :APACHE_CONFIG_LOCK
 
-  # Puts the cobbler API configuration on the node and restarts Apache, unless it is already
+  # Puts the cobbler API configuration on the node and reloads Apache, unless it is already
   # there.
   #
-  # Apache belongs to the whole environment rather than to this worker, and restarting it
+  # Apache belongs to the whole environment rather than to this worker, and reloading it
   # drops the connections every other parallel worker has in flight, so it must happen at
   # most once. Every worker runs this, so the check and the injection are done under a lock
   # held on the controller: the first worker in does the work, and the ones that follow
@@ -428,7 +428,7 @@ class CobblerTest
   # @param source [String] The path of the local configuration file.
   # @param dest [String] The path the configuration takes on the node.
   # @raise [ScriptError] If the injection of the configuration fails.
-  # @raise [SystemCallError] If Apache fails to restart.
+  # @raise [SystemCallError] If Apache fails to reload.
   def expose_cobbler_api(node, source, dest)
     File.open(APACHE_CONFIG_LOCK, File::CREAT | File::RDWR | File::NOFOLLOW, 0o600) do |lock|
       lock.flock(File::LOCK_EX)
@@ -436,9 +436,8 @@ class CobblerTest
         success = file_inject(node, source, dest)
         raise(ScriptError, 'Apache config injection failed') unless success
 
-        # restart apache to reload the configuration
-        output, retcode = node.run('systemctl restart apache2')
-        raise(SystemCallError, "Failed to restart apache2 (rc=#{retcode}): #{output}") unless retcode.zero?
+        output, retcode = node.run('systemctl reload apache2')
+        raise(SystemCallError, "Failed to reload apache2 (rc=#{retcode}): #{output}") unless retcode.zero?
       end
     end
   end

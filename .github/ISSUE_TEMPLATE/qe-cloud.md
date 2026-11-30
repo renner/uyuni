@@ -1,8 +1,8 @@
 ---
 name: QE - Public Cloud images
 about: QE - Use this template for testing public cloud images
-title: "Test PAYG/BYOS images for 5.x"
-labels: ["qe-squad", "manual tests", "suma payg", "public cloud"]
+title: "Test PAYG/BYOS images for {{VERSION}}"
+labels: ["qe-squad", "manual tests", "suma payg", "public cloud", "{{VERSION}}"]
 projects: ["SUSE/32"]
 assignees: ''
 

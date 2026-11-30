@@ -80,23 +80,7 @@ When(/^I view the subscription list for "([^"]*)"$/) do |user|
 end
 
 When(/^I (deselect|select) "([^"]*)" as a product$/) do |select, product|
-  # the product checkbox is a tri-state widget: selecting a parent whose subtree isn't
-  # entirely selected yet legitimately leaves it "indeterminate" rather than fully checked,
-  # so Capybara's #set click-and-verify (which waits for a plain checked=true/false) never
-  # resolves and Playwright raises "Clicking the checkbox did not change its state"; click it
-  # directly and poll until it joins/leaves the selection (checked or indeterminate) instead
-  xpath = "//span[contains(text(), '#{product}')]/ancestor::div[contains(@class, 'product-details-wrapper')]/div/input[@type='checkbox']"
-  desired_selected = (select == 'select')
-  checkbox = find(:xpath, xpath)
-  indeterminate = page.evaluate_script("document.getElementById('#{checkbox[:id]}').indeterminate")
-  checkbox.click unless (checkbox.checked? || indeterminate) == desired_selected
-  repeat_until_timeout(message: "checkbox for product #{product} did not reach '#{select}' state") do
-    checkbox = find(:xpath, xpath)
-    indeterminate = page.evaluate_script("document.getElementById('#{checkbox[:id]}').indeterminate")
-    break if (checkbox.checked? || indeterminate) == desired_selected
-
-    sleep 1
-  end
+  set_product_selection(select, product)
 end
 
 Then(/^I should see that the "(.*?)" product is partially selected$/) do |product|
@@ -146,12 +130,7 @@ When(/^I wait at most (\d+) seconds until the tree item "([^"]+)" contains "([^"
 end
 
 When(/^I open the sub-list of the product "(.*?)"((?: if present)?)$/) do |product, if_present|
-  xpath = "//span[contains(text(), '#{product}')]/ancestor::div[contains(@class, 'product-details-wrapper')]/div/i[contains(@class, 'fa-angle-right')]"
-  begin
-    find(:xpath, xpath).click
-  rescue Capybara::ElementNotFound
-    raise ScriptError, "xpath: #{xpath} not found" if if_present.empty?
-  end
+  open_product_sublist(product, if_present: !if_present.empty?)
 end
 
 When(/^I select the addon "(.*?)"$/) do |addon|
@@ -177,33 +156,15 @@ Then(/^I should see the "(.*?)" selected$/) do |product|
 end
 
 When(/^I wait until I see "(.*?)" product has been added$/) do |product|
-  repeat_until_timeout(message: "Couldn't find the installed product #{product} in the list") do
-    xpath = "//span[contains(text(), '#{product}')]/ancestor::div[contains(@class, 'product-details-wrapper')]"
-    begin
-      product_class = find(:xpath, xpath)[:class]
-      break if !product_class.nil? && product_class.include?('product-installed')
-    rescue Capybara::ElementNotFound => e
-      log e
-    end
-    sleep 1
-  end
+  wait_until_product_added(product)
 end
 
 When(/^I click the Add Product button$/) do
-  raise ScriptError, 'xpath: button#addProducts not found' unless find('button#addProducts').click
+  click_add_product_button
 end
 
 Then(/^the SLE15 (SP4|SP5|SP6|SP7) product should be added$/) do |sp_version|
-  output, _code = get_target('server').run('echo -e "admin\nadmin\n" | mgr-sync list channels', check_errors: false, buffer_size: 1_000_000)
-  log "Products list:\n#{output}"
-  match = "[I] SLE-Product-SLES15-#{sp_version}-Pool for x86_64 SUSE Linux Enterprise Server 15 #{sp_version} x86_64 [sle-product-sles15-#{sp_version.downcase}-pool-x86_64]"
-  raise ScriptError, "Not included:\n #{match}" unless output.include? match
-
-  match = "[I] SLE-Module-Basesystem15-#{sp_version}-Updates for x86_64 Basesystem Module 15 #{sp_version} x86_64 [sle-module-basesystem15-#{sp_version.downcase}-updates-x86_64]"
-  raise ScriptError, "Not included:\n #{match}" unless output.include? match
-
-  match = "[I] SLE-Module-Server-Applications15-#{sp_version}-Pool for x86_64 Server Applications Module 15 #{sp_version} x86_64 [sle-module-server-applications15-#{sp_version.downcase}-pool-x86_64]"
-  raise ScriptError, "Not included:\n #{match}" unless output.include? match
+  assert_sle15_product_added(sp_version)
 end
 
 When(/^I click the channel list of product "(.*?)"$/) do |product|
@@ -258,6 +219,33 @@ When(/^I wait (?:at most (\d+) seconds )?until onboarding is completed for "([^"
     And I wait at most #{seconds} seconds until the event "Hardware List Refresh" is completed in the history
     And I wait at most #{seconds} seconds until the event "Package List Refresh" is picked up
     And I wait at most #{seconds} seconds until the event "Package List Refresh" is completed in the history
+  )
+end
+
+# Transactional hosts onboard in two phases, separated by the reboot that activates the new snapshot:
+# first the refreshes, then (after the reboot) "Apply states" and fresh refreshes.
+When(/^I wait (?:at most (\d+) seconds )?until "([^"]*)" is registered and its refreshes are completed$/) do |seconds, host|
+  seconds ||= DEFAULT_TIMEOUT
+  steps %(
+    When I follow the left menu "Systems > System List > All"
+    And I wait at most #{seconds} seconds until I see the name of "#{host}", refreshing the page
+    And I follow this "#{host}" link
+    And I wait until I see "System Status" text
+  )
+  ['Hardware List Refresh', 'Package List Refresh', 'Refresh Snapshots'].each do |event|
+    step %(I wait at most #{seconds} seconds until event "#{event}" is completed)
+  end
+  step %(I store the current last event id for "#{host}")
+end
+
+When(/^I wait (?:at most (\d+) seconds )?until the registration states are applied on "([^"]*)"$/) do |seconds, host|
+  seconds ||= DEFAULT_TIMEOUT
+  steps %(
+    When I follow the left menu "Systems > System List > All"
+    And I follow this "#{host}" link
+    And I wait until I see "System Status" text
+    And I wait at most #{seconds} seconds until event "Apply states" is completed
+    And I wait until a new "Package List Refresh" event is completed for "#{host}"
   )
 end
 
@@ -348,10 +336,13 @@ When(/^I click on the "([^"]*)" toggler$/) do |target_status|
   case target_status
   when 'enabled'
     xpath = '//i[contains(@class, \'fa-toggle-on\')]'
-    raise ScriptError, "xpath: #{xpath} not found" unless find(:xpath, xpath).click
+    raise ScriptError, "xpath: #{xpath} not found" unless find(:xpath, xpath, match: :first).click
   when 'disabled'
     xpath = '//i[contains(@class, \'fa-toggle-off\')]'
-    raise ScriptError, "xpath: #{xpath} not found" unless find(:xpath, xpath).click
+    raise ScriptError, "xpath: #{xpath} not found" unless find(:xpath, xpath, match: :first).click
+  when 'Test mode'
+    xpath = '//span[@role=\'button\'][span[normalize-space()=\'Test mode\']]'
+    raise ScriptError, "xpath: #{xpath} not found" unless find(:xpath, xpath, match: :first).click
   else
     raise NotImplementedError, 'Invalid target status.'
   end
@@ -497,6 +488,21 @@ When(/^I check for failed events on history event page$/) do
   failed_events = all(:xpath, failed_events_xpath).map(&:text)
 
   raise ScriptError, "\nFailures in event history found:\n\n#{failed_events.join("\n")}\n\n" if failed_events.any?
+end
+
+# History is sorted newest first: rows with an earlier "Product Migration" row above them predate the migration
+When(/^I check for failed events on history event page since the "([^"]*)" event$/) do |event|
+  steps '
+    When I follow "Events" in the content area
+    And I follow "History" in the content area
+    Then I should see a "System History" text
+  '
+  failed_events_xpath = "//div[@class='table-responsive']/table/tbody/tr" \
+                        "[.//*[contains(@class, 'fa-times-circle-o')]]" \
+                        "[not(preceding-sibling::tr[contains(., '#{event}')])]"
+  failed_events = all(:xpath, failed_events_xpath).map(&:text)
+
+  raise ScriptError, "\nFailures in event history found since '#{event}':\n\n#{failed_events.join("\n")}\n\n" if failed_events.any?
 end
 
 Then(/^I should see a list item with text "([^"]*)" and a (success|failing|warning|pending|refreshing) bullet$/) do |text, bullet_type|

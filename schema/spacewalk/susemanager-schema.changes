@@ -1,4 +1,33 @@
 -------------------------------------------------------------------
+Tue Oct 27 09:06:57 CET 2026 - marina.latini@suse.com
+
+- version 5.2.16-0
+  * Make the deprecated kickstart auth command optional
+    (gh#uyuni-project/uyuni#6467, bsc#1286150)
+
+-------------------------------------------------------------------
+Mon Oct 26 19:13:49 CET 2026 - marina.latini@suse.com
+
+- version 5.2.15-0
+  * Adjust RBAC endpoints for removed OpenSCAP scan scheduling API
+    methods and Struts pages
+  * Fix Ansible path descriptions in access-control groups
+  * Fix failed repo-sync due to wrong size of reason column
+    (bsc#1281412)
+  * Create a Queue table for ClmChannelDiff (bsc#1273021)
+  * Support '/next' directory for easier schema upgrade during
+    development and when providing PTFs
+  * Add SLE16 installer generation
+  * Add support for setting action description via webUI and API
+  * Only delete outdated data during oval sync instead of the
+    entire data set
+  * Make clone channel appstreams idempotent (bsc#1254201)
+  * Fix planner estimates for package files, provides and changelogs
+    to avoid slow parallel queries during repodata generation
+    (bsc#1286091)
+  * Add schema support for transactional system management
+
+-------------------------------------------------------------------
 Fri Aug 21 12:13:23 CEST 2026 - antonio.garofalo@suse.com
 
 - version 5.2.14-0

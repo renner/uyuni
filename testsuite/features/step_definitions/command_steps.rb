@@ -22,7 +22,15 @@ Then(/^"([^"]*)" should have a FQDN$/) do |host|
   resolution_time = end_time.to_i - initial_time.to_i
   raise ScriptError, 'cannot determine hostname' unless return_code.zero?
   raise ScriptError, "name resolution for #{node.full_hostname} took too long (#{resolution_time} seconds)" unless resolution_time <= 2
-  raise ScriptError, "hostname is not fully qualified: #{result} != #{node.full_hostname}" unless result == node.full_hostname
+
+  # Uyuni and MLM require "hostname -f" to return a FQDN on the host.
+  # The podman-based CI uses short names inside the container,
+  # so we only check that when the target is itself a FQDN (includes at least a dot).
+  # We also don't check in the case of an IP address.
+  next unless node.target.include?('.') && !node.target.match?(/\A[\d.]+\z/)
+
+  raise ScriptError, "hostname is not fully qualified: #{result}" unless result.include?('.')
+  raise ScriptError, "hostname -f returns #{result} instead of #{node.target}" unless result == node.target
 end
 
 Then(/^reverse resolution should work for "([^"]*)"$/) do |host|
@@ -52,7 +60,7 @@ Then(/^the clock from "([^"]*)" should be exact$/) do |host|
 end
 
 Then(/^it should be possible to reach the test packages$/) do
-  url = 'https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Test-Packages:/Updates/rpm/x86_64/orion-dummy-1.1-1.1.x86_64.rpm'
+  url = test_packages_base_url('Updates/rpm/x86_64/orion-dummy-1.1-1.1.x86_64.rpm')
   get_target('server').run("curl --insecure --location #{url} --output /dev/null")
 end
 
@@ -99,6 +107,45 @@ end
 
 Given(/^I mirror the AppStream test packages locally$/) do
   mirror_repo_locally(get_target('server'), test_packages_base_url('Appstream/rhlike'), '/srv/www/htdocs/pub/TestRepoAppStream')
+end
+
+DEB_TEST_REPO_DIR = '/srv/www/htdocs/pub/TestRepoDebUpdates'.freeze
+
+# Lists the package files (relative paths) of the flat Debian repository in dir on the server.
+def deb_repo_package_files(server, dir)
+  files, = server.run("sed -n 's/^Filename: //p' #{dir}/Packages | sed 's#^\\./##'")
+  files.split("\n")
+end
+
+# Downloads all Debian packages and index files from base_url into dest on the server.
+# Same approach as mirror_repo_locally, for a flat Debian repository: the package list comes from Packages.
+def mirror_deb_repo_locally(server, base_url, dest)
+  _out, rc = server.run("test -f #{dest}/Packages", check_errors: false)
+  return if rc.zero?
+
+  tmp = "#{dest}.tmp"
+  server.run("rm -rf #{tmp} && mkdir -p #{tmp}")
+  download_hrefs(server, base_url, tmp, %w[Release Release.gpg Release.key Packages Packages.gz])
+  download_hrefs(server, base_url, tmp, deb_repo_package_files(server, tmp))
+  server.run("rm -rf #{dest} && mv #{tmp} #{dest}")
+end
+
+# On podman, sumaform puts the Debian test repository on the server; on RKE2 the testsuite installs the server, so it must do it.
+Given(/^I mirror the Debian test packages locally$/) do
+  mirror_deb_repo_locally(get_target('server'), test_packages_base_url('Updates/deb'), DEB_TEST_REPO_DIR)
+end
+
+# Fails early if the Debian test repository is missing or empty:
+# a reposync against it would otherwise report "Sync completed" with 0 packages.
+Then(/^the Debian test packages should be available on the server$/) do
+  server = get_target('server')
+  server.run('curl -sf -o /dev/null http://localhost/pub/TestRepoDebUpdates/Release')
+  files = deb_repo_package_files(server, DEB_TEST_REPO_DIR)
+  raise ScriptError, "No package listed in #{DEB_TEST_REPO_DIR}/Packages" if files.empty?
+
+  list = files.map { |file| "'#{file}'" }.join(' ')
+  missing, = server.run("cd #{DEB_TEST_REPO_DIR} && for f in #{list}; do test -f \"$f\" || echo \"$f\"; done")
+  raise ScriptError, "Missing Debian test packages in #{DEB_TEST_REPO_DIR}: #{missing.split.join(', ')}" unless missing.strip.empty?
 end
 
 Then(/^it should be possible to use the HTTP proxy$/) do
@@ -387,8 +434,7 @@ When(/^I remove the mgr-sync cache file$/) do
 end
 
 When(/^I refresh SCC$/) do
-  refresh_timeout = 600
-  get_target('server').run('echo -e "admin\nadmin\n" | mgr-sync refresh', timeout: refresh_timeout)
+  refresh_scc
 end
 
 When(/^I execute mgr-sync refresh$/) do
@@ -482,7 +528,8 @@ end
 When(/^I wait until all synchronized channels have solved their dependencies(?: on (server|server2|server3|hub|peripheral1|peripheral2))?$/) do |host|
   host ||= 'server'
   add_context('channels_failed_without_solv_file', [])
-  channels_to_wait_solv_file = get_context('channels_to_wait_solv_file').uniq
+  # The context is unset when the preceding sync step failed before registering any channel
+  channels_to_wait_solv_file = (get_context('channels_to_wait_solv_file') || []).uniq
   accumulated_timeout = get_context('channels_timeout')
   checking_rate = 10
 
@@ -580,12 +627,15 @@ Then(/^the taskomatic logs should not contain errors$/) do
 end
 
 Then(/^the logs messages should not contain SELinux denials$/) do
-  output, error, code = get_target('server').run('ausearch -m AVC,USER_AVC | audit2why', runs_in_container: false, check_errors: false)
-  no_matches = code == 1 && output.empty? && error.strip == '<no matches>'
-  unless no_matches
-    raise ScriptError, "SELinux audit query failed on server host (status #{code}):\n#{output}#{error}" unless code.zero? && error.empty?
-    raise ScriptError, "SELinux errors on server host:\n#{output}" unless output.empty?
-  end
+  server = get_target('server')
+  # Without a terminal, ausearch reads stdin instead of the audit logs and never returns: --input-logs forces the logs.
+  # Query ausearch alone, as the exit code of a pipe into audit2why is always 0, even without matches
+  _output, error, code = server.run('ausearch --input-logs -m AVC,USER_AVC', runs_in_container: false, check_errors: false, separated_results: true)
+  next if code == 1 && error.strip == '<no matches>'
+  raise ScriptError, "SELinux audit query failed on server host (status #{code}):\n#{error}" unless code.zero?
+
+  explanation, _code = server.run('ausearch --input-logs -m AVC,USER_AVC | audit2why', runs_in_container: false, check_errors: false)
+  raise ScriptError, "SELinux errors on server host:\n#{explanation}"
 end
 
 Then(/^the log messages should not contain out of memory errors$/) do
@@ -606,7 +656,19 @@ Then(/^the server log should not contain "([^"]*)" errors$/) do |component|
     end
   end
 
-  errors = records.select { |record| record.match?(/exception/i) && record.match?(/#{Regexp.escape(component)}/i) }
+  errors =
+    records.select do |record|
+      # While the database container stops and restarts, the salt-event-notification-poller thread in the server container
+      # is interrupted mid-query or while waiting on the JDBC connection pool, and new connections fail
+      # while the "db" host is unresolvable
+      is_transient_db_restart = record.include?('An SQLException was provoked by the following failure: java.lang.InterruptedException') ||
+                                (record.include?('Connections could not be acquired from the underlying database') && record.include?('UnknownHostException: db'))
+
+      !is_transient_db_restart &&
+        record.match?(/exception/i) &&
+        record.match?(/#{Regexp.escape(component)}/i)
+    end
+
   unless errors.empty?
     details = errors.take(5)
     details << "... and #{errors.size - details.size} more" if errors.size > details.size
@@ -685,27 +747,46 @@ end
 
 When(/^the server starts mocking an IPMI host$/) do
   server = get_target('server')
-  server.run_local('podman run -d --rm --network uyuni -p [::]:623:623/udp -p [::]:9002:9002 --name fakeipmi ghcr.io/uyuni-project/uyuni/ci-fakeipmi:master', verbose: true, check_errors: true)
+  if $is_rke2
+    manifest = File.read(File.join(__dir__, '..', 'upload_files', 'fakeipmi.yaml'))
+    server.run_local("kubectl apply -n uyuni -f - <<'MANIFEST_EOF'\n#{manifest}\nMANIFEST_EOF", verbose: true, check_errors: true)
+    wait_for_deployment('server', 'fakeipmi', 'uyuni', 5)
+  else
+    server.run_local('podman run -d --rm --network uyuni -p [::]:623:623/udp -p [::]:9002:9002 --name fakeipmi ghcr.io/uyuni-project/uyuni/ci-fakeipmi:master', verbose: true, check_errors: true)
+  end
 end
 
 When(/^the server stops mocking an IPMI host$/) do
-  get_target('server').run_local('podman kill fakeipmi')
+  server = get_target('server')
+  if $is_rke2
+    server.run_local('kubectl delete -n uyuni deployment/fakeipmi service/fakeipmi --ignore-not-found')
+  else
+    server.run_local('podman kill fakeipmi')
+  end
 end
 
 When(/^the controller starts mocking a Redfish host$/) do
   # We need the controller hostname to generate its SSL certificate
   hostname = `hostname -f`.strip
 
-  if running_k3s?
+  if running_k3s? || running_rke2?
     # On kubernetes, the server has no clue about certificates
     crt_path, key_path, _ca_path = generate_certificate('controller', hostname)
+    # generate_certificate leaves the files on the server host, so download them from there, not from a container
+    server_fqdn = get_target('server').full_hostname
+    scp_download_command(key_path, '/root/controller.key', server_fqdn, port: HOST_SSH_PORT)
+    scp_download_command(crt_path, '/root/controller.crt', server_fqdn, port: HOST_SSH_PORT)
+    # scp_download_command swallows connection errors, so check that the files arrived
+    %w[/root/controller.key /root/controller.crt].each do |file|
+      raise ScriptError, "Failed to download #{file} from the server host #{server_fqdn}" unless File.file?(file)
+    end
   else
     get_target('server').run("mgr-ssl-tool --gen-server -d /root/ssl-build -p spacewalk --set-hostname #{hostname} --server-cert=controller.crt --server-key=controller.key")
     key_path, _err = get_target('server').run('ls /root/ssl-build/*/controller.key')
     crt_path, _err = get_target('server').run('ls /root/ssl-build/*/controller.crt')
+    file_extract(get_target('server'), key_path.strip, '/root/controller.key')
+    file_extract(get_target('server'), crt_path.strip, '/root/controller.crt')
   end
-  file_extract(get_target('server'), key_path.strip, '/root/controller.key')
-  file_extract(get_target('server'), crt_path.strip, '/root/controller.crt')
 
   data_dir = "#{File.dirname(__FILE__)}/../upload_files/Redfish-Mockup-Server/data/public-catfish"
   log_file = '/tmp/redfish_mockup_server.log'
@@ -1017,9 +1098,9 @@ When(/^I (enable|disable) (the repositories|repository) "([^"]*)" on this "([^"]
       cmd = "#{cmd} && " unless cmd.empty?
       cmd =
         if action == 'enable'
-          "#{cmd}sed -i 's/enabled=.*/enabled=1/g' /etc/yum.repos.d/#{repo}.repo"
+          "#{cmd}grep -q '^\\[#{repo}\\]' /etc/yum.repos.d/*.repo && sed -i '/^\\[#{repo}\\]/,/^\\[/ s/enabled=.*/enabled=1/g' /etc/yum.repos.d/*.repo"
         else
-          "#{cmd}sed -i 's/enabled=.*/enabled=0/g' /etc/yum.repos.d/#{repo}.repo"
+          "#{cmd}grep -q '^\\[#{repo}\\]' /etc/yum.repos.d/*.repo && sed -i '/^\\[#{repo}\\]/,/^\\[/ s/enabled=.*/enabled=0/g' /etc/yum.repos.d/*.repo"
         end
     end
   when /^ubuntu/, /^debian/
@@ -1222,7 +1303,7 @@ When(/^I create the bootstrap repository for "([^"]*)" on (?:the server|(server2
   # proxy, proxy2 and proxy3 share the 'proxy' channel entries; the proxy's base channel follows
   # the proxy's own OS, not the server's.
   host = host_transactional?(host) ? 'proxy' : 'proxy_nontransactional' if host.match?(/^proxy\d*$/)
-  base_channel = BASE_CHANNEL_BY_CLIENT[product][host]
+  base_channel = BASE_CHANNEL_BY_CLIENT[product][BOOTSTRAP_CLIENT_BY_CLIENT.fetch(host, host)]
   channel = CHANNEL_LABEL_TO_SYNC_BY_BASE_CHANNEL[product][base_channel]
   parent_channel = PARENT_CHANNEL_LABEL_TO_SYNC_BY_BASE_CHANNEL[product][base_channel]
   get_target(target).wait_while_process_running('mgr-create-bootstrap-repo')
@@ -1519,22 +1600,21 @@ Then(/^there should be a user allowed to create roles on the ReportDB$/) do
   users_and_permissions, return_code = get_target('server').run(reportdb_server_query('\\du'))
   raise SystemCallError, 'Couldn\'t connect to the ReportDB on the server' unless return_code.zero?
 
-  # extract only the line for the suma user
-  suma_user_permissions = users_and_permissions[/pythia_susemanager(.*)/]
-  raise ScriptError, 'ReportDB admin user pythia_susemanager doesn\'t have the required permissions' unless
-    ['Create role'].all? { |permission| suma_user_permissions.include? permission }
+  # extract only the line for the ReportDB admin user
+  # (pythia_susemanager on podman, pythia on RKE2: read it from the configuration)
+  reportdb_admin_user = get_variable_from_conf_file('server', '/etc/rhn/rhn.conf', 'report_db_user')
+  admin_permissions = users_and_permissions[/^\s*#{Regexp.escape(reportdb_admin_user)}\s*\|(.*)$/, 1]
+  raise ScriptError, "ReportDB admin user #{reportdb_admin_user} not found in the role list" if admin_permissions.nil?
+  raise ScriptError, "ReportDB admin user #{reportdb_admin_user} doesn't have the required permissions" unless
+    admin_permissions.include?('Create role')
 end
 
 When(/^I create a read-only user for the ReportDB$/) do
   $reportdb_ro_user = 'test_user'
-  file = 'create_user_reportdb.exp'
-  source = "#{File.dirname(__FILE__)}/../upload_files/#{file}"
-  dest = "/tmp/#{file}"
-  success = file_inject(get_target('server'), source, dest)
-  raise ScriptError, 'File injection in server failed' unless success
-
-  node = get_target('server')
-  node.run_local("expect -f /tmp/#{file} #{$reportdb_ro_user} #{node.has_mgrctl}")
+  $reportdb_ro_password = 'linux'
+  # run the tool non-interactively inside the server container:
+  # no expect needed on the host, which is not available on SL Micro (e.g. RKE2 hosts)
+  get_target('server').run("uyuni-setup-reportdb-user --non-interactive --add --dbuser=#{$reportdb_ro_user} --dbpassword=#{$reportdb_ro_password}")
 end
 
 Then(/^I should see the read-only user listed on the ReportDB user accounts$/) do
@@ -1543,14 +1623,8 @@ Then(/^I should see the read-only user listed on the ReportDB user accounts$/) d
 end
 
 When(/^I delete the read-only user for the ReportDB$/) do
-  file = 'delete_user_reportdb.exp'
-  source = "#{File.dirname(__FILE__)}/../upload_files/#{file}"
-  dest = "/tmp/#{file}"
-  success = file_inject(get_target('server'), source, dest)
-  raise ScriptError, 'File injection in server failed' unless success
-
-  node = get_target('server')
-  node.run_local("expect -f /tmp/#{file} #{$reportdb_ro_user} #{node.has_mgrctl}")
+  # the non-interactive mode requires a password even for --delete, where it is not used
+  get_target('server').run("uyuni-setup-reportdb-user --non-interactive --delete --dbuser=#{$reportdb_ro_user} --dbpassword=unused")
 end
 
 Then(/^I shouldn't see the read-only user listed on the ReportDB user accounts$/) do
@@ -1562,7 +1636,7 @@ When(/^I connect to the ReportDB with read-only user from external machine$/) do
   node = get_target('server')
 
   # connection from the controller to the reportdb in the server
-  $reportdb_ro_conn = PG.connect(host: node.public_ip, port: 5432, dbname: 'reportdb', user: $reportdb_ro_user, password: 'linux')
+  $reportdb_ro_conn = PG.connect(host: node.public_ip, port: reportdb_external_port, dbname: 'reportdb', user: $reportdb_ro_user, password: $reportdb_ro_password)
 end
 
 Then(/^I should be able to query the ReportDB$/) do
@@ -1605,7 +1679,7 @@ Then(/^I should be able to connect to the ReportDB with the ReportDB admin user$
   # connection from the controller to the reportdb in the server
   reportdb_admin_conn = nil
   begin
-    reportdb_admin_conn = PG.connect(host: node.public_ip, port: 5432, dbname: 'reportdb', user: $reportdb_admin_user, password: $reportdb_admin_password)
+    reportdb_admin_conn = PG.connect(host: node.public_ip, port: reportdb_external_port, dbname: 'reportdb', user: $reportdb_admin_user, password: $reportdb_admin_password)
     raise SystemCallError, 'Couldn\'t connect to ReportDB with admin from external machine' unless reportdb_admin_conn.status.zero?
   ensure
     # Close the communication
@@ -1620,7 +1694,7 @@ Then(/^I should not be able to connect to product database with the ReportDB adm
   reportdb_admin_conn = nil
   begin
     assert_raises(PG::ConnectionBad, PG::InsufficientPrivilege, PG::InvalidAuthorizationSpecification) do
-      reportdb_admin_conn = PG.connect(host: node.public_ip, port: 5432, dbname: dbname, user: $reportdb_admin_user, password: $reportdb_admin_password)
+      reportdb_admin_conn = PG.connect(host: node.public_ip, port: reportdb_external_port, dbname: dbname, user: $reportdb_admin_user, password: $reportdb_admin_password)
       reportdb_admin_conn.exec('select * from rhnserver;')
     end
   ensure
@@ -2116,7 +2190,12 @@ Then(/^I check the uyuni server (has started|is running|has stopped)$/) do |stat
     if ['has started', 'is running'].include? status
       break if code.zero? && running == 'true' && health == 'healthy'
     elsif status == 'has stopped'
-      break if code.nonzero? || running != 'true'
+      db_out, db_err, db_code = ssh_command("podman inspect -f '{{.State.Running}}' uyuni-db", node.full_hostname)
+      # Only a confirmed stop or a missing container counts: an SSH or inspect failure does not prove a container is down
+      missing = /no such (object|container)/i
+      server_stopped = (code.zero? && running == 'false') || res_err.to_s.match?(missing)
+      db_stopped = (db_code.zero? && db_out.strip == 'false') || db_err.to_s.match?(missing)
+      break if server_stopped || db_stopped
     end
     sleep 6
     "return code: #{code};  stdout: #{res_out};  stderr: #{res_err}"

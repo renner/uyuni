@@ -33,6 +33,7 @@ Add doc and web page PRs which needs to be merged at release time
 
 Add more tasks if needed.
 
+- Remind Ion to start reviewing changes in order to run the salt promotion pipeline
 - Do we have new client tools?
   - If yes:
     - [ ] mention them at the release notes and in the section `Important changes, for the release notes`
@@ -73,9 +74,12 @@ Add more tasks if needed.
 - [ ] Check that the job [uyuni-Master-releng-2obs](https://ci.suse.de/view/Manager/view/Uyuni/job/uyuni-Master-releng-2obs/) job has packaged the whole tagging and submitted the changes from `uyuni-project/uyuni:master` branch into https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master (changes will propagate to the client tools for linked packages)
 - [ ] Check that the job [uyuni-tools-Master-2obs/](https://ci.suse.de/view/Manager/view/Uyuni/job/uyuni-tools-Master-2obs/) job has packaged the whole tagging and submitted the changes from `uyuni-project/uyuni-tools:master` branch into https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master:ContainerUtils (changes will propagate to Uyuni:Master and the client tools for linked packages)
 - [ ] Run `rel-eng/uyuni-check-version` at the Git repository, to check what other packages need changes and adjust them.
-- [ ] Prepare the release notes PR, send it to be reviewed.
+- [ ] Prepare the release notes PR on gitlab, send it to be reviewed.
   - [ ] Make sure to update the Uyuni version in the `<span style="display: none;" id="current_version">` of the `release-notes-uyuni-server.adoc` and `release-notes-uyuni-proxy.adoc` release notes. That value in the Server release notes is used by the "Update notification" feature.
-- [ ] Merge the release notes PR, submit the release notes to [systemsmanagement:Uyuni:Master](https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master)
+- [ ] Merge the release notes PR on gitlab
+- [ ] Open two PRs on gitea for the release notes:
+  - [ ] [release-notes-uyuni](https://src.opensuse.org/uyuni/release-notes-uyuni)
+  - [ ] [release-notes-uyuni-proxy](https://src.opensuse.org/uyuni/release-notes-uyuni-proxy)
 - [ ] Prepare the PR for the [website repository, master branch](https://github.com/uyuni-project/uyuni-project.github.io), including announcement at the main page, updates to the stable page, news page, new doc folder (PDFs) with doc and release notes.
 - [ ] Prepare the Announcements add them as comments to this card:
   - [ ] email announcement

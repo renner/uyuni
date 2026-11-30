@@ -1,8 +1,8 @@
 ---
 name: QE - Build Validation
 about: QE - Use this template for a new build validation
-title: "BV "
-labels: ["qe-squad", "build validation", "epics"]
+title: "BV {{VERSION}}"
+labels: ["qe-squad", "build validation", "epics", "{{VERSION}}"]
 projects: ["SUSE/32"]
 assignees: ''
 
@@ -10,7 +10,7 @@ assignees: ''
 
 ## Information
 
-- Planned start date:
+- Planned start date: {{START_DATE}}
 - Real start date:
 - Planned deadline:
 - Real end date:
@@ -25,16 +25,11 @@ assignees: ''
 ---
 
 - Jenkins pipeline:
-  - _Delete the line of the version you are not testing_
-  - Full:
-    - [5.2](https://jenkins.mgr.suse.de/job/manager-5.2-sles-qe-build-validation/)
-    - [5.1](https://jenkins.mgr.suse.de/job/manager-5.1-sles-qe-build-validation/)
-  - Mini:
-    - [5.2](https://jenkins.mgr.suse.de/job/manager-5.2-micro-qe-mini-build-validation/)
-    - [5.1](https://jenkins.mgr.suse.de/job/manager-5.1-micro-qe-mini-build-validation/)
+  - Full: {{FULL_BV_JENKINS}}
+  - Mini: {{MINI_BV_JENKINS}}
 - Server URL:
-  - Full:
-  - Mini:
+  - Full: {{FULL_BV_URL}}
+  - Mini: {{MINI_BV_URL}}
 
 ---
 
@@ -85,7 +80,7 @@ assignees: ''
 
 - [ ] Prepare the report according to the template in [Confluence](https://confluence.suse.com/x/d4GTdg)
 - [ ] Add the report to Confluence
-- [ ] Send the report to `galaxy-devel@suse.de`
+- [ ] Send the report to `multi-linux-all@suse.com`
 
 ---
 

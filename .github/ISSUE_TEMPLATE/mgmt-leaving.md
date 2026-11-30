@@ -38,10 +38,11 @@ Team Lead to handle the following tasks:
   - [ ] Remove the leaver from the [Multi-Linux CI Administrators](https://github.com/orgs/SUSE/teams/multi-linux-manager-ci-administrators/members)
   - [ ] Remove the leaver from the [Uyuni organization](https://github.com/orgs/uyuni-project/people) and [teams](https://github.com/orgs/uyuni-project/teams). It can remain a member (but not owner), if it will keep contributing.
   - [ ] Until [SD-228907](https://sd.suse.com/servicedesk/customer/portal/1/SD-228907) is fixed, create a [SD Service request](https://sd.suse.com/servicedesk/customer/portal/1/create/1) for the system `GitHub` requesting to remove the leaver from the [SUSE gmbh enterprise](https://github.com/enterprises/suse-gmbh/teams) and from the [SUSE organization](https://github.com/orgs/SUSE)
+  - [ ] Create a [GitHub issue](https://github.com/rancherlabs/eio/issues) to remove the leaver the [Multi-Linux-Manager organization](https://github.com/orgs/multi-linux-manager/people)
 - [ ] Confluence:
   - [ ] Remove the leaver the [team overview page](https://confluence.suse.com/display/SUSEMANAGER/)
   - [ ] Remove the leaver the [squads page](https://confluence.suse.com/display/SUSEMANAGER/Squads%2C+People+and+Topics), cleaning ownerships if needed
-  - [ ] Depending the role, remove the leaver from the groups [multi-linux-teamleads](https://gitlab.suse.de/jira/ldap-server/-/blob/master/teams/user/multi-linux-teamleads.def) and [multi-linux-lt](https://gitlab.suse.de/jira/ldap-server/-/blob/master/teams/user/multi-linux-lt.def) with a GitLab MR
+  - [ ] Depending the role, remove the leaver from the groups `multi-linux-teamleads` and `multi-linux-lt` with an [SD Service request](https://sd.suse.com/servicedesk/customer/portal/1/create/1) for the system `BCL Jira/Confluence`
 - [ ] Mailing lists, remove the leaver from:
   - [ ] [galaxy-alerts](https://mailman.suse.de/mailman/admin/galaxy-alerts/members/remove)
   - [ ] [galaxy-bugs](https://mailman.suse.de/mailman/admin/galaxy-bugs/members/remove)
@@ -69,7 +70,7 @@ Team Lead to handle the following tasks:
   - [ ] Priorities, Help and Planning (PHP)
   - [ ] Multi-Linux Team Retrospective
 - [ ] Hardware: Are there somewhere machines (e.g. RPI) or VMs around managed by this person? Stop them, and remove them after a few days.
-- [ ] Cloud resources (accounts for each cloud at the [Landing Zones](https://confluence.suse.com/display/CCOE/Cloud+Landing+Zone+Access#CloudLandingZoneAccess-OktaGroupNaming/PermissionScheme#Roles) confluence page):
+- [ ] Cloud resources (accounts for each cloud at the [Landing Zones](https://confluence.suse.com/display/CCOE/Cloud+Landing+Zone+Access#CloudLandingZoneAccess-OktaGroupNaming/PermissionScheme#Roles) confluence page). Create a [SD Service request](https://sd.suse.com/servicedesk/customer/portal/1/create/1) for the system `Cloud Landing Zones` requesting to remove the leaver from the cloud groups:
   - [ ] AWS
   - [ ] Azure
   - [ ] Google Cloud

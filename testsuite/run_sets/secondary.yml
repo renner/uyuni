@@ -45,10 +45,12 @@
 - features/secondary/min_empty_system_profiles.feature
 - features/secondary/min_custom_pkg_download_endpoint.feature
 - features/secondary/min_action_chain.feature
+- features/secondary/min_action_description.feature
 - features/secondary/minssh_action_chain.feature
 - features/secondary/allcli_action_chain.feature
 - features/secondary/min_docker_api.feature
 - features/secondary/min_recurring_action.feature
+- features/secondary/min_recurring_action_custom_states.feature
 - features/secondary/min_change_software_channel.feature
 - features/secondary/min_retracted_patches.feature
 - features/secondary/proxy_container_cobbler_pxeboot.feature

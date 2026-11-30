@@ -1,7 +1,7 @@
 ---
 name: QE - VM Images
 about: Use this template for testing the VM images
-title: "Test MLM VM Images installation for version "
+title: "Test MLM VM Images installation for version {{VERSION}} {{ARCHITECTURE}}"
 labels: ["qe-squad","vm-images","manual tests"]
 projects: ["SUSE/32"]
 assignees: ''
@@ -31,10 +31,12 @@ installation is enough.
   - releng/maintenance will ping us once available
 - [ ] get the URL for the images and write it in this card
 - [ ] x86
+  - [ ] qcow2 under KVM
   - [ ] SelfInstall-Build
   - [ ] Raw-Build
   - [ ] VMWare (VBox)
 - [ ] aarch64
+  - [ ] qcow2 under KVM
   - [ ] SelfInstall-Build
   - [ ] Raw-Build
 - [ ] s390
@@ -42,8 +44,8 @@ installation is enough.
   - [ ] Raw ECKD DASD under z/VM
   - [ ] Raw FBA DASD under z/VM
 - [ ] PowerPC
-  - [ ] Raw 4096
   - [ ] ISO self install 4096
+  - [ ] Raw 4096
 
 ## Links
 

@@ -50,10 +50,11 @@ $context = {}
 $watchdog_run_aborted = false
 
 # Other global variables
-$pxeboot_mac = ENV.fetch('PXEBOOT_MAC', nil)
 $pxeboot_image = ENV.fetch('PXEBOOT_IMAGE', nil) || 'sles15sp7o'
 $sles15sp6_terminal_mac = ENV.fetch('SLES15SP6_TERMINAL_MAC', nil)
 $sles15sp7_terminal_mac = ENV.fetch('SLES15SP7_TERMINAL_MAC', nil)
+# Build validation deploys the PXE boot minion as the SLES 15 SP7 terminal and does not set PXEBOOT_MAC
+$pxeboot_mac = ENV.fetch('PXEBOOT_MAC', nil) || $sles15sp7_terminal_mac
 $private_net = ENV.fetch('PRIVATENET', nil) if ENV['PRIVATENET']
 $mirror = ENV.fetch('MIRROR', nil)
 $server_http_proxy = ENV.fetch('SERVER_HTTP_PROXY', nil) if ENV['SERVER_HTTP_PROXY']
@@ -70,8 +71,11 @@ $default_local_storage_class = ENV.fetch('LOCAL_PATH_DEFAULT_CLASS', true) if EN
 # maximal wait before giving up
 # the tests return much before that delay in case of success
 $stdout.sync = true
-STARTTIME = Time.new.to_i
+STARTTIME = Time.now.to_i
 Capybara.default_max_wait_time = ENV['CAPYBARA_TIMEOUT'] ? ENV['CAPYBARA_TIMEOUT'].to_i : 10
+# Seconds a page reload waits for a "leave page" dialog that usually never appears.
+# Independent of CAPYBARA_TIMEOUT, otherwise every refresh would last that long.
+REFRESH_DIALOG_WAIT = 3
 # Layer 3 per-scenario watchdog ceiling (see the Around hook below). Backstop against hangs that
 # Ruby's Timeout.timeout cannot interrupt (e.g. a blocked Playwright pipe call).
 # Regular scenarios are expected to finish well under 30 min; default the ceiling to 40 min.
@@ -171,7 +175,8 @@ Capybara.automatic_label_click = true
 # on the first download. Setting it both fixes that and gives the driver a directory to auto-save to.
 Capybara.save_path = ENV.fetch('DOWNLOAD_DIR', '/tmp/downloads')
 Capybara.app_host = "https://#{ENV.fetch('SERVER', nil)}"
-Capybara.server_port = 8888 + ENV['TEST_ENV_NUMBER'].to_i
+# CAPYBARA_PORT_OFFSET keeps concurrent parallel_cucumber runs (one per secondary family) on distinct ports.
+Capybara.server_port = 8888 + ENV.fetch('CAPYBARA_PORT_OFFSET', 0).to_i + ENV['TEST_ENV_NUMBER'].to_i
 $stdout.puts "Capybara APP Host: #{Capybara.app_host}:#{Capybara.server_port}"
 
 # enable minitest assertions in steps
@@ -207,7 +212,7 @@ end
 
 # Embed a screenshot after each failed scenario
 After do |scenario|
-  current_epoch = Time.new.to_i
+  current_epoch = Time.now.to_i
   log "This scenario took: #{current_epoch - @scenario_start_time} seconds"
   if scenario.failed?
     begin
@@ -370,7 +375,7 @@ rescue NoMethodError
 end
 
 Before do
-  current_time = Time.new
+  current_time = Time.now
   @scenario_start_time = current_time.to_i
   log "This scenario ran at: #{current_time}\n"
 end
@@ -467,6 +472,32 @@ end
 
 Before('@skip_known_issue') do
   raise Core::Test::Result::Failed, 'This scenario is known to fail, skipping it'
+end
+
+# Smoke tests: a client whose scenarios fail slowly twice in a row (a step wait of ~500 s expired each time) is
+# dead. Skip the rest of that feature instead of spending a full wait on every remaining scenario.
+SMOKE_SLOW_FAILURE_SECONDS = 300
+SMOKE_SLOW_FAILURES_BEFORE_SKIP = 2
+$smoke_slow_failures = Hash.new(0)
+
+After do |scenario|
+  feature_file = scenario.location.file
+  next unless feature_file.include?('/smoke_tests/')
+
+  if scenario.failed?
+    elapsed = Time.now.to_i - (@scenario_start_time || Time.now.to_i)
+    $smoke_slow_failures[feature_file] += 1 if elapsed >= SMOKE_SLOW_FAILURE_SECONDS
+  elsif scenario.passed?
+    $smoke_slow_failures[feature_file] = 0
+  end
+end
+
+Before do |scenario|
+  feature_file = scenario.location.file
+  next unless $smoke_slow_failures[feature_file] >= SMOKE_SLOW_FAILURES_BEFORE_SKIP
+
+  log "Skipping: #{SMOKE_SLOW_FAILURES_BEFORE_SKIP} scenarios of this feature already failed after a long wait"
+  skip_this_scenario
 end
 
 # Create a user for each feature
@@ -572,8 +603,27 @@ Before('@deblike_minion') do
 end
 
 Before('@pxeboot_minion') do
-  mac_address = $pxeboot_mac || $sles15sp7_terminal_mac
-  skip_this_scenario unless mac_address
+  skip_this_scenario unless $pxeboot_mac
+end
+
+# Each PXE boot feature has one @pxeboot_bootstrap scenario that registers the PXE boot minion.
+# If it fails, the @pxeboot_needs_minion scenarios are skipped instead of each waiting for a minion that never came.
+After('@pxeboot_bootstrap') do |scenario|
+  add_context(:pxeboot_minion_failed, true) if scenario.failed?
+end
+
+# A PXE boot feature can first check its OS image (@pxeboot_image_check). If the image is missing,
+# the @pxeboot_bootstrap and @pxeboot_needs_minion scenarios are skipped: no reboot, no wait for the minion.
+After('@pxeboot_image_check') do |scenario|
+  add_context(:pxeboot_minion_failed, true) if scenario.failed?
+end
+
+Before('@pxeboot_bootstrap') do
+  skip_this_scenario if get_context(:pxeboot_minion_failed)
+end
+
+Before('@pxeboot_needs_minion') do
+  skip_this_scenario if get_context(:pxeboot_minion_failed)
 end
 
 Before('@sshminion') do
@@ -810,6 +860,37 @@ Before('@sles161_sshminion') do
   skip_this_scenario unless ENV.key? ENV_VAR_BY_HOST['sles161_sshminion']
 end
 
+# The SLES for SAP 15 minions are converted from a plain SLES 15 minion, so both variables are needed.
+# A missing SAP variable is a legitimate skip (parallel stages unset the other minions), but the SAP
+# variable set without its base one is a broken setup that would silently skip everything and pass.
+def skip_unless_sap15_base_available(sap_host, base_host)
+  return skip_this_scenario unless ENV.key?(ENV_VAR_BY_HOST[sap_host])
+
+  return if ENV.key?(ENV_VAR_BY_HOST[base_host])
+
+  raise "#{ENV_VAR_BY_HOST[sap_host]} is set but #{ENV_VAR_BY_HOST[base_host]} is not: #{sap_host} needs #{base_host} to be converted to SLES for SAP"
+end
+
+Before('@slesforsap15sp5_minion') do
+  skip_unless_sap15_base_available('slesforsap15sp5_minion', 'sles15sp5_minion')
+end
+
+Before('@slesforsap15sp6_minion') do
+  skip_unless_sap15_base_available('slesforsap15sp6_minion', 'sles15sp6_minion')
+end
+
+Before('@slesforsap15sp7_minion') do
+  skip_unless_sap15_base_available('slesforsap15sp7_minion', 'sles15sp7_minion')
+end
+
+Before('@slesforsap160_minion') do
+  skip_this_scenario unless ENV.key? ENV_VAR_BY_HOST['slesforsap160_minion']
+end
+
+Before('@slesforsap161_minion') do
+  skip_this_scenario unless ENV.key? ENV_VAR_BY_HOST['slesforsap161_minion']
+end
+
 Before('@opensuse161arm_minion') do
   skip_this_scenario unless ENV.key? ENV_VAR_BY_HOST['opensuse161arm_minion']
 end
@@ -928,6 +1009,10 @@ Before('@skip_for_ubuntu') do |scenario|
   skip_this_scenario if scenario.location.file.include? 'ubuntu'
 end
 
+Before('@skip_for_raspios13') do |scenario|
+  skip_this_scenario if scenario.location.file.include? 'raspios13'
+end
+
 Before('@skip_for_amazon2023') do |scenario|
   skip_this_scenario if scenario.location.file.include? 'amazon2023'
 end
@@ -960,9 +1045,26 @@ Before('@skip_for_rhel10') do |scenario|
   skip_this_scenario if scenario.location.file.include? 'rhel10'
 end
 
+Before('@skip_for_opensuse161') do |scenario|
+  skip_this_scenario if scenario.location.file.include? 'opensuse161'
+end
+
+Before('@skip_for_sles161') do |scenario|
+  skip_this_scenario if scenario.location.file.include? 'sles161'
+end
+
+Before('@skip_for_slesforsap161') do |scenario|
+  skip_this_scenario if scenario.location.file.include? 'slesforsap161'
+end
+
 Before('@skip_for_rhel10_like') do |scenario|
-  rhel10_minion_tags = %w[@alma10_minion @alma10_sshminion @oracle10_minion @oracle10_sshminion @rhel10_minion @rhel10_sshminion @rocky10_minion @rocky10_sshminion]
+  rhel10_minion_tags = %w[@alma10_minion @alma10_sshminion @liberty10_minion @liberty10_sshminion @oracle10_minion @oracle10_sshminion @rhel10_minion @rhel10_sshminion @rocky10_minion @rocky10_sshminion]
   skip_this_scenario if rhel10_minion_tags.any? { |tag| scenario.source_tag_names.include?(tag) }
+end
+
+# skip tests if the Red Hat-like minion runs EL10 or newer
+Before('@skip_if_rhlike_el10') do
+  skip_this_scenario if rhlike_minion_version_equals_or_higher?(10)
 end
 
 # do some tests only if we have SCC credentials

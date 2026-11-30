@@ -184,7 +184,7 @@ When(/^I wait until I see the event "([^"]*)" completed during last minute, refr
     current_minute = now.strftime('%H:%M')
     previous_minute = (now - 60).strftime('%H:%M')
     begin
-      break if find(:xpath, "//a[contains(text(),'#{event}')]/../..//td[5]/time[contains(text(),'#{current_minute}') or contains(text(),'#{previous_minute}')]/../../td[3]/a[1]", wait: 1)
+      break if find(:xpath, "//a[contains(text(),'#{event}')]/../..//td/time[contains(text(),'#{current_minute}') or contains(text(),'#{previous_minute}')]/../../td[3]/a[1]", wait: 1)
     rescue Capybara::ElementNotFound
       # ignored - pending actions cannot be found
     end
@@ -204,7 +204,7 @@ When(/^I follow the event "([^"]*)" completed during last minute$/) do |event|
   now = Time.now
   current_minute = now.strftime('%H:%M')
   previous_minute = (now - 60).strftime('%H:%M')
-  xpath_query = "//a[contains(text(), '#{event}')]/../..//td[5]/time[contains(text(),'#{current_minute}') or contains(text(),'#{previous_minute}')]/../../td[3]/a[1]"
+  xpath_query = "//a[contains(text(), '#{event}')]/../..//td/time[contains(text(),'#{current_minute}') or contains(text(),'#{previous_minute}')]/../../td[3]/a[1]"
   # Use a Playwright locator instead of caching a Capybara element: the events table can
   # re-render between find and click (previous step polls until the event completes), and
   # capybara-playwright-driver raises StaleReferenceError on a detached cached node.
@@ -298,12 +298,18 @@ When(/^I attach the file "(.*)" to "(.*)"$/) do |path, field|
 end
 
 When(/^I attach the remote file "([^"]*)" on "([^"]*)" to "([^"]*)"$/) do |remote_file, host, field|
-  attach_dir = Dir.mktmpdir('attach')
-  (@attach_dirs ||= []) << attach_dir
-  local_file = File.join(attach_dir, File.basename(remote_file))
-  raise ScriptError, "Extraction of #{remote_file} from #{host} failed" unless file_extract(get_target(host), remote_file, local_file)
+  attach_remote_file(remote_file, host, field)
+end
 
-  attach_file(field, local_file)
+When(/^I attach the SSG content of "([^"]*)" to the SCAP content upload form$/) do |host|
+  base = "/usr/share/xml/scap/ssg/content/ssg-rhel#{os_major_version(host)}"
+  attach_remote_file("#{base}-ds.xml", host, 'scapFile')
+  attach_remote_file("#{base}-xccdf.xml", host, 'xccdfFile')
+end
+
+Then(/^I should see the RHEL version of "([^"]*)" in the scan results$/) do |host|
+  text = "RHEL-#{os_major_version(host)}"
+  raise ScriptError, "Text '#{text}' not found" unless check_text?(text)
 end
 
 When(/^I refresh the metadata for "([^"]*)"$/) do |host|
@@ -341,7 +347,8 @@ Given(/^metadata generation finished for "([^"]*)"$/) do |channel|
 end
 
 When(/^I push package "([^"]*)" into "([^"]*)" channel through "([^"]*)"$/) do |package_filepath, channel, minion|
-  command = "mgrpush -u admin -p admin --server=#{get_target('server').full_hostname} --nosig -c #{channel} #{package_filepath}"
+  # use https: without a scheme mgrpush calls http://<server>/APP, which the RKE2 ingress redirects to https (308) and mgrpush does not follow
+  command = "mgrpush -u admin -p admin --server=https://#{get_target('server').full_hostname} --nosig -c #{channel} #{package_filepath}"
   get_target(minion).run(command, timeout: 500)
   package_filename = File.basename(package_filepath)
   get_target('server').run_until_ok("find /var/spacewalk/packages -name \"#{package_filename}\" | grep -q \"#{package_filename}\"", timeout: 500)

@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Oct 27 08:21:18 CET 2026 - marina.latini@suse.com
+
+- version 5.2.11-0
+  * Fix proxy 403 errors under mass patching (bsc#1277719)
+  * Do not use py3_compile macro
+  * Delete activation keys when removing a base channel (bsc#1233592)
+
+-------------------------------------------------------------------
 Fri Aug 21 12:08:13 CEST 2026 - antonio.garofalo@suse.com
 
 - version 5.2.10-0

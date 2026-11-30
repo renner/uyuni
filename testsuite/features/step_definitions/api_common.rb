@@ -159,10 +159,7 @@ When(/^I delete user "([^"]*)"$/) do |user|
 end
 
 When(/^I make sure "([^"]*)" is not present$/) do |user|
-  $api_test.user.list_users
-           .map { |u| u['login'] }
-           .select { |l| l == user }
-           .each { $api_test.user.delete(user) }
+  $api_test.user.delete(user) if $api_test.user.exists?(user)
 end
 
 When(/^I call user\.remove_role\(\) on "([^"]*)" with the role "([^"]*)"$/) do |luser, rolename|
@@ -171,7 +168,7 @@ end
 
 Given(/^I create a user with name "([^"]*)" and password "([^"]*)"(?: with roles "([^"]*)")?/) do |user, password, roles_string|
   Credentials.login_as(user, password)
-  next if $api_test.user.list_users.to_s.include? user
+  next if $api_test.user.exists?(user)
 
   begin
     $api_test.user.create(user, password, user, user, 'galaxy-noise@localhost')
@@ -203,6 +200,12 @@ end
 When(/^I create a repo with label "([^"]*)" and url$/) do |label|
   url = "http://#{get_target('server').full_hostname}/pub/AnotherRepo/"
   assert($api_test.channel.software.create_repo(label, url))
+end
+
+When(/^I create a repo with label "([^"]*)" and a source URL of "([^"]*)" characters on the hub$/) do |label, length|
+  url = padded_repo_url("http://#{get_target('server').full_hostname}/pub/AnotherRepo/", length.to_i)
+  result = api_client_for('server').channel.software.create_repo(label, url)
+  raise StandardError, "Repo #{label} with a #{url.length}-character URL was not created, API returned #{result}" unless result
 end
 
 When(/^I associate repo "([^"]*)" with channel "([^"]*)"$/) do |repo_label, channel_label|
@@ -320,6 +323,10 @@ Then(/^I should get the new activation key "([^"]*)"$/) do |activation_key|
   raise ScriptError unless $api_test.activationkey.verified?(activation_key)
 end
 
+Then(/^the activation key "([^"]*)" should not exist$/) do |activation_key|
+  raise ScriptError, "Activation key #{activation_key} still exists" if $api_test.activationkey.verified?(activation_key)
+end
+
 When(/^I delete the activation key "([^"]*)"$/) do |activation_key|
   raise ScriptError unless $api_test.activationkey.delete(activation_key)
   raise ScriptError if $api_test.activationkey.verified?(activation_key)
@@ -351,7 +358,7 @@ When(/^I create an activation key including custom channels for "([^"]*)" via AP
     client = 'proxy_nontransactional' unless host_transactional?(proxy_host)
   end
   client = 'server_nontransactional' if client == 'server' && !host_transactional?(host)
-  base_channel_label = LABEL_BY_BASE_CHANNEL[product][BASE_CHANNEL_BY_CLIENT[product][client]]
+  base_channel_label = LABEL_BY_BASE_CHANNEL[product][BASE_CHANNEL_BY_CLIENT[product][BOOTSTRAP_CLIENT_BY_CLIENT.fetch(client, client)]]
 
   key = api_test.activationkey.create(id, description, base_channel_label, 100)
   raise StandardError, 'Error creating activation key via the API' if key.nil?

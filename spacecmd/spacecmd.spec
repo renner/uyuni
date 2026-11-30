@@ -43,7 +43,7 @@
 %endif
 
 Name:           spacecmd
-Version:        5.2.10
+Version:        5.2.11
 Release:        0
 Summary:        Command-line interface to %{productprettyname} servers
 License:        GPL-3.0-or-later

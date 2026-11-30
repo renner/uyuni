@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Oct 27 08:20:07 CET 2026 - marina.latini@suse.com
+
+- version 5.2.8-0
+  * Do not use py3_compile macro
+
+-------------------------------------------------------------------
 Fri Aug 21 12:08:58 CEST 2026 - antonio.garofalo@suse.com
 
 - version 5.2.7-0

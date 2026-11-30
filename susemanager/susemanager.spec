@@ -48,7 +48,7 @@
 %global debug_package %{nil}
 
 Name:           susemanager
-Version:        5.2.10
+Version:        5.2.11
 Release:        0
 Summary:        %{productprettyname} specific scripts
 License:        GPL-2.0-only

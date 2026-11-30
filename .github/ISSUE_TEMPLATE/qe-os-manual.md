@@ -1,8 +1,8 @@
 ---
 name: QE - Testing new operating systems
 about: Use this template for manually testing new operating systems
-title: "Test X on Y"
-labels: ["qe-squad","manual tests"]
+title: "Test X on {{VERSION}}"
+labels: ["qe-squad","manual tests", "{{VERSION}}"]
 projects: ["SUSE/32"]
 assignees: ''
 

@@ -1613,8 +1613,32 @@ public class ChannelSoftwareHandler extends BaseHandler {
      *   #array_end()
      */
     @ReadOnly
-    public Object[] listPackagesWithoutChannel(User loggedInUser) {
-        return PackageFactory.lookupOrphanPackages(loggedInUser.getOrg()).toArray();
+    public List<Package> listPackagesWithoutChannel(User loggedInUser) {
+        return PackageFactory.lookupOrphanPackages(loggedInUser.getOrg());
+    }
+
+    /**
+     * Lists all packages for an Org that are not contained within any channel
+     * @param loggedInUser The current user
+     * @param offset number of Package objects not associated with a channel to skip
+     * @param limit maximal number of Package objects not associated with a channel
+     * @return list of Package objects not associated with a channel
+     * @throws NoSuchChannelException thrown if no channel is found.
+     *
+     * @apidoc.doc Lists all packages that are not associated with a channel.  Typically
+     *          these are custom packages.
+     * @apidoc.param #session_key()
+     * @apidoc.param #param("int", "offset")
+     * @apidoc.param #param("int", "limit")
+     * @apidoc.returntype
+     *  #return_array_begin()
+     *      $PackageSerializer
+     *   #array_end()
+     */
+    @ReadOnly
+    public List<Package> listPackagesWithoutChannel(User loggedInUser, Integer offset, Integer limit) {
+        return PackageFactory.lookupOrphanPackages(loggedInUser.getOrg(),
+                (offset < 0) ? 0 : offset, (limit < 0) ? 0 : limit);
     }
 
     /**
@@ -1638,6 +1662,11 @@ public class ChannelSoftwareHandler extends BaseHandler {
      * @apidoc.doc Clone a channel.  If arch_label is omitted, the arch label of the
      *      original channel will be used. If parent_label is omitted, the clone will be
      *      a base channel.
+     *      If originalState is true, only the original packages are cloned, without
+     *      patches. Otherwise, the current packages and patches are cloned.
+     *      Patches already cloned in the organization are reused as they are, so
+     *      changes to the original patch since then, such as a retraction, are not
+     *      included. Use channel.software.syncErrata to update them.
      * @apidoc.param #session_key()
      * @apidoc.param #param("string", "originalLabel")
      * @apidoc.param

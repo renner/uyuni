@@ -27,19 +27,19 @@ When(/^I click promote from QA to Production$/) do
 end
 
 Then(/^I should see a "([^"]*)" text in the environment "([^"]*)"$/) do |text, env|
-  within(:xpath, "//h3[text()='#{env}']/../..") do
+  within(:xpath, "//h3[text()='#{env}']/../../..") do
     raise ScriptError, "Text \"#{text}\" not found" unless check_text?(text)
   end
 end
 
 When(/^I wait at most (\d+) seconds until I see "([^"]*)" text in the environment "([^"]*)"$/) do |seconds, text, env|
-  within(:xpath, "//h3[text()='#{env}']/../..") do
+  within(:xpath, "//h3[text()='#{env}']/../../..") do
     step %(I wait at most #{seconds} seconds until I see "#{text}" text)
   end
 end
 
 When(/^I wait until I see "([^"]*)" text in the environment "([^"]*)"$/) do |text, env|
-  within(:xpath, "//h3[text()='#{env}']/../..") do
+  within(:xpath, "//h3[text()='#{env}']/../../..") do
     raise ScriptError, "Text \"#{text}\" not found" unless check_text?(text, timeout: DEFAULT_TIMEOUT)
   end
 end
@@ -126,7 +126,9 @@ When(/^I add "([^"]*)" calendar file as url$/) do |file|
   raise ScriptError, 'File injection failed' unless success
 
   get_target('server').run("chmod 644 #{dest}")
-  url = "https://#{get_target('server').full_hostname}/pub/" + file
+  # The server fetches the calendar itself: use localhost so that it does not depend on the
+  # server being able to reach its own public address (not possible from some containers).
+  url = "http://localhost/pub/#{file}"
   log "URL: #{url}"
   # Playwright's locator.fill waits for the element to be visible, attached, and editable
   # before typing -- this handles any React async initialization of the field without a

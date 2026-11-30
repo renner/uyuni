@@ -1,5 +1,5 @@
 # Copyright (c) 2026 SUSE LLC
-# Licensed under the terms of the MIT license.
+# SPDX-License-Identifier: MIT
 #
 # Prerequisites: srv_hub_token_registration.feature must have completed successfully.
 
@@ -20,7 +20,7 @@ Feature: Hub access token lifecycle management
     Then I should see "peripheral1" in peripherals list
 
   Scenario: Pre-requisite: assign SLES15-SP7 channels from hub to peripheral1
-    ## Requires the SLES15-SP7 product to already be synced on the hub (build_validation phase)
+    ## Requires the SLES15-SP7 product to be synced on the hub (see srv_hub_prerequisites.feature)
     When I configure hub to sync all "sles15-sp7" channels to "peripheral1"
     ## Let the initial sync finish, otherwise the later token invalidation races with it
     And I wait at most 1500 seconds until all channel syncs have finished on "peripheral1"
@@ -37,6 +37,9 @@ Feature: Hub access token lifecycle management
     When I invalidate the access token for "peripheral1" on hub
     Then the access token for "peripheral1" should be listed as "Invalid"
 
+  ## Known failing, bsc#1285399: after the token is invalidated the peripheral still syncs from the hub,
+  ## so no RepoMDError is logged and this scenario times out. Expected to stay red until the bug is fixed;
+  ## remove this note then.
   Scenario: Verify hub-to-peripheral communication fails after token invalidation
     When I initiate channel sync from peripheral "peripheral1"
     Then channel sync from peripheral "peripheral1" should fail with a repository access error

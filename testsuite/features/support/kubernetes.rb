@@ -24,8 +24,9 @@ def generate_certificate(name, fqdn)
     name: "uyuni-#{name}",
     secret_name: "uyuni-#{name}-cert",
     fqdn: fqdn,
-    issuer_name: 'uyuni-ca-issuer',
-    issuer_kind: 'Issuer',
+    # RKE2 deploys a cluster-wide issuer instead of the namespaced 'uyuni-ca-issuer'
+    issuer_name: $is_rke2 ? 'uyuni-issuer' : 'uyuni-ca-issuer',
+    issuer_kind: $is_rke2 ? 'ClusterIssuer' : 'Issuer',
     subject: { country: 'DE', province: 'Bayern', locality: 'Nuernberg', org: 'SUSE', ou: 'SUSE', email: 'galaxy-noise@suse.de' }
   )
   _out, return_code = get_target('server').run_local("cat <<'CERT_EOF' | kubectl apply -f -\n#{certificate}\nCERT_EOF")
@@ -94,6 +95,24 @@ def get_tftp_node_port(target)
 
   port = out.strip.to_i
   raise 'TFTP service has no NodePort assigned' if port.zero?
+
+  port
+end
+
+# Returns the port where the ReportDB is reachable from outside the server.
+# On RKE2 the reportdb service is a NodePort: a Traefik route would hide the
+# client IP from PostgreSQL (bsc#1270038), so nothing serves the ReportDB on 5432.
+#
+# @return [Integer] The external ReportDB port.
+def reportdb_external_port
+  return 5432 unless $is_rke2
+
+  cmd = "kubectl get svc reportdb -n uyuni -o jsonpath='{.spec.ports[0].nodePort}'"
+  out, code = get_target('server').run_local(cmd)
+  raise 'Failed to query ReportDB NodePort' unless code.zero?
+
+  port = out.strip.to_i
+  raise 'ReportDB service has no NodePort assigned (expected services.reportdb.type: NodePort)' if port.zero?
 
   port
 end

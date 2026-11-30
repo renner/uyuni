@@ -66,7 +66,7 @@
 %endif
 
 Name:           spacewalk-java
-Version:        5.2.22
+Version:        5.2.25
 Release:        0
 Summary:        Java web application files for %{productprettyname}
 License:        GPL-2.0-only
@@ -95,7 +95,7 @@ BuildRequires:  antlr4-java >= 4.13.0
 BuildRequires:  apache-commons-cli
 BuildRequires:  apache-commons-codec
 BuildRequires:  apache-commons-collections
-BuildRequires:  apache-commons-io >= 2.11.0
+BuildRequires:  apache-commons-io
 BuildRequires:  apache-commons-jexl
 BuildRequires:  apache-commons-lang3 >= 3.4
 BuildRequires:  apache-commons-text
@@ -155,7 +155,7 @@ BuildRequires:  uyuni-base-server
 BuildRequires:  woodstox-core
 BuildRequires:  stax2-api
 BuildRequires:  xmlsec
-BuildRequires:  (google-gson >= 2.2.4 with google-gson < 2.10.0)
+BuildRequires:  google-gson
 BuildRequires:  mvn(org.apache.velocity:velocity-engine-core) >= 2.2
 BuildRequires:  mvn(org.hibernate.orm:hibernate-c3p0) >= 7
 BuildRequires:  mvn(org.hibernate.orm:hibernate-core) >= 7
@@ -247,7 +247,7 @@ Requires:       tomcat11-lib
 Requires:       woodstox-core
 Requires:       xmlsec
 Requires:       /sbin/unix2_chkpwd
-Requires:       (google-gson >= 2.2.4 with google-gson < 2.10.0)
+Requires:       google-gson
 Requires:       mvn(org.apache.tomcat:tomcat-servlet-api) > 11
 Requires:       mvn(org.hibernate.orm:hibernate-c3p0) >= 7
 Requires:       mvn(org.hibernate.orm:hibernate-core) >= 7
@@ -256,9 +256,6 @@ Requires:       jackson-annotations
 Requires:       jackson-core
 Requires:       jackson-databind
 Requires:       openssl
-# libtcnative-1-0 is only recommended in tomcat.
-# We want it always to prevent warnings about openssl cannot be used
-Requires:       tomcat-native
 Requires(pre):  salt
 Requires(pre):  tomcat11
 Requires(pre):  uyuni-base-server

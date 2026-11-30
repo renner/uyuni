@@ -1,4 +1,4 @@
-# Copyright 2021-2025 SUSE LLC
+# Copyright 2021-2026 SUSE LLC
 # Licensed under the terms of the MIT license.
 
 require 'net/http'
@@ -120,30 +120,6 @@ When(/^I reboot the (Retail|Cobbler) terminal "([^"]*)"$/) do |context, host|
   execute_expect_command_proxy(host, 'reboot-pxeboot.exp', context)
 end
 
-When(/^I reboot the (Retail|Cobbler) terminal "([^"]*)" through the interface "([^"]*)"$/) do |context, host, interface|
-  # we might have no or any IPv4 address on that machine
-  # convert MAC address to IPv6 link-local address
-  case host
-  when 'pxeboot_minion'
-    mac = $pxeboot_mac
-  when 'sles15sp6_terminal'
-    mac = $sles15sp6_terminal_mac
-  when 'sles15sp7_terminal'
-    mac = $sles15sp7_terminal_mac
-  end
-  mac = mac.tr(':', '')
-  hex = (("#{mac[0..5]}fffe#{mac[6..11]}").to_i(16) ^ 0x0200000000000000).to_s(16)
-  ipv6 = "fe80::#{hex[0..3]}:#{hex[4..7]}:#{hex[8..11]}:#{hex[12..15]}%#{interface}"
-  log "Rebooting #{ipv6}..."
-  file = 'reboot-pxeboot.exp'
-  source = "#{File.dirname(__FILE__)}/../upload_files/#{file}"
-  dest = "/tmp/#{file}"
-  success = file_inject(get_target('proxy'), source, dest)
-  raise ScriptError, 'File injection failed' unless success
-
-  get_target('proxy').run("expect -f /tmp/#{file} #{ipv6} #{context}")
-end
-
 When(/^I create the bootstrap script for "([^"]+)" hostname and "([^"]*)" activation key on "([^"]*)"$/) do |hostname, key, host|
   node = get_target(host)
   # WORKAROUND: Revert once pxeboot autoinstallation contains venv-salt-minion
@@ -161,7 +137,7 @@ When(/^I bootstrap pxeboot minion via bootstrap script on the proxy$/) do
 end
 
 When(/^I accept key of pxeboot minion in the Salt master$/) do
-  get_target('server').run('salt-key -y --accept=pxeboot.example.org')
+  get_target('server').run("salt-key -y --accept=#{get_system_name('pxeboot_minion')}")
 end
 
 When(/^I install the GPG key of the test packages repository on the PXE boot minion$/) do
@@ -383,7 +359,7 @@ When(/^I press "Add Item" in (.*) section$/) do |section|
     'available zones' => 'bind#available_zones#add_item',
     'partitions' => 'partitioning#0#partitions#add_item'
   }
-  find(:xpath, "//i[@id='#{sectionids[section]}']").click
+  find(:id, sectionids[section]).click
 end
 
 When(/^I press "Add Item" in (A|NS|CNAME|for zones) section of (.*) zone$/) do |field, zone|

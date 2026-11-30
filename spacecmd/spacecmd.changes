@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Oct 27 09:24:53 CET 2026 - marina.latini@suse.com
+
+- version 5.2.11-0
+  * Warn about activation keys when removing channels (bsc#1233592)
+  * Document cloned patch reuse in the 'softwarechannel_clone' and
+    'softwarechannel_clonetree' help (bsc#1282231)
+
+-------------------------------------------------------------------
 Mon Aug 24 13:54:56 CEST 2026 - marina.latini@suse.com
 
 - version 5.2.10-0

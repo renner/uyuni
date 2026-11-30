@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Oct 27 09:53:18 CET 2026 - marina.latini@suse.com
+
+- version 5.2.10
+  * Add missing BuildName tag
+
+-------------------------------------------------------------------
 Thu Aug 20 15:54:09 CEST 2026 - antonio.garofalo@suse.com
 
 - version 5.2.9

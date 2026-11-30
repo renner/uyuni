@@ -1,8 +1,8 @@
 ---
 name: QE - Long-running environment upgrade
 about: QE - Upgrade of the long-running environment
-title: "Upgrade the X long-running environment"
-labels: ["qe-squad", "build validation", "long-running environment"]
+title: "Upgrade the {{VERSION}} long-running environment"
+labels: ["qe-squad", "build validation", "long-running environment", "{{VERSION}}"]
 projects: ["SUSE/32"]
 assignees: ''
 
@@ -12,18 +12,33 @@ assignees: ''
 
 - Start date:
 - End date:
-- Server URL:
+- Server URL: {{LONG_RUNNING_URL}}
 
 ---
 
 The official documentation is linked below, but you need to run the `upgrade` command with the correct MI container URL to get the correct container to update to.
 
-### Upgrade before the release
+### Podman
+
+#### Upgrade before the release
 
 - [ ] Upgrade the server
 - [ ] Upgrade the proxy
 
-### Upgrade after the release
+#### Upgrade after the release
+
+- [ ] Upgrade the server
+- [ ] Upgrade the proxy
+
+
+### RKE2
+
+#### Upgrade before the release
+
+- [ ] Upgrade the server
+- [ ] Upgrade the proxy
+
+#### Upgrade after the release
 
 - [ ] Upgrade the server
 - [ ] Upgrade the proxy

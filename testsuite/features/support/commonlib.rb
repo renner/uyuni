@@ -141,13 +141,21 @@ def get_reverse_net(net)
 end
 
 # Returns true if a RepoMDError line timestamped at or after start_time (a "YYYY-MM-DD HH:MM:SS"
-# string from the target node's own clock, matching the log4j2 %d prefix) exists in the taskomatic log. Comparing
-# against a recorded start time -- rather than tailing a fixed number of lines or lines
-# after a line-count marker -- avoids both stale matches from earlier in the log and
-# missed matches if the log grows faster than a fixed window can capture.
+# string from the target node's own clock) exists in the taskomatic log. The log lines carry
+# only an "HH:MM:SS" prefix (an optional leading date is ignored), so only the time of day is compared.
+# A line time more than 12 hours before the start time of day is taken as past midnight, which is
+# fine as long as the wait is much shorter than 12 hours. Comparing against a recorded start time
+# -- rather than tailing a fixed number of lines or lines after a line-count marker -- avoids
+# both stale matches from earlier in the log and missed matches if the log grows faster than a
+# fixed window can capture.
 def recent_taskomatic_repomd_error?(node, start_time)
+  to_seconds = ->(time) { time.split(':').map(&:to_i).then { |h, m, s| (h * 3600) + (m * 60) + s } }
+  start_seconds = to_seconds.call(start_time[/\d{2}:\d{2}:\d{2}\z/])
   output, _code = node.run("grep RepoMDError #{TASKOMATIC_LOG_PATH} | tail -5", check_errors: false, exec_option: '--')
-  output.lines.any? { |line| line[0..18] >= start_time }
+  output.lines.any? do |line|
+    time = line[/\A(?:\d{4}-\d{2}-\d{2}[ T])?(\d{2}:\d{2}:\d{2})/, 1]
+    time && (diff = to_seconds.call(time) - start_seconds) && (diff >= 0 || diff < -43_200)
+  end
 end
 
 # Repeatedly executes a block raising an exception in case it is not finished within timeout seconds
@@ -237,7 +245,7 @@ end
 def refresh_page
   # A bare reload usually fires no JS prompt, so bound the wait: the Playwright driver passes
   # this straight to the modal future and value!(nil) would otherwise block forever.
-  accept_prompt(wait: Capybara.default_max_wait_time) do
+  accept_prompt(wait: REFRESH_DIALOG_WAIT) do
     execute_script 'window.location.reload()'
   end
 rescue Capybara::ModalNotFound
@@ -296,7 +304,14 @@ def click_link_and_wait(locator = nil, force: false, **options)
       pw_page.get_by_role('link', name: locator, exact: false).first.click(force: true)
     end
   else
-    click_link(locator, **options)
+    begin
+      click_link(locator, **options)
+    rescue Playwright::Error => e
+      # The element was re-rendered (e.g. a React tab) between lookup and click: look it up again, once
+      raise unless e.message.include?('not attached to the DOM')
+
+      click_link(locator, **options)
+    end
   end
   wait_for_page_transition
 end
@@ -365,7 +380,7 @@ end
 def suse_host?(name, runs_in_container: true)
   node = get_target(name)
   os_family = runs_in_container ? node.os_family : node.local_os_family
-  %w[sles opensuse opensuse-tumbleweed opensuse-leap sle-micro suse-microos opensuse-leap-micro].include? os_family
+  %w[sles opensuse opensuse-tumbleweed opensuse-leap sle-micro sl-micro suse-microos opensuse-leap-micro].include? os_family
 end
 
 # Determines if the given host name is a SLE/SL Micro host.
@@ -436,6 +451,41 @@ end
 def deb_host?(name)
   os_family = get_target(name).os_family
   %w[debian ubuntu].include? os_family
+end
+
+# Extracts a file from a host and attaches it to a file upload field of the current page.
+# The temporary directory is removed in the After hook.
+#
+# @param remote_file [String] the path of the file on the host
+# @param host [String] the host name
+# @param field [String] the locator of the file upload field
+def attach_remote_file(remote_file, host, field)
+  attach_dir = Dir.mktmpdir('attach')
+  (@attach_dirs ||= []) << attach_dir
+  local_file = File.join(attach_dir, File.basename(remote_file))
+  raise ScriptError, "Extraction of #{remote_file} from #{host} failed" unless file_extract(get_target(host), remote_file, local_file)
+
+  attach_file(field, local_file)
+end
+
+# Determines the major version of the operating system of a given host name.
+#
+# @param name [String] the host name to check
+# @return [Integer] the major version, for example 10 for Rocky Linux 10.0
+# @raise [ScriptError] if the OS version of the host is unknown
+def os_major_version(name)
+  major = get_target(name).os_version.to_s[/\A\d+/]
+  raise ScriptError, "Cannot determine the OS major version of #{name}" if major.nil?
+
+  major.to_i
+end
+
+# Determines if the Red Hat-like minion is deployed and runs the given major version or a newer one.
+#
+# @param ver [Integer] the minimum major version, for example 10 for Rocky Linux 10
+# @return [Boolean] true if the Red Hat-like minion runs that major version or a newer one
+def rhlike_minion_version_equals_or_higher?(ver = 10)
+  ENV.key?(get_env_var_with_fallback('rhlike_minion')) && os_major_version('rhlike_minion') >= ver.to_i
 end
 
 # Checks if a repository exists.
@@ -831,21 +881,22 @@ def get_system_name(host, mgr_server: 'server')
     output, _code = get_target(mgr_server).run('salt-key')
     system_name =
       output.split.find do |word|
-        word.match?(/example.Intel-Genuine-None-/) || word.match?(/example.pxeboot-/) || word.match?(/example.Intel/) || word.match?(/pxeboot-/)
+        word.match?(/example.Intel-Genuine-None-/) || word.match?(/example.pxeboot-/) || word.match?(/example.Intel/) || word.match?(/pxeboot-/) ||
+          word.match?(/example.HP-ProLiantDL580Gen9-/)
       end
     system_name = 'pxeboot.example.org' if system_name.nil?
   when 'sles15sp6_terminal'
     output, _code = get_target(mgr_server).run('salt-key')
     system_name =
       output.split.find do |word|
-        word.match?(/example.sles15sp6terminal-/)
+        word.match?(/example.sles15sp6terminal-/) || word.match?(/example.HP-ProLiantDL360Gen9-/)
       end
     system_name = 'sles15sp6terminal.example.org' if system_name.nil?
   when 'sles15sp7_terminal'
     output, _code = get_target(mgr_server).run('salt-key')
     system_name =
       output.split.find do |word|
-        word.match?(/example.sles15sp7terminal-/)
+        word.match?(/example.sles15sp7terminal-/) || word.match?(/example.HP-ProLiantDL580Gen9-/)
       end
     system_name = 'sles15sp7terminal.example.org' if system_name.nil?
   else
@@ -867,7 +918,7 @@ end
 # @return [String] The MAC address of the host.
 def get_mac_address(host)
   if host == 'pxeboot_minion'
-    mac = ENV.fetch('PXEBOOT_MAC', nil)
+    mac = $pxeboot_mac
   else
     node = get_target(host)
     output, _code = node.run('ip link show dev eth1')
@@ -936,7 +987,7 @@ end
 # This method handles the lifecycle of channel synchronization by:
 # 1 Initializing shared context variables (idempotent).
 # 2 Calculating a cumulative timeout: Sum of (channel_timeouts) + 900s flat margin.
-# 3 Polling the system until packages are downloaded and repomd.xml exists, or the timeout expires.
+# 3 Polling the system until packages are downloaded and the channel metadata exists, or the timeout expires.
 # 4 Updating a global 'channels_timeout' budget used by the step solving packages dependencies for each channel
 #
 # @param channels [String, Array<String>] A single channel name or an array of channel names.
@@ -972,13 +1023,13 @@ def wait_for_channels(channels, label, host: 'server', margin: 900)
         log "#{time_spent / 60}m / #{timeout / 60}m waiting for #{label} synchronization"
       end
       sleep checking_rate
-      "channels #{channels.join(', ')} not synced: packages not downloaded or repomd.xml missing on #{host}"
+      "channels #{channels.join(', ')} not synced: packages not downloaded or metadata missing on #{host}"
     end
   rescue StandardError => e
     log "Failed channels for #{label}: #{channels}. #{e.message}"
-    missing = channels.select { |c| c.include?('custom_channel') && !repomd_present?(c, host) }
+    missing = channels.select { |c| c.include?('custom_channel') && !channel_metadata_present?(c, host) }
     unless missing.empty?
-      paths = missing.map { |c| "/var/cache/rhn/repodata/#{c}/repomd.xml" }
+      paths = missing.map { |c| "/var/cache/rhn/repodata/#{c}/#{channel_metadata_file(c)}" }
       e = e.class.new("#{e.message} (missing on #{host}: #{paths.join(', ')})")
     end
     # Cleanup: Remove failed channels from the solving queue
@@ -997,10 +1048,21 @@ end
 #
 # @param channel_name [String] the label of the channel
 # @param host [String] the target node
-# @return [Boolean] true if /var/cache/rhn/repodata/<label>/repomd.xml exists
-def repomd_present?(channel_name, host)
-  _out, code = get_target(host).run("test -f /var/cache/rhn/repodata/#{channel_name}/repomd.xml", check_errors: false)
+# @return [Boolean] true if the metadata file of the channel exists and is not empty
+def channel_metadata_present?(channel_name, host)
+  repodata = "/var/cache/rhn/repodata/#{channel_name}"
+  check = channel_metadata_file(channel_name) == 'Release' ? "test -s #{repodata}/Release && test -e #{repodata}/Packages" : "test -f #{repodata}/repomd.xml"
+  _out, code = get_target(host).run(check, check_errors: false)
   code.zero?
+end
+
+# Name of the file proving the repository metadata of a channel was generated
+#
+# @param channel_name [String] the label of the channel
+# @return [String] 'Release' for the custom channel of a Debian-based client, 'repomd.xml' otherwise
+def channel_metadata_file(channel_name)
+  client = channel_name.delete_prefix('custom_channel_')
+  channel_name.start_with?('custom_channel_') && ENV_VAR_BY_HOST.key?(client) && ENV.key?(ENV_VAR_BY_HOST[client]) && deb_host?(client) ? 'Release' : 'repomd.xml'
 end
 
 # This method checks if the channel with the given label has been fully synced
@@ -1069,8 +1131,8 @@ def channel_packages_are_downloaded?(channel_name, host = 'server')
     log "DEBUG: Found 'Sync of channel completed.' for #{channel_name} at line #{i + 1}."
     # Only custom channels are checked: that is the case that failed (metadata generated after the sync,
     # clients got a 403/404 on repomd.xml); vendor channels are not verified to always have repodata.
-    if channel_name.include?('custom_channel') && !repomd_present?(channel_name, host)
-      log "DEBUG: #{channel_name} is synced but its repomd.xml is missing on #{host}."
+    if channel_name.include?('custom_channel') && !channel_metadata_present?(channel_name, host)
+      log "DEBUG: #{channel_name} is synced but its #{channel_metadata_file(channel_name)} is missing on #{host}."
       return false
     end
     log "SUCCESS: #{channel_name} is fully synchronized."
@@ -1205,6 +1267,18 @@ def api_client_for(host = 'server')
   $api_test_by_host[host] ||= new_api_client(host: host)
 end
 
+# Build a well-formed repository URL of an exact length by padding a query string onto it
+#
+# @param base_url [String] The URL to pad, without query string.
+# @param length [Integer] The exact length of the returned URL, longer than base_url plus '?p='.
+# @return [String] The padded URL.
+def padded_repo_url(base_url, length)
+  prefix = "#{base_url}?p="
+  raise ArgumentError, "Cannot build a #{length}-character URL from #{base_url}" if length <= prefix.length
+
+  prefix + ('a' * (length - prefix.length))
+end
+
 # Get a time in the future, adding the minutes passed as parameter
 #
 # @param minutes_to_add [Integer] The number of minutes to add to the current time.
@@ -1213,7 +1287,7 @@ end
 def get_future_time(minutes_to_add)
   raise TypeError, 'minutes_to_add should be an Integer' unless minutes_to_add.is_a?(Integer)
 
-  now = Time.new
+  now = Time.now
   future_time = now + (60 * minutes_to_add)
   future_time.strftime('%H:%M').to_s.strip
 end
@@ -1438,4 +1512,34 @@ end
 # @return [Boolean] true if any of the hosts has its environment variable set
 def any_host_configured?(host_keys)
   host_keys.any? { |host_key| ENV_VAR_BY_HOST.key?(host_key) && ENV.key?(ENV_VAR_BY_HOST[host_key]) }
+end
+
+# Refreshes the SCC data of the server with mgr-sync.
+def refresh_scc
+  refresh_timeout = 600
+  get_target('server').run('echo -e "admin\nadmin\n" | mgr-sync refresh', timeout: refresh_timeout)
+end
+
+# Checks with mgr-sync that the SLE15 product of the given service pack and its main channels are synced.
+def assert_sle15_product_added(sp_version)
+  output, _code = get_target('server').run('echo -e "admin\nadmin\n" | mgr-sync list channels', check_errors: false, buffer_size: 1_000_000)
+  log "Products list:\n#{output}"
+  match = "[I] SLE-Product-SLES15-#{sp_version}-Pool for x86_64 SUSE Linux Enterprise Server 15 #{sp_version} x86_64 [sle-product-sles15-#{sp_version.downcase}-pool-x86_64]"
+  raise ScriptError, "Not included:\n #{match}" unless output.include? match
+
+  match = "[I] SLE-Module-Basesystem15-#{sp_version}-Updates for x86_64 Basesystem Module 15 #{sp_version} x86_64 [sle-module-basesystem15-#{sp_version.downcase}-updates-x86_64]"
+  raise ScriptError, "Not included:\n #{match}" unless output.include? match
+
+  match = "[I] SLE-Module-Server-Applications15-#{sp_version}-Pool for x86_64 Server Applications Module 15 #{sp_version} x86_64 [sle-module-server-applications15-#{sp_version.downcase}-pool-x86_64]"
+  raise ScriptError, "Not included:\n #{match}" unless output.include? match
+end
+
+# Counts the rows of the hub reportdb system table that belong to a system managed by a peripheral.
+# The mgm_id of a peripheral is the id of its system record on the hub.
+def hub_reportdb_system_rows(minion_host, peripheral_host)
+  peripheral = systems_registered_as(peripheral_host, on: 'server').first
+  raise StandardError, "#{peripheral_host} is not registered on hub" if peripheral.nil?
+
+  # Integer() raises on an empty result, so a failed query is not read as zero rows
+  Integer(reportdb_value("SELECT count(*) FROM system WHERE mgm_id = #{peripheral['id']} AND profile_name = '#{get_system_name(minion_host)}';"))
 end

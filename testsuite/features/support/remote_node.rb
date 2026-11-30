@@ -14,8 +14,9 @@ class RemoteNode
   #
   # @param host [String] The hostname of the remote node.
   # @param port [Integer] The port to use for the SSH connection.
+  #   On cloud providers clients are real instances, not containers: they always listen on HOST_SSH_PORT.
   # @return [RemoteNode] The remote node.
-  def initialize(host, port: SSH_PORT_BY_HOST.fetch(host, HOST_SSH_PORT))
+  def initialize(host, port: $is_cloud_provider ? HOST_SSH_PORT : SSH_PORT_BY_HOST.fetch(host, HOST_SSH_PORT))
     @host = host
     @port = port
     puts "Initializing a remote node for '#{@host}'."
@@ -40,9 +41,8 @@ class RemoteNode
       @has_kubectl = ssh('which kubectl', host: @target).last.zero?
     end
 
+    clear_container_motd(uyuni_not_installed)
     if @host == 'server' && !@has_kubectl && !uyuni_not_installed
-      # Remove /etc/motd inside the container, or any output from run will contain the content of /etc/motd
-      run('rm -f /etc/motd && touch /etc/motd')
       out, code = run('sed -n \'s/^java.hostname *= *\(.\+\)$/\1/p\' /etc/rhn/rhn.conf')
     else
       out, _err, code = ssh('hostname -f', host: @target)
@@ -178,7 +178,7 @@ class RemoteNode
   # @return [Array<String, Integer>] The output, error, and exit code.
   def run_local(cmd, port: @port, separated_results: false, check_errors: true, timeout: DEFAULT_TIMEOUT, successcodes: [0], buffer_size: 65_536, verbose: false)
     out, err, code = ssh_command(cmd, @target, port: port, timeout: timeout, buffer_size: buffer_size)
-    out_nocolor = out.gsub(/\e\[([;\d]+)?m/, '')
+    out_nocolor = out.gsub(/\e\[([;\d]+)?m/, '') + err.gsub(/\e\[([;\d]+)?m/, '')
     raise ScriptError, "FAIL: #{cmd} returned status code = #{code}.\nOutput:\n#{out_nocolor}" if check_errors && !successcodes.include?(code)
 
     $stdout.puts "#{cmd} returned status code = #{code}.\nOutput:\n'#{out_nocolor}'" if verbose
@@ -379,6 +379,14 @@ class RemoteNode
     ssh_command('rm -f /etc/motd && touch /etc/motd', @target, port: HOST_SSH_PORT) if @port != HOST_SSH_PORT
   end
 
+  # Empties /etc/motd inside the server container, or any output from run will contain the content of /etc/motd.
+  # Do it on Kubernetes too: the banner also breaks git over SSH into the container (git_pillar).
+  def clear_container_motd(uyuni_not_installed)
+    return if @host != 'server' || uyuni_not_installed
+
+    run('rm -f /etc/motd && touch /etc/motd')
+  end
+
   # Obtain the Public IP for a node
   def client_public_ip
     if @os_family == 'macOS'
@@ -393,7 +401,7 @@ class RemoteNode
         return output.strip
       end
     else
-      %w[br0 eth0 eth1 eth1000 ens0 ens1 ens2 ens3 ens4 ens5 ens6 ens7].each do |dev|
+      %w[br0 eth0 eth1 eth1000 enp0s1 ens0 ens1 ens2 ens3 ens4 ens5 ens6 ens7].each do |dev|
         output, code = run_local("ip address show dev #{dev} | grep 'inet '", port: HOST_SSH_PORT, check_errors: false)
 
         next unless code.zero?
