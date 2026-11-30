@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 08:50+0100\n"
-"PO-Revision-Date: 2026-11-15 14:13+0000\n"
+"PO-Revision-Date: 2026-11-30 12:24+0000\n"
 "Last-Translator: David Medina <medipas@gmail.com>\n"
 "Language-Team: Catalan <https://l10n.opensuse.org/projects/uyuni/web-5-2/ca/>\n"
 "Language: ca\n"
@@ -822,32 +822,28 @@ msgstr "Fórmules"
 
 #: ../html/src/components/formulas/EditGroup.tsx:172
 msgid "Max number of items reached"
-msgstr ""
+msgstr "S'ha assolit el nombre màxim d'elements"
 
 #: ../html/src/components/formulas/EditGroup.tsx:261
 #: ../html/src/components/formulas/EditGroup.tsx:332
 #: ../html/src/components/formulas/EditGroup.tsx:508
 msgid "No items added yet. Use"
-msgstr ""
+msgstr "Encara no s'hi han afegit elements. Useu"
 
 #: ../html/src/components/formulas/EditGroup.tsx:261
 #: ../html/src/components/formulas/EditGroup.tsx:332
 #: ../html/src/components/formulas/EditGroup.tsx:508
-#, fuzzy
-#| msgid "Created on"
 msgid "to create one."
-msgstr "Creat el"
+msgstr "per crear-ne."
 
 #: ../html/src/components/formulas/EditGroup.tsx:356
 #: ../html/src/components/formulas/EditGroup.tsx:491
 msgid "Min number of items reached"
-msgstr ""
+msgstr "S'ha assolit el nombre mínim d'elements"
 
 #: ../html/src/components/formulas/EditGroup.tsx:411
-#, fuzzy
-#| msgid "This field is used as a 'key' identifier in the resulting pillar data."
 msgid "This field is used as a 'key' identifier in the resulting pillar data. It must be unique across all items in this group and should not be changed once set."
-msgstr "Aquest camp s'utilitza com a identificador de «clau» en les dades de pilar resultants."
+msgstr "Aquest camp s'usa com a identificador «clau» en les dades de pilar resultants. Ha de ser únic per a tots els elements d'aquest grup i no s'hauria de modificar un cop establert."
 
 #: ../html/src/components/formulas/PasswordInput.tsx:70
 msgid "Generate new password"
