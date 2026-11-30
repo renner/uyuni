@@ -1,0 +1,63 @@
+<!--
+SPDX-FileCopyrightText: 2026 SUSE LLC
+
+SPDX-License-Identifier: GPL-2.0-only
+-->
+
+# uyuni-search
+
+First prototype of the replacement for `spacewalk-search` (service `rhn-search`), as described in
+[`../SPECIFICATION.md`](../SPECIFICATION.md). It implements Phase 1: the same XML-RPC contract and the same
+Lucene query behavior, so `java/core` needs no change.
+
+## Build and test
+
+```bash
+mvn -f search-server/uyuni-search verify          # unit tests, no database needed
+```
+
+The tests that run the indexing jobs against PostgreSQL are skipped unless `UYUNI_SEARCH_TEST_DB` is set to the
+JDBC URL of a database with the Uyuni schema (`make -C schema/spacewalk/postgres main`, then load `main.sql`;
+without the server's PostgreSQL extension, a composite type can stand in for `evr_t`). The user must be a
+superuser (default `spacewalk`/`spacewalk`, see `UYUNI_SEARCH_TEST_USER`, `UYUNI_SEARCH_TEST_PASSWORD`).
+The tests empty and refill the tables they use, never point them at a real installation.
+
+## Run
+
+```bash
+java -cp 'target/classes:target/dependency/*' org.uyuni.search.Main            # serve
+java -cp ... org.uyuni.search.Main cleanindex                                  # delete indexes, service stopped
+java -cp ... org.uyuni.search.Main index-once                                  # one pass of all jobs, service stopped
+```
+
+Configuration is the `rhn.conf` syntax of the old server with the same keys (`search.*`, `db_*`), read from
+`/usr/share/rhn/config-defaults/rhn_search.conf` and `/etc/rhn/rhn.conf`. Every key can also be set by an
+environment variable: the key in upper case, with every other character replaced by `_`
+(`search.rpc_port` -> `SEARCH_RPC_PORT`, `db_host` -> `DB_HOST`). `SEARCH_LOG_LEVEL` sets the log level.
+Logs go to stdout. `GET /healthz` reports document counts and the state of the indexing jobs.
+
+## Layout
+
+| Package | Content |
+|---|---|
+| `rpc` | Thin transport: XML-RPC codec, HTTP server, mapping of the three methods to `SearchApi` |
+| `SearchApi` | Typed operations, free of XML-RPC. Phase 2 adds a JSON transport on top of it |
+| `query` | Query parser (n-gram phrases, number and date ranges), scoring thresholds, matching field |
+| `index` | The seven index definitions (SQL, document layout, analysis), the on-disk index |
+| `indexing` | One indexing run, scheduler (periodic and on demand) |
+| `db` | JDBC pool, checkpoints (`rhnIndexerWork`), visibility filter, the `db.search` queries |
+
+## Differences to the old server
+
+- Lucene 9.12 instead of 2.4.1. `ClassicSimilarity` (the TF-IDF of Lucene 2) is used so that the score
+  thresholds stay meaningful, and scores are normalized to a top score of 1 like the old `Hits`.
+  Thresholds still have to be tuned with the golden tests (spec section 10).
+- Fixed defects: D1 (errata notes and product), D2/D3 (changed and deleted packages and errata), D4 (no
+  duplicates, runs of one index never overlap), D5 (database clock), D6, D7, D8, D9 (epoch), D10 (one visibility
+  query per request with an array parameter), D11 (dead code). `search.max_hits_returned` caps the list exactly.
+- The first start deletes index directories of the old Lucene 2 format (and of any other format) and rebuilds.
+- Null and empty values are not indexed. The old server indexed the text `null`.
+- The id of `serverCustomInfo` documents is `<serverId>-<keyId>`. The old plain concatenation could collide.
+- `cpuBogoMIPs` is indexed as its plain integer value, not as an encoded one.
+- `StandardAnalyzer` has no English stop words any more (errata text fields).
+- At most 100000 hits are fetched per query.

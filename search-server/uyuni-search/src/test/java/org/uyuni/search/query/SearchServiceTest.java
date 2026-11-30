@@ -1,0 +1,223 @@
+/*
+ * SPDX-FileCopyrightText: 2026 SUSE LLC
+ *
+ * SPDX-License-Identifier: GPL-2.0-only
+ */
+package org.uyuni.search.query;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Instant;
+import java.util.List;
+import java.util.Map;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.uyuni.search.Hit;
+import org.uyuni.search.SearchException;
+import org.uyuni.search.SearchException.Kind;
+import org.uyuni.search.config.Settings;
+import org.uyuni.search.db.Row;
+
+class SearchServiceTest {
+
+    @TempDir
+    Path dir;
+
+    private SearchFixture fixture;
+
+    @BeforeEach
+    void setUp() throws IOException {
+        fixture = new SearchFixture(dir);
+        fixture.addPackage(1, "kernel-default", "5.14", "1.1", "x86_64", "The Linux kernel");
+        fixture.addPackage(2, "kernel-source", "5.14", "1.1", "noarch", "Kernel sources");
+        fixture.addPackage(3, "vim", "9.0", "2", "x86_64", "Vi improved");
+        fixture.addErrata(10, "RHSA-2020:1234", "Important: kernel security update", "Fixes a flaw in the kernel",
+                "Reboot needed");
+        fixture.addErrata(11, "SUSE-2021-4321", "Moderate: vim update", "Fixes a crash in vim", "Restart editors");
+        fixture.addServer(100, "Web-Server-01", "web-01.example.com", "10.0.1.5", 2048,
+                Instant.parse("2021-06-01T10:15:30Z"), "uuid-web");
+        fixture.addServer(101, "db-server", "db.example.com", "192.168.0.7", 16384,
+                Instant.parse("2019-01-01T00:00:00Z"), "uuid-db");
+    }
+
+    @AfterEach
+    void tearDown() throws IOException {
+        fixture.close();
+    }
+
+    private List<String> ids(String index, String query, boolean fine) throws SearchException {
+        return fixture.service.search(index, query, fine).stream().map(Hit::getId).toList();
+    }
+
+    @Test
+    void packagesOfAnArchitectureAreFoundByName() throws SearchException {
+        String query = "(name:(kernel)^2 summary:(kernel) filename:(kernel)) AND (arch:x86_64 arch:noarch )";
+        assertEquals(List.of("1", "2"), ids("package", query, true).stream().sorted().toList());
+        // forgiving mode also returns weak matches on single characters, but ranks the real ones first
+        List<String> forgiving = ids("package", query, false);
+        assertEquals(List.of("1", "2"), forgiving.subList(0, 2).stream().sorted().toList());
+    }
+
+    @Test
+    void anyFragmentOfAWordMatchesWhenFineGrained() throws SearchException {
+        assertEquals(List.of("1", "2"), ids("package", "name:(erne)", true).stream().sorted().toList());
+    }
+
+    @Test
+    void theBestMatchComesFirst() throws SearchException {
+        List<Hit> hits = fixture.service.search("package", "name:(vim)", false);
+        assertEquals("3", hits.get(0).getId());
+        assertEquals(0, hits.get(0).getRank());
+        assertEquals("vim", hits.get(0).getName());
+        assertEquals("name", hits.get(0).getMatchingField());
+        assertEquals("vim", hits.get(0).getMatchingFieldValue());
+        for (int i = 1; i < hits.size(); i++) {
+            assertTrue(hits.get(i - 1).getScore() >= hits.get(i).getScore());
+        }
+    }
+
+    @Test
+    void keywordFieldsAreCaseSensitiveAndExact() throws SearchException {
+        assertEquals(List.of("3"), ids("package", "version:9.0", true));
+        assertTrue(ids("package", "arch:X86_64", true).isEmpty());
+    }
+
+    @Test
+    void prefixQueriesWork() throws SearchException {
+        assertEquals(List.of("1"), ids("package", "filename:(kernel-default*)", true));
+    }
+
+    @Test
+    void errataAreFoundByAdvisory() throws SearchException {
+        List<String> ids = ids("errata", "(name:(RHSA-2020\\:1234))", true);
+        assertEquals("10", ids.get(0));
+        assertFalse(ids.contains("11"));
+    }
+
+    @Test
+    void errataAreFoundByNotesAndProduct() throws SearchException {
+        // D1: the old server never indexed these fields
+        assertEquals(List.of("10"), ids("errata", "(notes:(reboot))", true));
+        assertEquals(2, ids("errata", "(product:(suse))", true).size());
+    }
+
+    @Test
+    void errataTextIsTokenizedWithoutNgrams() throws SearchException {
+        assertEquals(List.of("10"), ids("errata", "(description:(kernel))", true));
+        assertTrue(ids("errata", "(description:(erne))", true).isEmpty());
+    }
+
+    @Test
+    void systemsAreFoundByHostnameFragmentsAndIpPrefix() throws SearchException {
+        assertEquals(List.of("100"), ids("server", "hostname:(web*)", true));
+        assertEquals(List.of("100"), ids("server", "ipaddr:(10.0.*)", true));
+        assertEquals("100", fixture.service.search("server", "name:(web)", true).get(0).getId());
+    }
+
+    @Test
+    void systemHitsCarryTheUuid() throws SearchException {
+        assertEquals("uuid-db", fixture.service.search("server", "name:(db-server)", true).get(0).getUuid());
+    }
+
+    @Test
+    void numberRanges() throws SearchException {
+        assertEquals(List.of("100"), ids("server", "ram:{0 TO 4096}", true));
+        assertEquals(List.of("101"), ids("server", "ram:{4096 TO 9223372036854775807}", true));
+        assertEquals(2, ids("server", "cpuMHz:{2000 TO 9223372036854775807}", true).size());
+        assertEquals(2, ids("server", "cpuNumberOfCpus:{0 TO 8}", true).size());
+    }
+
+    @Test
+    void matchingFieldValueOfANumberIsDecoded() throws SearchException {
+        Hit hit = fixture.service.search("server", "ram:{0 TO 4096}", true).get(0);
+        assertEquals("ram", hit.getMatchingField());
+        assertEquals("2048", hit.getMatchingFieldValue());
+    }
+
+    @Test
+    void dateRanges() throws SearchException {
+        assertEquals(List.of("101"), ids("server", "checkin:[\"197001010000\" TO \"202001010000\"]", true));
+        assertEquals(List.of("100"), ids("server", "registered:{\"202101010000\" TO \"202201010000\"}", true));
+    }
+
+    @Test
+    void anUnparsableQueryIsAQueryError() {
+        SearchException e = assertThrows(SearchException.class, () -> fixture.service.search("package",
+                "name:(unclosed", false));
+        assertEquals(Kind.QUERY, e.getKind());
+    }
+
+    @Test
+    void anUnknownIndexIsAnIndexError() {
+        SearchException e = assertThrows(SearchException.class, () -> fixture.service.search("nope", "a", false));
+        assertEquals(Kind.INDEX, e.getKind());
+    }
+
+    @Test
+    void anEmptyIndexHasNoHits() throws SearchException {
+        assertTrue(fixture.service.search("hwdevice", "description:(anything)", false).isEmpty());
+        assertTrue(fixture.service.search("xccdfIdent", "identifier:(CVE-2020-1234)", false).isEmpty());
+    }
+
+    @Test
+    void hardwareDevicesCarryTheServerId() throws IOException, SearchException {
+        fixture.add("hwdevice", Row.of("id", 5, "serverId", 100, "classInfo", "NETWORK", "bus", "PCI",
+                "detached", 0, "device", "eth0", "driver", "e1000", "description", "Intel Ethernet Controller",
+                "vendorId", "8086", "pciType", 1));
+        List<Hit> hits = fixture.service.search("hwdevice", "description:(ethernet)", false);
+        assertEquals(1, hits.size());
+        assertEquals("5", hits.get(0).getId());
+        assertEquals("Intel Ethernet Controller", hits.get(0).getName());
+        assertEquals("100", hits.get(0).getExtras().get("serverId"));
+    }
+
+    @Test
+    void snapshotTagsAndCustomInfoAndIdentifiers() throws IOException, SearchException {
+        fixture.add("snapshotTag", Row.of("id", 7, "snapshotId", 3, "tagNameId", 9, "serverId", 100, "orgId", 1,
+                "name", "before-upgrade", "created", "2021-01-01 00-00-00", "modified", "2021-01-01 00-00-00"));
+        Hit tag = fixture.service.search("snapshotTag", "name:(upgrade)", false).get(0);
+        assertEquals("before-upgrade", tag.getName());
+        assertEquals("100", tag.getExtras().get("serverId"));
+        assertEquals("3", tag.getExtras().get("snapshotId"));
+
+        fixture.add("serverCustomInfo", Row.of("keyId", 4, "serverId", 100, "value", "rack 12", "label", "location",
+                "createdBy", 1, "created", "2021-01-01 00-00-00", "modified", "2021-01-01 00-00-00"));
+        Hit info = fixture.service.search("serverCustomInfo", "value:(rack)", false).get(0);
+        assertEquals("rack 12", info.getExtras().get("value"));
+        assertEquals("100", info.getExtras().get("serverId"));
+
+        fixture.add("xccdfIdent", Row.of("id", 1, "identifier", "CVE-2020-1234"));
+        assertEquals("CVE-2020-1234",
+                fixture.service.search("xccdfIdent", "identifier:(CVE-2020-1234 OR CVE-2021-4321)", false)
+                        .get(0).getName());
+    }
+
+    @Test
+    void anUpsertReplacesTheDocument() throws IOException, SearchException {
+        fixture.addPackage(3, "emacs", "28", "1", "x86_64", "Editor");
+        assertTrue(ids("package", "name:(vim)", true).isEmpty());
+        assertEquals(List.of("3"), ids("package", "name:(emacs)", true));
+    }
+
+    @Test
+    void maxHitsLimitsTheList() throws Exception {
+        fixture.close();
+        Path other = Files.createTempDirectory(dir, "limited");
+        try (SearchFixture limited = new SearchFixture(other,
+                new Settings(Map.of()).set("search.max_hits_returned", "1"))) {
+            limited.addPackage(1, "kernel-default", "5", "1", "x86_64", "kernel");
+            limited.addPackage(2, "kernel-source", "5", "1", "noarch", "kernel");
+            assertEquals(1, limited.service.search("package", "name:(kernel)", false).size());
+        }
+        fixture = new SearchFixture(Files.createTempDirectory(dir, "again"));
+    }
+}
