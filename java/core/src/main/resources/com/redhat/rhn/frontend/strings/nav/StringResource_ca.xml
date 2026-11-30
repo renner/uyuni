@@ -1316,8 +1316,8 @@
         <context-group name="ctx">
           <context context-type="sourcefile">/rhn/manager/systems/details/snapshots</context>
         </context-group>
-      <target state="new"/>
-  </trans-unit>
-      </body>
+        <target state="translated">Instantànies de Btrfs</target>
+      </trans-unit>
+    </body>
   </file>
 </xliff>

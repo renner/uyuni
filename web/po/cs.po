@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 15:51+0200\n"
+"POT-Creation-Date: 2026-11-30 08:50+0100\n"
 "PO-Revision-Date: 2024-08-22 17:47+0000\n"
 "Last-Translator: Aleš Kastner <alkas@volny.cz>\n"
 "Language-Team: Czech <https://l10n.opensuse.org/projects/uyuni/web/cs/>\n"
@@ -91,33 +91,33 @@ msgstr ""
 msgid "Formula saved. Applying the highstate is not needed for this formula."
 msgstr "Vzorec uložen. U tohoto vzorce není potřeba použít highstate."
 
-#: ../html/src/components/FormulaForm.tsx:167
+#: ../html/src/components/FormulaForm.tsx:169
 msgid "Please input required fields: {fields}"
 msgstr "Zadejte prosím povinná pole: {fields}"
 
-#: ../html/src/components/FormulaForm.tsx:170
+#: ../html/src/components/FormulaForm.tsx:172
 msgid "Invalid format of fields: {fields}"
 msgstr "Neplatný formát polí: {fields}"
 
-#: ../html/src/components/FormulaForm.tsx:215
+#: ../html/src/components/FormulaForm.tsx:217
 msgid "On this page you can configure Salt Formulas to automatically install and configure software."
 msgstr "Na této stránce můžete nakonfigurovat vzorce Salt pro automatickou instalaci a konfiguraci softwaru."
 
-#: ../html/src/components/FormulaForm.tsx:270
-msgid "Expand All Sections"
-msgstr "Rozbalit všechny sekce"
-
-#: ../html/src/components/FormulaForm.tsx:277
+#: ../html/src/components/FormulaForm.tsx:275
 msgid "Collapse All Sections"
 msgstr "Sbalit všechny sekce"
 
-#: ../html/src/components/FormulaForm.tsx:343
-msgid "Unnamed"
-msgstr "Bez názvu"
+#: ../html/src/components/FormulaForm.tsx:275
+msgid "Expand All Sections"
+msgstr "Rozbalit všechny sekce"
 
-#: ../html/src/components/FormulaForm.tsx:352
+#: ../html/src/components/FormulaForm.tsx:324
 msgid "Search by formula's group name"
 msgstr "Vyhledat podle názvu skupiny vzorců"
+
+#: ../html/src/components/FormulaForm.tsx:333
+msgid "Unnamed"
+msgstr "Bez názvu"
 
 #: ../html/src/components/action-schedule.test.tsx:71
 #: ../html/src/components/action-schedule.tsx:318
@@ -422,7 +422,7 @@ msgstr "Doba provedení"
 #: ../html/src/manager/images/image-view.tsx:742
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:65
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:47
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:200
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:214
 #: ../html/src/manager/salt/keys/key-management.tsx:213
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:71
 msgid "Actions"
@@ -437,7 +437,7 @@ msgstr "Akce"
 #: ../html/src/manager/images/image-view.tsx:748
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:70
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:52
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:205
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:219
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:386
 #: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:169
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:77
@@ -712,7 +712,7 @@ msgstr "Zrušit"
 #: ../html/src/manager/packages/list.tsx:125
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:250
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:253
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:222
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:236
 #: ../html/src/manager/salt/keys/key-management.tsx:54
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:126
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:128
@@ -857,6 +857,7 @@ msgid "required"
 msgstr "požadovaný"
 
 #: ../html/src/components/formik/field/MultiField.tsx:37
+#: ../html/src/components/formulas/EditGroup.tsx:356
 #: ../html/src/manager/minion/ansible/ansible-var-yaml-editor.tsx:178
 #, fuzzy
 #| msgid "Remove file"
@@ -883,8 +884,32 @@ msgstr "Na této stránce můžete vybrat vzorce Salt pro tuto skupinu/systém, 
 msgid "Formulas"
 msgstr "Vzorce"
 
-#: ../html/src/components/formulas/EditGroup.tsx:361
-msgid "This field is used as a 'key' identifier in the resulting pillar data."
+#: ../html/src/components/formulas/EditGroup.tsx:172
+msgid "Max number of items reached"
+msgstr ""
+
+#: ../html/src/components/formulas/EditGroup.tsx:261
+#: ../html/src/components/formulas/EditGroup.tsx:332
+#: ../html/src/components/formulas/EditGroup.tsx:508
+msgid "No items added yet. Use"
+msgstr ""
+
+#: ../html/src/components/formulas/EditGroup.tsx:261
+#: ../html/src/components/formulas/EditGroup.tsx:332
+#: ../html/src/components/formulas/EditGroup.tsx:508
+#, fuzzy
+msgid "to create one."
+msgstr "Vytvořeno"
+
+#: ../html/src/components/formulas/EditGroup.tsx:356
+#: ../html/src/components/formulas/EditGroup.tsx:491
+msgid "Min number of items reached"
+msgstr ""
+
+#: ../html/src/components/formulas/EditGroup.tsx:411
+#, fuzzy
+#| msgid "This field is used as a 'key' identifier in the resulting pillar data."
+msgid "This field is used as a 'key' identifier in the resulting pillar data. It must be unique across all items in this group and should not be changed once set."
 msgstr "Toto pole se používá jako identifikátor 'klíče' ve výsledných pilířových datech (v Salt)."
 
 #: ../html/src/components/formulas/PasswordInput.tsx:70
@@ -894,10 +919,6 @@ msgstr "Vygenerovat nové heslo"
 #: ../html/src/components/formulas/PasswordInput.tsx:77
 msgid "Show/hide password"
 msgstr "Zobrazit/skrýt heslo"
-
-#: ../html/src/components/formulas/SectionToggle.tsx:25
-msgid "Toggle section visibility"
-msgstr "Přepnout viditelnost sekce"
 
 #: ../html/src/components/hub/AddTokenButton.tsx:66
 #: ../html/src/components/hub/AddTokenButton.tsx:94
@@ -1212,7 +1233,7 @@ msgstr "nedefinováno"
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:61
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:242
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:245
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:213
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:227
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:119
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:121
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:85
@@ -2026,7 +2047,7 @@ msgstr "Sobota"
 #: ../html/src/components/picker/recurring-event-picker.tsx:329
 #: ../html/src/manager/maintenance/edit/schedule-edit.tsx:96
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:31
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:162
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:176
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:17
 msgid "Schedule Name"
 msgstr "Název plánu"
@@ -6206,7 +6227,7 @@ msgstr "Vymazat kalendář údržby"
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:45
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:103
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:85
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:236
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:250
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:107
 msgid "Are you sure you want to delete the selected item?"
 msgstr "Opravdu chcete vybranou položku odstranit?"
@@ -7464,7 +7485,7 @@ msgid "State:"
 msgstr "Stav:"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:164
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:149
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:163
 msgid "Active"
 msgstr "Aktivní"
 
@@ -7538,7 +7559,7 @@ msgid "false"
 msgstr ""
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:266
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:235
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:249
 #, fuzzy
 msgid "Delete Recurring Action Schedule"
 msgstr "Odstranit plán opakování stavu"
@@ -7569,7 +7590,7 @@ msgid "No description"
 msgstr "Popis"
 
 #: ../html/src/manager/recurring/recurring-actions-edit.tsx:81
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:84
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:104
 #, fuzzy
 msgid "Schedule successfully updated."
 msgstr "Naplánováno úspěšně"
@@ -7590,7 +7611,7 @@ msgid "Schedule Recurring Action"
 msgstr "Naplánovat opakující se Highstate"
 
 #: ../html/src/manager/recurring/recurring-actions-edit.tsx:301
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:193
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:207
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:35
 #, fuzzy
 msgid "Action Type"
@@ -7604,35 +7625,35 @@ msgstr ""
 msgid "SCAP Policies"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:105
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:125
 #, fuzzy
 #| msgid "Create Recurring"
 msgid "Create Recurring Action"
 msgstr "Vytvořit opakování"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:116
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:136
 #, fuzzy
 msgid " Recurring Actions "
 msgstr "Opakující se stavy"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:122
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:139
 msgid "The following recurring actions have been created."
 msgstr "Byly vytvořeny následující opakující se akce."
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:126
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:143
 msgid "To create new recurring actions head to the system, group or organization you want to create the action for."
 msgstr "Chcete-li vytvořit nové opakující se akce, přejděte do systému, skupiny nebo organizace, pro kterou chcete akci vytvořit."
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:169
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:183
 msgid "Frequency"
 msgstr "Frekvence"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:177
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:191
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:29
 msgid "Target Type"
 msgstr "Typ cíle"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:185
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:199
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:23
 #, fuzzy
 msgid "Target Name"
@@ -7648,11 +7669,11 @@ msgstr "Následovník"
 msgid "Group"
 msgstr "Skupina"
 
-#: ../html/src/manager/recurring/recurring-actions.tsx:135
+#: ../html/src/manager/recurring/recurring-actions.tsx:161
 msgid "Error when deleting the action. Check if Taskomatic is running"
 msgstr "Chyba při odstraňování akce. Zkontrolujte, zda běží Taskomatic"
 
-#: ../html/src/manager/recurring/recurring-actions.tsx:150
+#: ../html/src/manager/recurring/recurring-actions.tsx:176
 #, fuzzy
 msgid "The below times are displayed in the server time zone {timeZone}. The scheduled time will be the server time."
 msgstr "Níže uvedené časy jsou zobrazeny v časovém pásmu serveru {0}. Naplánovaný čas bude časem serveru."
@@ -8862,6 +8883,9 @@ msgstr "Zdroj nebyl nalezen."
 #: ../html/src/utils/network.ts:106
 msgid "HTTP Error code "
 msgstr "Kód chyby HTTP "
+
+#~ msgid "Toggle section visibility"
+#~ msgstr "Přepnout viditelnost sekce"
 
 #, fuzzy
 #~ msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."

@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 15:51+0200\n"
+"POT-Creation-Date: 2026-11-30 08:50+0100\n"
 "PO-Revision-Date: 2026-08-28 21:53+0000\n"
 "Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
 "Language-Team: Lao <https://l10n.opensuse.org/projects/uyuni/web-5-2/lo/>\n"
@@ -89,33 +89,33 @@ msgstr "ບໍ່ມີການສະແກນ"
 msgid "Formula saved. Applying the highstate is not needed for this formula."
 msgstr "ບັນທຶກຟໍມູລາແລ້ວ. ບໍ່ຈຳເປັນຕ້ອງໃຊ້ highstate ສຳລັບຟໍມູລານີ້."
 
-#: ../html/src/components/FormulaForm.tsx:167
+#: ../html/src/components/FormulaForm.tsx:169
 msgid "Please input required fields: {fields}"
 msgstr "ກະລຸນາປ້ອນຂໍ້ມູນໃນຫ້ອງທີ່ບັງຄັບ: {fields}"
 
-#: ../html/src/components/FormulaForm.tsx:170
+#: ../html/src/components/FormulaForm.tsx:172
 msgid "Invalid format of fields: {fields}"
 msgstr "ຮູບແບບຂອງຂໍ້ມູນບໍ່ຖືກຕ້ອງ: {fields}"
 
-#: ../html/src/components/FormulaForm.tsx:215
+#: ../html/src/components/FormulaForm.tsx:217
 msgid "On this page you can configure Salt Formulas to automatically install and configure software."
 msgstr "ໃນໜ້ານີ້ ທ່ານສາມາດກຳນົດຄ່າ Salt Formulas ເພື່ອຕິດຕັ້ງ ແລະ ຕັ້ງຄ່າຊອບແວໂດຍອັດຕະໂນມັດ."
 
-#: ../html/src/components/FormulaForm.tsx:270
-msgid "Expand All Sections"
-msgstr "ຂະຫຍາຍທຸກພາກສ່ວນ"
-
-#: ../html/src/components/FormulaForm.tsx:277
+#: ../html/src/components/FormulaForm.tsx:275
 msgid "Collapse All Sections"
 msgstr "ຫຍໍ້ທຸກພາກສ່ວນ"
 
-#: ../html/src/components/FormulaForm.tsx:343
-msgid "Unnamed"
-msgstr "ບໍ່ມີຊື່"
+#: ../html/src/components/FormulaForm.tsx:275
+msgid "Expand All Sections"
+msgstr "ຂະຫຍາຍທຸກພາກສ່ວນ"
 
-#: ../html/src/components/FormulaForm.tsx:352
+#: ../html/src/components/FormulaForm.tsx:324
 msgid "Search by formula's group name"
 msgstr "ຄົ້ນຫາດ້ວຍຊື່ກຸ່ມຂອງຟໍມູລາ"
+
+#: ../html/src/components/FormulaForm.tsx:333
+msgid "Unnamed"
+msgstr "ບໍ່ມີຊື່"
 
 #: ../html/src/components/action-schedule.test.tsx:71
 #: ../html/src/components/action-schedule.tsx:318
@@ -391,7 +391,7 @@ msgstr "ເວລາການຢັ້ງຢືນ"
 #: ../html/src/manager/images/image-view.tsx:742
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:65
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:47
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:200
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:214
 #: ../html/src/manager/salt/keys/key-management.tsx:213
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:71
 msgid "Actions"
@@ -406,7 +406,7 @@ msgstr "ການດຳເນີນການ"
 #: ../html/src/manager/images/image-view.tsx:748
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:70
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:52
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:205
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:219
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:386
 #: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:169
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:77
@@ -661,7 +661,7 @@ msgstr "ຍົກເລີກ"
 #: ../html/src/manager/packages/list.tsx:125
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:250
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:253
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:222
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:236
 #: ../html/src/manager/salt/keys/key-management.tsx:54
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:126
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:128
@@ -798,6 +798,7 @@ msgid "required"
 msgstr "ຈຳເປັນ"
 
 #: ../html/src/components/formik/field/MultiField.tsx:37
+#: ../html/src/components/formulas/EditGroup.tsx:356
 #: ../html/src/manager/minion/ansible/ansible-var-yaml-editor.tsx:178
 msgid "Remove item"
 msgstr "ລຶບລາຍການ"
@@ -821,8 +822,33 @@ msgstr "ໃນໜ້ານີ້ ທ່ານສາມາດເລືອກ Salt
 msgid "Formulas"
 msgstr "ຟໍມູລາ (Formulas)"
 
-#: ../html/src/components/formulas/EditGroup.tsx:361
-msgid "This field is used as a 'key' identifier in the resulting pillar data."
+#: ../html/src/components/formulas/EditGroup.tsx:172
+msgid "Max number of items reached"
+msgstr ""
+
+#: ../html/src/components/formulas/EditGroup.tsx:261
+#: ../html/src/components/formulas/EditGroup.tsx:332
+#: ../html/src/components/formulas/EditGroup.tsx:508
+msgid "No items added yet. Use"
+msgstr ""
+
+#: ../html/src/components/formulas/EditGroup.tsx:261
+#: ../html/src/components/formulas/EditGroup.tsx:332
+#: ../html/src/components/formulas/EditGroup.tsx:508
+#, fuzzy
+#| msgid "Created on"
+msgid "to create one."
+msgstr "ສ້າງເມື່ອ"
+
+#: ../html/src/components/formulas/EditGroup.tsx:356
+#: ../html/src/components/formulas/EditGroup.tsx:491
+msgid "Min number of items reached"
+msgstr ""
+
+#: ../html/src/components/formulas/EditGroup.tsx:411
+#, fuzzy
+#| msgid "This field is used as a 'key' identifier in the resulting pillar data."
+msgid "This field is used as a 'key' identifier in the resulting pillar data. It must be unique across all items in this group and should not be changed once set."
 msgstr "ຫ້ອງນີ້ຖືກໃຊ້ເປັນຕົວລະບຸ 'key' ໃນຂໍ້ມູນ pillar ທີ່ໄດ້ຮັບ."
 
 #: ../html/src/components/formulas/PasswordInput.tsx:70
@@ -832,10 +858,6 @@ msgstr "ສ້າງລະຫັດຜ່ານໃໝ່"
 #: ../html/src/components/formulas/PasswordInput.tsx:77
 msgid "Show/hide password"
 msgstr "ສະແດງ/ເຊື່ອງ ລະຫັດຜ່ານ"
-
-#: ../html/src/components/formulas/SectionToggle.tsx:25
-msgid "Toggle section visibility"
-msgstr "ສະຫຼັບການເບິ່ງເຫັນພາກສ່ວນ"
 
 #: ../html/src/components/hub/AddTokenButton.tsx:66
 #: ../html/src/components/hub/AddTokenButton.tsx:94
@@ -1101,7 +1123,7 @@ msgstr "ບໍ່ໄດ້ກຳນົດ"
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:61
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:242
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:245
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:213
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:227
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:119
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:121
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:85
@@ -1818,7 +1840,7 @@ msgstr "ວັນເສົາ"
 #: ../html/src/components/picker/recurring-event-picker.tsx:329
 #: ../html/src/manager/maintenance/edit/schedule-edit.tsx:96
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:31
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:162
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:176
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:17
 msgid "Schedule Name"
 msgstr "ຊື່ຕາຕະລາງ"
@@ -5750,7 +5772,7 @@ msgstr "ລຶບປະຕິທິນການບຳລຸງຮັກສາ"
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:45
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:103
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:85
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:236
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:250
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:107
 msgid "Are you sure you want to delete the selected item?"
 msgstr "ເຈົ້າມີຄວາມໝັ້ນໃຈບໍ່ວ່າຕ້ອງການລຶບລາຍການທີ່ເລືອກ?"
@@ -6919,7 +6941,7 @@ msgid "State:"
 msgstr "ສະຖານະ (State):"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:164
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:149
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:163
 msgid "Active"
 msgstr "ໃຊ້ງານຢູ່"
 
@@ -6983,7 +7005,7 @@ msgid "false"
 msgstr "ເທັດ"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:266
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:235
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:249
 msgid "Delete Recurring Action Schedule"
 msgstr "ລຶບຕາຕະລາງການດຳເນີນການແບບຊ້ຳຄືນ"
 
@@ -7008,7 +7030,7 @@ msgid "No description"
 msgstr "ບໍ່ມີຄຳອະທິບາຍ"
 
 #: ../html/src/manager/recurring/recurring-actions-edit.tsx:81
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:84
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:104
 msgid "Schedule successfully updated."
 msgstr "ອັບເດດຕາຕະລາງສຳເລັດແລ້ວ."
 
@@ -7025,7 +7047,7 @@ msgid "Schedule Recurring Action"
 msgstr "ຈັດຕາຕະລາງການດຳເນີນການແບບຊ້ຳຄືນ"
 
 #: ../html/src/manager/recurring/recurring-actions-edit.tsx:301
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:193
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:207
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:35
 msgid "Action Type"
 msgstr "ປະເພດການດຳເນີນການ"
@@ -7038,32 +7060,32 @@ msgstr "ຕັ້ງຄ່າສະຖານະທີ່ຈະປະຕິບັ
 msgid "SCAP Policies"
 msgstr "ນະໂຍບາຍ SCAP"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:105
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:125
 msgid "Create Recurring Action"
 msgstr "ສ້າງການດຳເນີນການແບບເກີດຊໍ້າ"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:116
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:136
 msgid " Recurring Actions "
 msgstr " ການດຳເນີນການແບບຊ້ຳຄືນ "
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:122
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:139
 msgid "The following recurring actions have been created."
 msgstr "ການດຳເນີນການແບບຊ້ຳຄືນຕໍ່ໄປນີ້ຖືກສ້າງຂຶ້ນແລ້ວ."
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:126
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:143
 msgid "To create new recurring actions head to the system, group or organization you want to create the action for."
 msgstr "ເພື່ອສ້າງການດຳເນີນການແບບຊ້ຳຄືນໃໝ່ ໃຫ້ໄປທີ່ລະບົບ, ກຸ່ມ ຫຼື ອົງກອນ ທີ່ທ່ານຕ້ອງການສ້າງການດຳເນີນການໃຫ້."
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:169
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:183
 msgid "Frequency"
 msgstr "ຄວາມຖີ່"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:177
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:191
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:29
 msgid "Target Type"
 msgstr "ປະເພດເປົ້າໝາຍ"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:185
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:199
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:23
 msgid "Target Name"
 msgstr "ຊື່ເປົ້າໝາຍ"
@@ -7078,11 +7100,11 @@ msgstr "ມິນນຽນ (Minion)"
 msgid "Group"
 msgstr "ກຸ່ມ"
 
-#: ../html/src/manager/recurring/recurring-actions.tsx:135
+#: ../html/src/manager/recurring/recurring-actions.tsx:161
 msgid "Error when deleting the action. Check if Taskomatic is running"
 msgstr "ເກີດຂໍ້ຜິດພາດໃນການລຶບການດຳເນີນການ. ກວດສອບວ່າ Taskomatic ກຳລັງຣັນຢູ່ບໍ່."
 
-#: ../html/src/manager/recurring/recurring-actions.tsx:150
+#: ../html/src/manager/recurring/recurring-actions.tsx:176
 msgid "The below times are displayed in the server time zone {timeZone}. The scheduled time will be the server time."
 msgstr "ເວລາລຸ່ມນີ້ຖືກສະແດງໃນເຂດເວລາຂອງເຊີເວີ {timeZone}. ເວລາທີ່ຈັດຕາຕະລາງຈະເປັນເວລາຂອງເຊີເວີ."
 
@@ -8226,6 +8248,9 @@ msgstr "ບໍ່ພົບຊັບພະຍາກອນ."
 #: ../html/src/utils/network.ts:106
 msgid "HTTP Error code "
 msgstr ""
+
+#~ msgid "Toggle section visibility"
+#~ msgstr "ສະຫຼັບການເບິ່ງເຫັນພາກສ່ວນ"
 
 #~ msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
 #~ msgstr "ເພີ່ມການດຳເນີນການເຂົ້າໃນລະບົບຕ່ອງໂສ້ການດຳເນີນການ <link>\"{name}\"</link> ສຳເລັດແລ້ວ."

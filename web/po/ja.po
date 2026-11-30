@@ -12,8 +12,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 15:51+0200\n"
-"PO-Revision-Date: 2026-08-20 03:13+0000\n"
+"POT-Creation-Date: 2026-11-30 08:50+0100\n"
+"PO-Revision-Date: 2026-11-18 09:14+0000\n"
 "Last-Translator: Carina Hagl <vistatec_pm@sunflare.co.jp>\n"
 "Language-Team: Japanese <https://l10n.opensuse.org/projects/uyuni/web-5-2/ja/>\n"
 "Language: ja\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: ../html/javascript/spacewalk-essentials.js:425
 msgid "remaining"
@@ -89,38 +89,38 @@ msgstr "スキャンなし"
 msgid "Formula saved. Applying the highstate is not needed for this formula."
 msgstr "formula を保存しました。この formula に対する highstate の適用は不要です。"
 
-#: ../html/src/components/FormulaForm.tsx:167
+#: ../html/src/components/FormulaForm.tsx:169
 msgid "Please input required fields: {fields}"
 msgstr "必須の項目に入力を行なってください: {fields}"
 
-#: ../html/src/components/FormulaForm.tsx:170
+#: ../html/src/components/FormulaForm.tsx:172
 msgid "Invalid format of fields: {fields}"
 msgstr "項目の書式が正しくありません: {fields}"
 
-#: ../html/src/components/FormulaForm.tsx:215
+#: ../html/src/components/FormulaForm.tsx:217
 msgid "On this page you can configure Salt Formulas to automatically install and configure software."
 msgstr "このページでは Salt Formula を設定して、ソフトウェアの自動インストールと設定を行なうことができます。"
 
-#: ../html/src/components/FormulaForm.tsx:270
-msgid "Expand All Sections"
-msgstr "すべてのセクションを展開"
-
-#: ../html/src/components/FormulaForm.tsx:277
+#: ../html/src/components/FormulaForm.tsx:275
 msgid "Collapse All Sections"
 msgstr "すべてのセクションを折りたたむ"
 
-#: ../html/src/components/FormulaForm.tsx:343
-msgid "Unnamed"
-msgstr "名前なし"
+#: ../html/src/components/FormulaForm.tsx:275
+msgid "Expand All Sections"
+msgstr "すべてのセクションを展開"
 
-#: ../html/src/components/FormulaForm.tsx:352
+#: ../html/src/components/FormulaForm.tsx:324
 msgid "Search by formula's group name"
 msgstr "数式のグループ名で検索"
+
+#: ../html/src/components/FormulaForm.tsx:333
+msgid "Unnamed"
+msgstr "名前なし"
 
 #: ../html/src/components/action-schedule.test.tsx:71
 #: ../html/src/components/action-schedule.tsx:318
 msgid "Comment / Reason:"
-msgstr ""
+msgstr "コメント/理由:"
 
 #: ../html/src/components/action-schedule.tsx:51
 msgid "new action chain"
@@ -147,10 +147,8 @@ msgid "Add to:"
 msgstr "以下に追加:"
 
 #: ../html/src/components/action-schedule.tsx:326
-#, fuzzy
-#| msgid "e.g. 12345"
 msgid "e.g. Ticket #12345"
-msgstr "例: 12345"
+msgstr "例: チケット#12345"
 
 #: ../html/src/components/action-schedule.tsx:338
 msgid "Loading the scheduler..."
@@ -391,7 +389,7 @@ msgstr "認証時間"
 #: ../html/src/manager/images/image-view.tsx:742
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:65
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:47
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:200
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:214
 #: ../html/src/manager/salt/keys/key-management.tsx:213
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:71
 msgid "Actions"
@@ -406,7 +404,7 @@ msgstr "アクション"
 #: ../html/src/manager/images/image-view.tsx:748
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:70
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:52
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:205
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:219
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:386
 #: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:169
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:77
@@ -661,7 +659,7 @@ msgstr "取り消し"
 #: ../html/src/manager/packages/list.tsx:125
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:250
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:253
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:222
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:236
 #: ../html/src/manager/salt/keys/key-management.tsx:54
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:126
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:128
@@ -798,6 +796,7 @@ msgid "required"
 msgstr "必要"
 
 #: ../html/src/components/formik/field/MultiField.tsx:37
+#: ../html/src/components/formulas/EditGroup.tsx:356
 #: ../html/src/manager/minion/ansible/ansible-var-yaml-editor.tsx:178
 msgid "Remove item"
 msgstr "項目の削除"
@@ -821,8 +820,33 @@ msgstr "このページでは、このグループやシステムに対する Sa
 msgid "Formulas"
 msgstr "Formula"
 
-#: ../html/src/components/formulas/EditGroup.tsx:361
-msgid "This field is used as a 'key' identifier in the resulting pillar data."
+#: ../html/src/components/formulas/EditGroup.tsx:172
+msgid "Max number of items reached"
+msgstr ""
+
+#: ../html/src/components/formulas/EditGroup.tsx:261
+#: ../html/src/components/formulas/EditGroup.tsx:332
+#: ../html/src/components/formulas/EditGroup.tsx:508
+msgid "No items added yet. Use"
+msgstr ""
+
+#: ../html/src/components/formulas/EditGroup.tsx:261
+#: ../html/src/components/formulas/EditGroup.tsx:332
+#: ../html/src/components/formulas/EditGroup.tsx:508
+#, fuzzy
+#| msgid "Created on"
+msgid "to create one."
+msgstr "作成日"
+
+#: ../html/src/components/formulas/EditGroup.tsx:356
+#: ../html/src/components/formulas/EditGroup.tsx:491
+msgid "Min number of items reached"
+msgstr ""
+
+#: ../html/src/components/formulas/EditGroup.tsx:411
+#, fuzzy
+#| msgid "This field is used as a 'key' identifier in the resulting pillar data."
+msgid "This field is used as a 'key' identifier in the resulting pillar data. It must be unique across all items in this group and should not be changed once set."
 msgstr "この項目は、生成される pillar データの 'key' 識別子として使用されます。"
 
 #: ../html/src/components/formulas/PasswordInput.tsx:70
@@ -832,10 +856,6 @@ msgstr "新しいパスワードの生成"
 #: ../html/src/components/formulas/PasswordInput.tsx:77
 msgid "Show/hide password"
 msgstr "パスワードの表示／非表示"
-
-#: ../html/src/components/formulas/SectionToggle.tsx:25
-msgid "Toggle section visibility"
-msgstr "セクション表示の切り替え"
 
 #: ../html/src/components/hub/AddTokenButton.tsx:66
 #: ../html/src/components/hub/AddTokenButton.tsx:94
@@ -1101,7 +1121,7 @@ msgstr "定義されていません"
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:61
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:242
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:245
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:213
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:227
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:119
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:121
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:85
@@ -1818,7 +1838,7 @@ msgstr "土曜"
 #: ../html/src/components/picker/recurring-event-picker.tsx:329
 #: ../html/src/manager/maintenance/edit/schedule-edit.tsx:96
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:31
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:162
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:176
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:17
 msgid "Schedule Name"
 msgstr "スケジュール名"
@@ -2117,10 +2137,8 @@ msgstr "並べ替え"
 
 #: ../html/src/components/states-picker.tsx:468
 #: ../html/src/manager/recurring/recurring-actions-edit.tsx:265
-#, fuzzy
-#| msgid "Registration date:"
 msgid "Use transactional update"
-msgstr "登録日:"
+msgstr "トランザクション更新を使用する"
 
 #: ../html/src/components/states-picker.tsx:485
 msgid "Search in states"
@@ -2319,10 +2337,8 @@ msgid "Item id"
 msgstr "項目ID"
 
 #: ../html/src/components/table/search.example.tsx:50
-#, fuzzy
-#| msgid "System name"
 msgid "Item name"
-msgstr "システム名"
+msgstr "項目名"
 
 #: ../html/src/components/target-systems.tsx:26
 msgid "Target Systems"
@@ -2774,10 +2790,8 @@ msgid "No hub is currently configured for this server. "
 msgstr "このサーバには現在ハブが設定されていません。 "
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:89
-#, fuzzy
-#| msgid "This server is currently registered as peripheral of hub {fqdn}. "
 msgid "This server is currently registered as peripheral of hub {fqdn}. "
-msgstr "このサーバは現在、ハブ {fqdn} の周辺機器として登録されています。 "
+msgstr "このサーバは現在、ハブ{fqdn}の周辺機器として登録されています。 "
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:108
 msgid "Successfully scheduled a channels synchronization."
@@ -2800,10 +2814,8 @@ msgid "{fqdn} - Peripheral Details"
 msgstr "{fqdn} - 周辺機器の詳細"
 
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:51
-#, fuzzy
-#| msgid "The server {fqdn} is currently registered as peripheral of this hub. "
 msgid "The server {fqdn} is currently registered as peripheral of this hub. "
-msgstr "サーバ {fqdn} は現在、このハブの周辺機器として登録されています。 "
+msgstr "サーバ{fqdn}は現在、このハブの周辺機器として登録されています。 "
 
 #: ../html/src/manager/admin/hub/peripherals.tsx:24
 msgid "Peripherals Configuration"
@@ -3454,7 +3466,7 @@ msgstr "不明パッチステータス"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:241
 msgid "OVAL audit not supported for this system's OS"
-msgstr ""
+msgstr "このシステムのOSでは、OVAL監査はサポートされていません"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:243
 msgid "OVAL data out of sync. Potential missed vulnerabilities"
@@ -4157,10 +4169,8 @@ msgid "Create a new filter"
 msgstr "新しいフィルタの作成"
 
 #: ../html/src/manager/content-management/list-filters/filter-edit.tsx:185
-#, fuzzy
-#| msgid "This access token cannot be deleted. It is currently used by peripheral {fqdn}"
 msgid "This filter cannot be deleted because it is currently in use by one or more projects"
-msgstr "このアクセストークンは削除できません。現在、周辺機器 {fqdn} によって使用されています"
+msgstr "このフィルタは現在、1つ以上のプロジェクトで使用されているため、削除できません"
 
 #: ../html/src/manager/content-management/list-filters/filter-edit.tsx:192
 msgid "Filter deleted successfully"
@@ -4171,14 +4181,10 @@ msgid "Bear in mind that all the associated projects need to be rebuilt after a 
 msgstr "フィルタを更新した場合、その後に関連する全てのプロジェクトを再構築する必要があることに注意してください"
 
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:91
-#, fuzzy
-#| msgid "Use a manual filter"
 msgid "Manual Filter"
-msgstr "手動フィルタを使用する"
+msgstr "手動フィルタ"
 
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:96
-#, fuzzy
-#| msgid "Use a template"
 msgid "Use Template"
 msgstr "テンプレートを使用する"
 
@@ -4701,10 +4707,8 @@ msgid "Create New Filter"
 msgstr "新しいフィルタの作成"
 
 #: ../html/src/manager/content-management/shared/components/panels/filters-project/filters-project.tsx:32
-#, fuzzy
-#| msgid "Edit Filter {name}"
 msgid "Edit {name}"
-msgstr "フィルタ{name}の編集"
+msgstr "{name}の編集"
 
 #: ../html/src/manager/content-management/shared/components/panels/filters-project/filters-project.tsx:79
 msgid "Filters"
@@ -4884,14 +4888,10 @@ msgid "The page you requested, {currentUrl}, was not found."
 msgstr "リクエストされたページ{currentUrl}が見つかりませんでした。"
 
 #: ../html/src/manager/errors/not-found.tsx:10
-#, fuzzy
-#| msgid "If you typed this address into your browser, double-check the spelling and capitalization."
 msgid "If you typed this address into your browser, double-check the spelling and capitalization."
 msgstr "このアドレスをご使用のブラウザに入力したら、スペリングや大文字の使い方に誤りがないかを再度確認してください。"
 
 #: ../html/src/manager/errors/not-found.tsx:16
-#, fuzzy
-#| msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
 msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
 msgstr "リンクをたどっている場合、リンクが正しくないか、古くなっている可能性があります。戻るボタンをクリックしてください。 "
 
@@ -4900,8 +4900,6 @@ msgid "If you used a bookmark, the page may have moved to a different location s
 msgstr "ブックマークを使用している場合は、ブックマークの作成後に異なる場所に移動している場合もあります。 "
 
 #: ../html/src/manager/errors/not-found.tsx:30
-#, fuzzy
-#| msgid "If you feel you've reached this page in error, please contact us with details of how you received "
 msgid "If you feel you've reached this page in error, please contact us with details of how you received "
 msgstr "このページが間違って表示されたと判断する場合は、受け取った状況の詳細を弊社にご報告ください。 "
 
@@ -5539,20 +5537,16 @@ msgid "Images"
 msgstr "イメージ"
 
 #: ../html/src/manager/images/image-view.tsx:530
-#, fuzzy
-#| msgid "sync failed"
 msgid "Inspect failed"
-msgstr "同期が失敗しました"
+msgstr "検査に失敗しました"
 
 #: ../html/src/manager/images/image-view.tsx:539
 msgid "Building"
 msgstr "構築しています"
 
 #: ../html/src/manager/images/image-view.tsx:544
-#, fuzzy
-#| msgid " failed"
 msgid "Build failed"
-msgstr " 失敗"
+msgstr "構築に失敗しました"
 
 #: ../html/src/manager/images/image-view.tsx:547
 msgid "Unknown"
@@ -5720,7 +5714,7 @@ msgstr "メンテナンスカレンダーの削除"
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:45
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:103
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:85
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:236
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:250
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:107
 msgid "Are you sure you want to delete the selected item?"
 msgstr "選択した項目を削除してよろしいですか？"
@@ -6877,7 +6871,7 @@ msgid "State:"
 msgstr "状態:"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:164
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:149
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:163
 msgid "Active"
 msgstr "有効"
 
@@ -6941,7 +6935,7 @@ msgid "false"
 msgstr "false"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:266
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:235
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:249
 msgid "Delete Recurring Action Schedule"
 msgstr "定期的なアクションのスケジュールの削除"
 
@@ -6966,7 +6960,7 @@ msgid "No description"
 msgstr "説明なし"
 
 #: ../html/src/manager/recurring/recurring-actions-edit.tsx:81
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:84
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:104
 msgid "Schedule successfully updated."
 msgstr "スケジュールが正常に更新されました。"
 
@@ -6983,7 +6977,7 @@ msgid "Schedule Recurring Action"
 msgstr "定期的なアクションをスケジュールする"
 
 #: ../html/src/manager/recurring/recurring-actions-edit.tsx:301
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:193
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:207
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:35
 msgid "Action Type"
 msgstr "動作タイプ"
@@ -6996,32 +6990,32 @@ msgstr "実行する状態を設定する"
 msgid "SCAP Policies"
 msgstr "SCAPポリシー"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:105
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:125
 msgid "Create Recurring Action"
 msgstr "定期的なアクションの作成"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:116
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:136
 msgid " Recurring Actions "
 msgstr " 定期的なアクション "
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:122
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:139
 msgid "The following recurring actions have been created."
 msgstr "繰り返し動作が作成されました。"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:126
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:143
 msgid "To create new recurring actions head to the system, group or organization you want to create the action for."
 msgstr "新しい定期的なアクションを作成するには、アクションを作成するシステム、グループ、または組織に移動します。"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:169
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:183
 msgid "Frequency"
 msgstr "頻度"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:177
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:191
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:29
 msgid "Target Type"
 msgstr "ターゲットタイプ"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:185
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:199
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:23
 msgid "Target Name"
 msgstr "ターゲット名"
@@ -7036,11 +7030,11 @@ msgstr "minion"
 msgid "Group"
 msgstr "グループ"
 
-#: ../html/src/manager/recurring/recurring-actions.tsx:135
+#: ../html/src/manager/recurring/recurring-actions.tsx:161
 msgid "Error when deleting the action. Check if Taskomatic is running"
 msgstr "動作の削除時にエラーが発生しました。 Taskomatic が動作しているかご確認ください"
 
-#: ../html/src/manager/recurring/recurring-actions.tsx:150
+#: ../html/src/manager/recurring/recurring-actions.tsx:176
 msgid "The below times are displayed in the server time zone {timeZone}. The scheduled time will be the server time."
 msgstr "サーバのタイムゾーン{timeZone}には、以下の時間が表示されます。スケジュールされた時間はサーバ時間になります。"
 
@@ -7584,78 +7578,60 @@ msgstr "レポーティングデータベースパスワードの生成"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:57
 #: ../html/src/manager/systems/details/snapshots.tsx:60
-#, fuzzy
-#| msgid "Unable to perform action."
 msgid "Unable to load snapshot information."
-msgstr "動作を実行できません。"
+msgstr "スナップショット情報を読み込めません。"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:87
-#, fuzzy
-#| msgid "Remediation has been "
 msgid "The action has been "
-msgstr "修復されました "
+msgstr "動作が実行されました "
 
 #: ../html/src/manager/systems/details/snapshots.tsx:108
-#, fuzzy
-#| msgid "Refresh Data"
 msgid "Refresh Snapshots"
-msgstr "データの更新"
+msgstr "スナップショットの更新"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:112
 msgid "Btrfs Snapshots"
-msgstr ""
+msgstr "Btrfsスナップショット"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:125
-#, fuzzy
-#| msgid "No streams available"
 msgid "No snapshots available."
-msgstr "利用可能なストリームがありません"
+msgstr "利用可能なスナップショットがありません。"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:129
 msgid "#"
-msgstr ""
+msgstr "#"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:136
-#, fuzzy
-#| msgid "Inactive"
 msgid "active"
-msgstr "無効"
+msgstr "有効"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:141
 msgid "default"
-msgstr ""
+msgstr "デフォルト"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:150
 msgid "Pre #"
-msgstr ""
+msgstr "プレ#"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:154
-#, fuzzy
-#| msgid "Datetime"
 msgid "Date"
-msgstr "日時"
+msgstr "日付"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:158
-#, fuzzy
-#| msgid "Used by Schedule"
 msgid "Used Space"
-msgstr "スケジュールで使用済み"
+msgstr "使用済み容量"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:162
-#, fuzzy
-#| msgid "Clear Menu"
 msgid "Cleanup"
-msgstr "メニューの消去"
+msgstr "クリーンアップ"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:164
-#, fuzzy
-#| msgid "User"
 msgid "Userdata"
-msgstr "ユーザ"
+msgstr "ユーザデータ"
 
 #: ../html/src/manager/systems/details/snapshots.tsx:191
 msgid "Unable to schedule snapshot refresh."
-msgstr ""
+msgstr "スナップショットの更新をスケジュールできません。"
 
 #: ../html/src/manager/systems/list-filter.tsx:4
 msgid "Manager Server"
@@ -8180,6 +8156,9 @@ msgstr "リソースが見つかりませんでした。"
 #: ../html/src/utils/network.ts:106
 msgid "HTTP Error code "
 msgstr "HTTP エラーコード "
+
+#~ msgid "Toggle section visibility"
+#~ msgstr "セクション表示の切り替え"
 
 #~ msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
 #~ msgstr "動作を動作チェーン<link>\"{name}\"</link>に正常に追加しました 。"

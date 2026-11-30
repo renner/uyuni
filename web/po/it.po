@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 15:51+0200\n"
+"POT-Creation-Date: 2026-11-30 08:50+0100\n"
 "PO-Revision-Date: 2026-05-12 13:04+0000\n"
 "Last-Translator: Lorenzo Proietti <lorenzoproietti110706@gmail.com>\n"
 "Language-Team: Italian <https://l10n.opensuse.org/projects/uyuni/web/it/>\n"
@@ -89,33 +89,33 @@ msgstr ""
 msgid "Formula saved. Applying the highstate is not needed for this formula."
 msgstr "Formula salvata. L'applicazione dello stato alto non è necessaria per questa formula."
 
-#: ../html/src/components/FormulaForm.tsx:167
+#: ../html/src/components/FormulaForm.tsx:169
 msgid "Please input required fields: {fields}"
 msgstr "Inserisci i campi obbligatori: {fields}"
 
-#: ../html/src/components/FormulaForm.tsx:170
+#: ../html/src/components/FormulaForm.tsx:172
 msgid "Invalid format of fields: {fields}"
 msgstr "Formato dei campi non valido: {fields}"
 
-#: ../html/src/components/FormulaForm.tsx:215
+#: ../html/src/components/FormulaForm.tsx:217
 msgid "On this page you can configure Salt Formulas to automatically install and configure software."
 msgstr "In questa pagina è possibile configurare le Formule Salt per l'installazione e la configurazione automatica del software."
 
-#: ../html/src/components/FormulaForm.tsx:270
-msgid "Expand All Sections"
-msgstr "Espandi tutte le sezioni"
-
-#: ../html/src/components/FormulaForm.tsx:277
+#: ../html/src/components/FormulaForm.tsx:275
 msgid "Collapse All Sections"
 msgstr "Chiudi tutte le sezioni"
 
-#: ../html/src/components/FormulaForm.tsx:343
-msgid "Unnamed"
-msgstr "Senza nome"
+#: ../html/src/components/FormulaForm.tsx:275
+msgid "Expand All Sections"
+msgstr "Espandi tutte le sezioni"
 
-#: ../html/src/components/FormulaForm.tsx:352
+#: ../html/src/components/FormulaForm.tsx:324
 msgid "Search by formula's group name"
 msgstr "Ricerca per nome del gruppo della formula"
+
+#: ../html/src/components/FormulaForm.tsx:333
+msgid "Unnamed"
+msgstr "Senza nome"
 
 #: ../html/src/components/action-schedule.test.tsx:71
 #: ../html/src/components/action-schedule.tsx:318
@@ -394,7 +394,7 @@ msgstr ""
 #: ../html/src/manager/images/image-view.tsx:742
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:65
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:47
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:200
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:214
 #: ../html/src/manager/salt/keys/key-management.tsx:213
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:71
 msgid "Actions"
@@ -409,7 +409,7 @@ msgstr ""
 #: ../html/src/manager/images/image-view.tsx:748
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:70
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:52
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:205
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:219
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:386
 #: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:169
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:77
@@ -673,7 +673,7 @@ msgstr "Annulla"
 #: ../html/src/manager/packages/list.tsx:125
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:250
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:253
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:222
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:236
 #: ../html/src/manager/salt/keys/key-management.tsx:54
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:126
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:128
@@ -812,6 +812,7 @@ msgid "required"
 msgstr ""
 
 #: ../html/src/components/formik/field/MultiField.tsx:37
+#: ../html/src/components/formulas/EditGroup.tsx:356
 #: ../html/src/manager/minion/ansible/ansible-var-yaml-editor.tsx:178
 #, fuzzy
 #| msgid "Remove"
@@ -838,8 +839,31 @@ msgstr "In questa pagina sono disponibili le Formule Salt per questo gruppo/sist
 msgid "Formulas"
 msgstr "Formule"
 
-#: ../html/src/components/formulas/EditGroup.tsx:361
-msgid "This field is used as a 'key' identifier in the resulting pillar data."
+#: ../html/src/components/formulas/EditGroup.tsx:172
+msgid "Max number of items reached"
+msgstr ""
+
+#: ../html/src/components/formulas/EditGroup.tsx:261
+#: ../html/src/components/formulas/EditGroup.tsx:332
+#: ../html/src/components/formulas/EditGroup.tsx:508
+msgid "No items added yet. Use"
+msgstr ""
+
+#: ../html/src/components/formulas/EditGroup.tsx:261
+#: ../html/src/components/formulas/EditGroup.tsx:332
+#: ../html/src/components/formulas/EditGroup.tsx:508
+msgid "to create one."
+msgstr ""
+
+#: ../html/src/components/formulas/EditGroup.tsx:356
+#: ../html/src/components/formulas/EditGroup.tsx:491
+msgid "Min number of items reached"
+msgstr ""
+
+#: ../html/src/components/formulas/EditGroup.tsx:411
+#, fuzzy
+#| msgid "This field is used as a 'key' identifier in the resulting pillar data."
+msgid "This field is used as a 'key' identifier in the resulting pillar data. It must be unique across all items in this group and should not be changed once set."
 msgstr "Questo campo viene utilizzato come identificatore \"chiave\" nei dati del pillar risultante."
 
 #: ../html/src/components/formulas/PasswordInput.tsx:70
@@ -849,10 +873,6 @@ msgstr "Generare nuova password"
 #: ../html/src/components/formulas/PasswordInput.tsx:77
 msgid "Show/hide password"
 msgstr "Mostra/nascondi password"
-
-#: ../html/src/components/formulas/SectionToggle.tsx:25
-msgid "Toggle section visibility"
-msgstr ""
 
 #: ../html/src/components/hub/AddTokenButton.tsx:66
 #: ../html/src/components/hub/AddTokenButton.tsx:94
@@ -1124,7 +1144,7 @@ msgstr ""
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:61
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:242
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:245
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:213
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:227
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:119
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:121
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:85
@@ -1855,7 +1875,7 @@ msgstr ""
 #: ../html/src/components/picker/recurring-event-picker.tsx:329
 #: ../html/src/manager/maintenance/edit/schedule-edit.tsx:96
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:31
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:162
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:176
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:17
 msgid "Schedule Name"
 msgstr ""
@@ -5808,7 +5828,7 @@ msgstr ""
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:45
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:103
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:85
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:236
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:250
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:107
 msgid "Are you sure you want to delete the selected item?"
 msgstr ""
@@ -6998,7 +7018,7 @@ msgid "State:"
 msgstr ""
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:164
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:149
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:163
 msgid "Active"
 msgstr ""
 
@@ -7062,7 +7082,7 @@ msgid "false"
 msgstr ""
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:266
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:235
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:249
 msgid "Delete Recurring Action Schedule"
 msgstr ""
 
@@ -7088,7 +7108,7 @@ msgid "No description"
 msgstr "Sottoscrizioni"
 
 #: ../html/src/manager/recurring/recurring-actions-edit.tsx:81
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:84
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:104
 msgid "Schedule successfully updated."
 msgstr ""
 
@@ -7105,7 +7125,7 @@ msgid "Schedule Recurring Action"
 msgstr ""
 
 #: ../html/src/manager/recurring/recurring-actions-edit.tsx:301
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:193
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:207
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:35
 msgid "Action Type"
 msgstr ""
@@ -7118,32 +7138,32 @@ msgstr ""
 msgid "SCAP Policies"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:105
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:125
 msgid "Create Recurring Action"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:116
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:136
 msgid " Recurring Actions "
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:122
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:139
 msgid "The following recurring actions have been created."
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:126
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:143
 msgid "To create new recurring actions head to the system, group or organization you want to create the action for."
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:169
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:183
 msgid "Frequency"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:177
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:191
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:29
 msgid "Target Type"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:185
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:199
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:23
 msgid "Target Name"
 msgstr ""
@@ -7158,11 +7178,11 @@ msgstr ""
 msgid "Group"
 msgstr "Gruppo"
 
-#: ../html/src/manager/recurring/recurring-actions.tsx:135
+#: ../html/src/manager/recurring/recurring-actions.tsx:161
 msgid "Error when deleting the action. Check if Taskomatic is running"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions.tsx:150
+#: ../html/src/manager/recurring/recurring-actions.tsx:176
 msgid "The below times are displayed in the server time zone {timeZone}. The scheduled time will be the server time."
 msgstr ""
 
