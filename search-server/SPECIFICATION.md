@@ -45,6 +45,9 @@ sees objects they are allowed to see.
   PostgreSQL full-text search (§12.1). This depends on Phase 2, because it needs structured queries
   instead of the Lucene syntax. The search logic of Phase 1 must therefore sit behind an
   interface (search, visibility, indexing) so the engine can be exchanged.
+- **Phase 1.5 (candidate, between Phase 1 and 2):** run the new search server as its own container, like the
+  other Uyuni microservices (§2.1), instead of inside the server container. It has migration effort of its
+  own, which is why it is a separate step and not part of Phase 1. Phase 1 must not prevent it, see §2.1.
 
 ### 1.2 Non-goals
 
@@ -73,6 +76,44 @@ sees objects they are allowed to see.
   service so everything is rebuilt (§7.6).
 - Logs to `/var/log/rhn/search/` (log4j2, logrotate). Whatever replaces it should keep a
   comparable log location, or log to stdout/journal, whichever the container setup expects.
+
+### 2.1 Running as a separate service (Phase 1.5)
+
+Today the search server runs as `rhn-search.service` inside the server container, and
+the web application reaches it on `127.0.0.1`. Other Uyuni components that already run as separate
+containers are, for example, `containers/server-attestation-image` (built from
+`microservices/coco-attestation`) and `containers/server-hub-xmlrpc-api-image`. The new search server could follow
+that pattern. Phase 1 keeps the in-container service, but must be built so that Phase 1.5 is configuration and
+packaging work, not a redesign:
+
+- **Configuration from the environment as well as `rhn.conf`:** every setting of §8, including the database
+  connection, must be overridable by environment variables or a mounted config file. Defaults stay as they are.
+- **Listen address configurable:** the default stays `127.0.0.1`. The new container always runs in the same pod as
+  the server, and containers of a pod share one network namespace, so the service stays on the pod's localhost and the
+  loopback boundary still protects the unauthenticated endpoint. Only if it is ever bound to a pod or
+  cluster network address does the authentication of §11, item 8 become a **precondition**.
+- **Client side:** `search_server.host` / `search_server.port` already allow a remote host, so the Java callers do
+  not need to change for this (only the deployment values do).
+- **Index storage:** `search.index_work_dir` must be a dedicated volume, for example a persistent volume in the Helm chart. With rebuild
+  from the database being always possible (§7.6), a lost volume costs time but no data.
+- **Database access:** the service needs a database account with read access to the source tables of §4, the
+  visibility tables of §6, `pxtsessions`, and read/write access to `rhnIndexerWork`. A dedicated, least-privilege
+  role is recommended instead of reusing the main application account.
+- **Lifecycle:** the service must start while the database is still unavailable and retry, report readiness (the
+  `/healthz` of §12 comes earlier here, so a health endpoint belongs to Phase 1.5), and shut down cleanly on SIGTERM.
+- **Logging to stdout**, with a format switch, so that container logs work.
+- **Operations:** `cleanindex` must be usable without systemd (for example as a command of the same binary or an
+  admin call), and the container image and Helm values (`containers/`) need the new service, its volume, and network
+  policy. Both the podman-based and the Helm-based server deployments have to be covered.
+- **Migration:** on upgrade the old in-container service is removed from the server image, and the first start of the
+  new container rebuilds the indexes (§7.6). Searches return partial results until that has finished, which for
+  large installations can take a long time; surface the progress via the status of §12 or the logs.
+
+Decision: the search server always belongs to the server pod, never to an independent deployment. The prototype
+(Phase 1) runs next to the server in the server container, as the old service does today. In addition, from the start,
+CI runs it as a standalone process or container against a seeded PostgreSQL (needed for the golden tests of §10), so
+that the separation of Phase 1.5 is proven early. Still open for Phase 1.5: how the single-container (mgradm/podman)
+installation, whose tooling lives outside this repository (uyuni-tools), starts the additional container.
 
 ## 3. Wire protocol (Phase 1: must stay compatible)
 
@@ -498,6 +539,30 @@ From `src/config/search/rhn_search.conf` (all in `rhn.conf` syntax, `key = value
 - Ant/Ivy/Checkstyle build files in `search-server/spacewalk-search` (removed with the Java code).
 - Changelog fragment for the replacing change (`write-changelog` skill).
 - CI: acceptance tests for package, errata and system search must pass unchanged.
+
+### 9.1 Build and dependency strategy: Maven first, OBS after the prototype
+
+- **Prototype upstream with plain Maven.** The new server lives in the repository as a Maven project (like
+  `microservices/*`, with `microservices/uyuni-java-parent` as the parent). `pom.xml` is the only build description,
+  and `mvn verify` runs the tests. Packaging constraints of OBS do not drive the design during the prototype.
+- **Keep the dependency count low, and enforce it.** Intended runtime dependencies: Lucene (core, analysis-common,
+  queryparser), the PostgreSQL JDBC driver, a connection pool only if the JDK is not sufficient, a logging
+  facade plus backend (matching the other Uyuni Java code), and Jackson from Phase 2. Test-only: JUnit and, for the
+  database tests, Testcontainers or an equivalent. Explicitly not wanted: an XML-RPC library (a small codec instead, behind the thin
+  transport layer, removed after Phase 2), a DI container, a scheduler library, an ORM, a web framework (the JDK `HttpServer` is enough).
+  Every new dependency must be justified in the pull request. CI should print `mvn dependency:tree` so changes are visible.
+- **Record what the prototype uses.** At the end of the prototype, list every dependency with its exact version, the
+  minimal JDK it needs, and which distribution packages (Leap/SLE/Uyuni projects on OBS) already provide it at which version.
+  Lucene 10 requires Java 21, and OBS builds cannot download from Maven Central, so this list decides the packaging route.
+- **Then update the OBS packaging.** Based on that list, choose per dependency:
+  1. A `BuildRequires: mvn(...)` on the distribution or Uyuni package, as the existing microservice specs do (preferred).
+  2. If a package is missing or too old, add or update it in the Uyuni project, or use the existing
+     `buildconf/obs-maven-config.yaml` mechanism to fetch specific artifacts, as a fallback.
+  Then rewrite `spacewalk-search.spec` (or a new spec/package name, decided at this point), `rel-eng` metadata,
+  and the container definitions. The old Ant/Ivy dependencies (Lucene 2.4.1, PicoContainer, Quartz, c3p0, MyBatis, cglib,
+  SimpleFramework, redstone-xmlrpc) disappear from the build requirements.
+- **Do not change the OBS packages before the prototype passes the golden tests of §10.** Until then, the old package stays the
+  shipped one, and the new code is built and tested in CI only.
 
 ## 10. Test and acceptance strategy
 
