@@ -61,22 +61,24 @@ Add more tasks if needed.
 - [ ] Prepare the version bumps for the new MU
   - [ ] Increase `web.version` in `web/conf/rhn_web.conf` (`x.y.z.p+1`) in `Manager-5.1-MU-5.1.Z.P` branch using the script [update_rhn_web_conf.py](https://gitlab.suse.de/galaxy/suma-release-tools/-/blob/master/update_rhn_web_conf.py?ref_type=heads)
   - [ ] Check that the sed that replaces the default tag for SUSE Multi-Linux Manager in the `push.sh` script in the corresponding **MU branch** of [uyuni-tools](https://github.com/SUSE/uyuni-tools) specifies the same version you added in `web.version`. If the value is outdated, update it with a PR for [uyuni-tools](https://github.com/SUSE/uyuni-tools) against the corresponding **MU branch**. For example, see the [PR done](https://github.com/SUSE/uyuni-tools/pull/43) for fixing the default pull tag after the release of SUSE Manager 5.0.2.
-    - [ ] Check if the migration paths exist for both the main database and report database, if they are needed (more at https://confluence.suse.com/display/SUSEMANAGER/Maintenance+Update+procedure)
-  - [ ] Check if schema migration directories exist between older and newer SUSE Manager version (more at https://confluence.suse.com/display/SUSEMANAGER/Maintenance+Update+procedure)
   - [ ] Push changes to `Manager-5.1-MU-5.1.Z.P` branch
 - [ ] Verify if there is any important pending PR/SR on the following:
   - [ ] `git-obs api "/repos/Galaxy/MLMTools/pulls?state=open" | jq '.[] | select(.base.ref == "devel-stable") | {number, title, url: .html_url, author: .user.login}'`
   - [ ] https://build.suse.de/project/show/Devel:Galaxy:Manager:5.1 or via `osc -A https://api.suse.de rq list -t submit -s new,review --incoming Devel:Galaxy:Manager:5.1`
-- [ ] IF documentation update is needed, ask the Doc Squad to:
-  - [ ] Submit an update of the doc package to `Devel:Galaxy:Manager:5.1` project
-  - [ ] Open a Merge Request for the [documentation.suse.com repository](https://gitlab.suse.de/susedoc/docserv-external-tree-suma), this should be ready before the release, and NOT merged
-- [ ] Confirm that the SR for the documentation is merged
+- [ ] IF documentation update is needed:
+  - [ ] ask the Doc Squad to submit an update of the doc package to `Devel:Galaxy:Manager:5.1` project
+  - [ ] ask the Doc Squad to open a Merge Request for the [documentation.suse.com repository](https://gitlab.suse.de/susedoc/docserv-external-tree-suma), this should be ready before the release, and NOT merged
+  - [ ] Confirm that the SR for the documentation is merged
 - [ ] Quick review changelogs with `tito-wrapper`, and request changes if needed
 - [ ] Tag the needed sources with `tito tag`. Do **NOT** tag if the version has not been already bumped in `web/conf/rhn_web.conf` (`web.version`), as requested in one of the previous points.
 - [ ] Run the jobs [manager-5.1-releng-2obs](https://ci.suse.de/view/Manager/view/Manager-5.1/job/manager-5.1-releng-2obs/) and [manager-5.1-uyunitools-2obs](https://ci.suse.de/view/Manager/view/Manager-5.1/job/manager-5.1-uyunitools-2obs/) with **parameters** and select the branch `Manager-5.1-MU-5.1.Z.P` as source.
   - [ ] Check that they have packaged and submitted the changes from `Manager-5.1-MU-5.1.Z.P` branch into the relevant https://build.suse.de/project/subprojects/Devel:Galaxy:Manager:5.1 project.
-- [ ] Prepare the submissions with `patch-creator`. For any new packages that will be added to the codestreams, fetch the groups what will maintain them (one per package) and document this at the release card.
+- [ ] Extensions based on **SLE 15-SP7**: prepare the submissions with `patch-creator`. For any new packages that will be added to the codestreams, fetch the groups what will maintain them (one per package) and document this at the release card.
+- [ ] Extensions based on **SL Micro 6.1**: use the script [`submit-mlm-product.sh`](https://gitlab.suse.de/galaxy/suma-release-tools/-/blob/master/submit-mlm-product.sh?ref_type=heads). Remember to run the script with the `-b --batch-all` option and to specify the incident ID if maintenance already gave you one. If you don't have the incident ID you can already create the PR, but you will have to re-run the script with `-r --resubmit`option to also update the aggregates. If you miss some of the data remember to mark the PR as draft (add `WIP:` at the beginning of the PR title).
+  - [ ] Ask maintenance to provide the ID of the Maintenance Incident where they merged the maintenance request with the containers. You will need the ID for the `-i, --incident` parameter of the script
+  - [ ] Ask maintenance to provide the patchinfo. This will be added later on as a follow-up commit on the existing pull request. Remember to re-run the script with `-r --resubmit` option too.
+  - [ ] When the PR is ready, remove the `WIP:`from the PR title.
 - [ ] Add all the IDs (and notes, if any), to the JIRA ticket, and ping the Maintenance Team at [#discuss-susemamanager-maintenance](https://app.slack.com/client/T02863RC2AC/C02DEF2U0E5)
 - [ ] Add links to the patchinfos on top of this issue, and send for the PO with a link to this issue, and the deadline for the SR for the release notes.
-- [ ] Submit the release notes (if any)
+- [ ] Submit the release notes (if any). In case of (re)submissions for the release notes, ask maintenance to let the containers rebuild with the release notes and afterward ask to let the Micro 6.1 based extensions rebuild.
 - [ ] Create the GitHub issues for the submission and release of the next MU.
