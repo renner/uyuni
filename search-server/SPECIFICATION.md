@@ -300,7 +300,7 @@ Result `name` = tag name.
 ### 4.6 `serverCustomInfo`
 
 Source: `getServerCustomInfoByIdOrDate` (`server_custom_info.xml`). Unique key `id` is a composite of
-`(serverId, keyId)` (`ServerCustomInfo.makeUniqId`). Fields: `serverId`, `created`, `modified`,
+`(serverId, keyId)` (`ServerCustomInfo.makeUniqId`, a plain concatenation that can collide; the prototype uses `<serverId>-<keyId>`). Fields: `serverId`, `created`, `modified`,
 `createdBy`, `lastModifiedBy` and `id` are keyword. Text: `value`, `label`.
 
 ### 4.7 `xccdfIdent`
@@ -389,6 +389,9 @@ A new implementation does not have to use this encoding internally, as long as t
 4. `matchingField` is the field of the first term of the rewritten query (falling back to the first field
    name in the query string). `matchingFieldValue` is the stored value of that field in the hit
    (`""` if not stored). The UI shows these to explain why a result matched.
+
+The prototype uses `ClassicSimilarity` (the TF-IDF of Lucene 2) and normalizes scores to a top score of 1 when the best
+score is above 1, as the old `Hits` did, so that the thresholds keep their meaning.
 
 Scores are engine-specific. A different engine will not produce the same numbers, so the thresholds must be
 re-tuned empirically in the new implementation, using the golden tests of §10. Preserve the **ordering by relevance**
@@ -554,6 +557,8 @@ From `src/config/search/rhn_search.conf` (all in `rhn.conf` syntax, `key = value
 - **Record what the prototype uses.** At the end of the prototype, list every dependency with its exact version, the
   minimal JDK it needs, and which distribution packages (Leap/SLE/Uyuni projects on OBS) already provide it at which version.
   Lucene 10 requires Java 21, and OBS builds cannot download from Maven Central, so this list decides the packaging route.
+  The prototype uses Lucene 9.12.1 (Java 11 or later), because only JDK 17 was available when it was written. Moving to
+  Lucene 10 is a version change, the code does not depend on it.
 - **Then update the OBS packaging.** Based on that list, choose per dependency:
   1. A `BuildRequires: mvn(...)` on the distribution or Uyuni package, as the existing microservice specs do (preferred).
   2. If a package is missing or too old, add or update it in the Uyuni project, or use the existing
@@ -576,7 +581,7 @@ old `rhn-search` / `spacewalk-search` names, so logs, specs and charts show whic
 | RPM package and spec | `uyuni-search` (a `mgr-*`/`mlm-*` variant for SUSE-branded builds is decided at the OBS step, §9.1) |
 | systemd service (in-container, Phase 1) | `uyuni-search.service` |
 | Container image (Phase 1.5) | `uyuni-search-image` under `containers/` |
-| Source location | `microservices/uyuni-search` (moved from `search-server/` when the prototype starts; this spec moves with it) |
+| Source location | `search-server/uyuni-search` for the prototype (next to the old `spacewalk-search`). The move to `microservices/uyuni-search` is still open; this spec moves with it |
 
 Compatibility: the package `Obsoletes`/`Provides` `spacewalk-search`, and the `rhn-search cleanindex` command is kept as an
 alias for operators (§2, §7.6) for at least one release. The configuration keys of §8 keep their `search.*` names.
