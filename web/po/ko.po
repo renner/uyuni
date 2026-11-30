@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 15:51+0200\n"
+"POT-Creation-Date: 2026-11-30 08:50+0100\n"
 "PO-Revision-Date: 2026-11-20 12:21+0000\n"
 "Last-Translator: Seeun Lee <selee@e4net.net>\n"
 "Language-Team: Korean <https://l10n.opensuse.org/projects/uyuni/web-5-2/ko/>\n"
@@ -89,33 +89,33 @@ msgstr "스캔 없음"
 msgid "Formula saved. Applying the highstate is not needed for this formula."
 msgstr "수식이 저장되었습니다. 이 수식에는 highstate를 적용할 필요가 없습니다."
 
-#: ../html/src/components/FormulaForm.tsx:167
+#: ../html/src/components/FormulaForm.tsx:169
 msgid "Please input required fields: {fields}"
 msgstr "필수 필드 입력: {fields}"
 
-#: ../html/src/components/FormulaForm.tsx:170
+#: ../html/src/components/FormulaForm.tsx:172
 msgid "Invalid format of fields: {fields}"
 msgstr "잘못된 필드 유형: {fields}"
 
-#: ../html/src/components/FormulaForm.tsx:215
+#: ../html/src/components/FormulaForm.tsx:217
 msgid "On this page you can configure Salt Formulas to automatically install and configure software."
 msgstr "이 페이지에서 소프트웨어를 자동으로 설치 및 구성할 Salt 수식을 구성할 수 있습니다."
 
-#: ../html/src/components/FormulaForm.tsx:270
-msgid "Expand All Sections"
-msgstr "전체 섹션 확장"
-
-#: ../html/src/components/FormulaForm.tsx:277
+#: ../html/src/components/FormulaForm.tsx:275
 msgid "Collapse All Sections"
 msgstr "전체 섹션 축소"
 
-#: ../html/src/components/FormulaForm.tsx:343
-msgid "Unnamed"
-msgstr "이름 없음"
+#: ../html/src/components/FormulaForm.tsx:275
+msgid "Expand All Sections"
+msgstr "전체 섹션 확장"
 
-#: ../html/src/components/FormulaForm.tsx:352
+#: ../html/src/components/FormulaForm.tsx:324
 msgid "Search by formula's group name"
 msgstr "수식 그룹 이름을 기준으로 검색"
+
+#: ../html/src/components/FormulaForm.tsx:333
+msgid "Unnamed"
+msgstr "이름 없음"
 
 #: ../html/src/components/action-schedule.test.tsx:71
 #: ../html/src/components/action-schedule.tsx:318
@@ -389,7 +389,7 @@ msgstr "증명 시간"
 #: ../html/src/manager/images/image-view.tsx:742
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:65
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:47
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:200
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:214
 #: ../html/src/manager/salt/keys/key-management.tsx:213
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:71
 msgid "Actions"
@@ -404,7 +404,7 @@ msgstr "작업"
 #: ../html/src/manager/images/image-view.tsx:748
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:70
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:52
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:205
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:219
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:386
 #: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:169
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:77
@@ -659,7 +659,7 @@ msgstr "취소"
 #: ../html/src/manager/packages/list.tsx:125
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:250
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:253
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:222
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:236
 #: ../html/src/manager/salt/keys/key-management.tsx:54
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:126
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:128
@@ -796,6 +796,7 @@ msgid "required"
 msgstr "필수"
 
 #: ../html/src/components/formik/field/MultiField.tsx:37
+#: ../html/src/components/formulas/EditGroup.tsx:356
 #: ../html/src/manager/minion/ansible/ansible-var-yaml-editor.tsx:178
 msgid "Remove item"
 msgstr "항목 제거"
@@ -819,8 +820,33 @@ msgstr "이 페이지에서 이 그룹/시스템에 대한 Salt 수식을 선택
 msgid "Formulas"
 msgstr "수식"
 
-#: ../html/src/components/formulas/EditGroup.tsx:361
-msgid "This field is used as a 'key' identifier in the resulting pillar data."
+#: ../html/src/components/formulas/EditGroup.tsx:172
+msgid "Max number of items reached"
+msgstr ""
+
+#: ../html/src/components/formulas/EditGroup.tsx:261
+#: ../html/src/components/formulas/EditGroup.tsx:332
+#: ../html/src/components/formulas/EditGroup.tsx:508
+msgid "No items added yet. Use"
+msgstr ""
+
+#: ../html/src/components/formulas/EditGroup.tsx:261
+#: ../html/src/components/formulas/EditGroup.tsx:332
+#: ../html/src/components/formulas/EditGroup.tsx:508
+#, fuzzy
+#| msgid "Created on"
+msgid "to create one."
+msgstr "생성된 날짜"
+
+#: ../html/src/components/formulas/EditGroup.tsx:356
+#: ../html/src/components/formulas/EditGroup.tsx:491
+msgid "Min number of items reached"
+msgstr ""
+
+#: ../html/src/components/formulas/EditGroup.tsx:411
+#, fuzzy
+#| msgid "This field is used as a 'key' identifier in the resulting pillar data."
+msgid "This field is used as a 'key' identifier in the resulting pillar data. It must be unique across all items in this group and should not be changed once set."
 msgstr "이 필드는 결과 열 데이터에서 '키' 식별자로 사용됩니다."
 
 #: ../html/src/components/formulas/PasswordInput.tsx:70
@@ -830,10 +856,6 @@ msgstr "새 비밀번호 생성"
 #: ../html/src/components/formulas/PasswordInput.tsx:77
 msgid "Show/hide password"
 msgstr "비밀번호 표시/숨기기"
-
-#: ../html/src/components/formulas/SectionToggle.tsx:25
-msgid "Toggle section visibility"
-msgstr "섹션 표시 여부 전환"
 
 #: ../html/src/components/hub/AddTokenButton.tsx:66
 #: ../html/src/components/hub/AddTokenButton.tsx:94
@@ -1099,7 +1121,7 @@ msgstr "정의되지 않음"
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:61
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:242
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:245
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:213
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:227
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:119
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:121
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:85
@@ -1816,7 +1838,7 @@ msgstr "토요일"
 #: ../html/src/components/picker/recurring-event-picker.tsx:329
 #: ../html/src/manager/maintenance/edit/schedule-edit.tsx:96
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:31
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:162
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:176
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:17
 msgid "Schedule Name"
 msgstr "일정 이름"
@@ -5692,7 +5714,7 @@ msgstr "유지보수 달력 삭제"
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:45
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:103
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:85
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:236
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:250
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:107
 msgid "Are you sure you want to delete the selected item?"
 msgstr "선택한 항목을 삭제하시겠습니까?"
@@ -6849,7 +6871,7 @@ msgid "State:"
 msgstr "상태:"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:164
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:149
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:163
 msgid "Active"
 msgstr "활성"
 
@@ -6913,7 +6935,7 @@ msgid "false"
 msgstr "false"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:266
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:235
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:249
 msgid "Delete Recurring Action Schedule"
 msgstr "반복 작업 일정 삭제"
 
@@ -6938,7 +6960,7 @@ msgid "No description"
 msgstr "설명 없음"
 
 #: ../html/src/manager/recurring/recurring-actions-edit.tsx:81
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:84
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:104
 msgid "Schedule successfully updated."
 msgstr "일정을 업데이트했습니다."
 
@@ -6955,7 +6977,7 @@ msgid "Schedule Recurring Action"
 msgstr "반복 작업 예약"
 
 #: ../html/src/manager/recurring/recurring-actions-edit.tsx:301
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:193
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:207
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:35
 msgid "Action Type"
 msgstr "작업 유형"
@@ -6968,32 +6990,32 @@ msgstr "실행할 상태 구성"
 msgid "SCAP Policies"
 msgstr "SCAP 정책"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:105
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:125
 msgid "Create Recurring Action"
 msgstr "반복 작업 만들기"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:116
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:136
 msgid " Recurring Actions "
 msgstr " 반복 작업 "
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:122
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:139
 msgid "The following recurring actions have been created."
 msgstr "다음 반복 작업이 생성되었습니다."
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:126
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:143
 msgid "To create new recurring actions head to the system, group or organization you want to create the action for."
 msgstr "새 반복 작업을 생성하려면 작업을 생성할 시스템, 그룹 또는 조직으로 이동하십시오."
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:169
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:183
 msgid "Frequency"
 msgstr "빈도"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:177
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:191
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:29
 msgid "Target Type"
 msgstr "대상 유형"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:185
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:199
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:23
 msgid "Target Name"
 msgstr "대상 이름"
@@ -7008,11 +7030,11 @@ msgstr "Minion"
 msgid "Group"
 msgstr "그룹"
 
-#: ../html/src/manager/recurring/recurring-actions.tsx:135
+#: ../html/src/manager/recurring/recurring-actions.tsx:161
 msgid "Error when deleting the action. Check if Taskomatic is running"
 msgstr "작업을 삭제하는 동안 오류가 발생했습니다. Taskomatic이 실행 중인지 확인하십시오."
 
-#: ../html/src/manager/recurring/recurring-actions.tsx:150
+#: ../html/src/manager/recurring/recurring-actions.tsx:176
 msgid "The below times are displayed in the server time zone {timeZone}. The scheduled time will be the server time."
 msgstr "아래 시간은 서버 시간대 {timeZone}에 표시됩니다. 예약된 시간은 서버 시간이 됩니다."
 
@@ -8134,6 +8156,9 @@ msgstr "리소스를 찾을 수 없음"
 #: ../html/src/utils/network.ts:106
 msgid "HTTP Error code "
 msgstr "HTTP 오류 코드 "
+
+#~ msgid "Toggle section visibility"
+#~ msgstr "섹션 표시 여부 전환"
 
 #~ msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
 #~ msgstr "작업이 작업 체인 <link>\"{name}\"</link>에 추가되었습니다."
