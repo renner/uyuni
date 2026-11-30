@@ -564,7 +564,25 @@ From `src/config/search/rhn_search.conf` (all in `rhn.conf` syntax, `key = value
 - **Do not change the OBS packages before the prototype passes the golden tests of §10.** Until then, the old package stays the
   shipped one, and the new code is built and tested in CI only.
 
+### 9.2 Naming
+
+The new search server is called **`uyuni-search`**. It follows the naming of the existing components
+(`uyuni-java-common`, `uyuni-coco-attestation`) and does not reuse the
+old `rhn-search` / `spacewalk-search` names, so logs, specs and charts show which implementation runs.
+
+| Item | Name |
+|---|---|
+| Maven artifact | `org.uyuni-project:uyuni-search` |
+| RPM package and spec | `uyuni-search` (a `mgr-*`/`mlm-*` variant for SUSE-branded builds is decided at the OBS step, §9.1) |
+| systemd service (in-container, Phase 1) | `uyuni-search.service` |
+| Container image (Phase 1.5) | `uyuni-search-image` under `containers/` |
+| Source location | `microservices/uyuni-search` (moved from `search-server/` when the prototype starts; this spec moves with it) |
+
+Compatibility: the package `Obsoletes`/`Provides` `spacewalk-search`, and the `rhn-search cleanindex` command is kept as an
+alias for operators (§2, §7.6) for at least one release. The configuration keys of §8 keep their `search.*` names.
+
 ## 10. Test and acceptance strategy
+
 
 - **Port the existing unit tests as behavior examples** (`src/java/**/tests`): n-gram analysis, query parser,
   document builders, index manager, handlers, scheduler.
