@@ -55,14 +55,14 @@ Add more tasks if needed.
   - [ ] check with Abid if there are PRs that he wants to include
 - [ ] Create the JIRA ticket, with placeholders for the IDs (this is needed by ION squad too)
   - [ ] Don't forget to specify the due date
-  - [ ] Add to the ticket all the info that will help the Maintenace team working at the maintenance requests, such as changes to the channels, packages that should not be added because they are only build dependencies...
+  - [ ] Add to the ticket all the info that will help the Maintenance team working at the maintenance requests, such as changes to the channels, packages that should not be added because they are only build dependencies...
 - [ ] Prepare the version bumps for the new MU
   - [ ] Increase `web.version` in `web/conf/rhn_web.conf` (`x.y.z+1`) in `Manager-5.1` branch using the script [update_rhn_web_conf.py](https://gitlab.suse.de/galaxy/suma-release-tools/-/blob/master/update_rhn_web_conf.py?ref_type=heads)
   - [ ] Check that the sed that replaces the default tag for SUSE Multi-Linux Manager in the [push.sh](https://github.com/SUSE/uyuni-tools/blob/Manager-5.1/push.sh) script in [uyuni-tools](https://github.com/SUSE/uyuni-tools) specifies the same version you added in `web.version`. If the value is outdated, update it with a PR for [uyuni-tools](https://github.com/SUSE/uyuni-tools). For example, see the [PR done](https://github.com/SUSE/uyuni-tools/pull/43) for fixing the default pull tag after the release of SUSE Manager 5.0.2.
     - [ ] Check if the migration paths exist for both the main database and report database, if they are needed (more at https://confluence.suse.com/display/SUSEMANAGER/Maintenance+Update+procedure)
   - [ ] Check if schema migration directories exist between older and newer SUSE Manager version (more at https://confluence.suse.com/display/SUSEMANAGER/Maintenance+Update+procedure)
   - [ ] Push changes to `Manager-5.1` branch
-- [ ] Ask the Ion Squad if they need to proote salt. Remember that we have an **[agreement on how and when to submit salt](https://docs.google.com/document/d/140wx3yvFk1klXiHMzBI-cKf4s-Z2nzycGWS2KC5qUvA) and that the client tools are submitted now from 5.2 MUs, not from 5.1 MUs**.
+- [ ] Ask the Ion Squad if they need to promote salt. Remember that we have an **[agreement on how and when to submit salt](https://docs.google.com/document/d/140wx3yvFk1klXiHMzBI-cKf4s-Z2nzycGWS2KC5qUvA) and that the client tools are submitted now from 5.2 MUs, not from 5.1 MUs**.
 - [ ] Verify if there is any important pending PR/SR on the following:
   - [ ] `git-obs api "repos/Galaxy/MLMTools/pulls?state=open" | jq -r '.[] | select(.base.ref == "devel-stable") | "[#\(.number)] \(.title) - \(.html_url)"'`
   - [ ] https://build.suse.de/project/show/Devel:Galaxy:Manager:5.1 or via `osc -A https://api.suse.de rq list -t submit -s new,review --incoming Devel:Galaxy:Manager:5.1`
@@ -83,7 +83,7 @@ Add more tasks if needed.
   - [ ] Submit an update of the doc package to `Devel:Galaxy:Manager:5.1` project
   - [ ] Warn the translators so they can start their work
   - [ ] Open a Merge Request for the [documentation.suse.com repository](https://gitlab.suse.de/susedoc/docserv-external-tree-suma), this should be ready before the release, and NOT merged
-- [ ] After the branch freeze, ask [Orion](https://suse.slack.com/archives/C02DDMY6R0R) to prepare the PR for the code translations. If nobody from Orion is available, ask @parlt91. They will add us as reviewers.
+- [ ] After the branch freeze, ask [Orion](https://suse.slack.com/archives/C02DDMY6R0R) to prepare the PR for the code translations. They will add us as reviewers.
 - [ ] Confirm that the SR for the documentation is merged, and translators warned
 - [ ] Merge the PR for the translations with the option `Merge pull request`
 - [ ] Quick review changelogs with `tito-wrapper`, and request changes if needed
@@ -91,10 +91,10 @@ Add more tasks if needed.
 
 # TODO during the submission window
 
-Add more tasks if needed (for example, asking Maintenace to change the channel definitions).
+Add more tasks if needed (for example, asking Maintenance to change the channel definitions).
 
 - [ ] Check all the relevant [5.1 CI tests for the 5.1 version](https://jenkins.mgr.suse.de/view/By%20Version/view/Manager%205.1/): everything should be green, in particular the [acceptance testsuite](https://jenkins.mgr.suse.de/job/manager-5.1-dev-acceptance-tests/) or otherwise submission must be approved by the RRTG
-- [ ] Tag everything with `tito tag`. Do **NOT** tag if the version has not been already bumped in `web/conf/rhn_web.conf` (`web.version.uyuni`), as requested in one of the previous points.
+- [ ] Tag everything with `tito tag`. Do **NOT** tag if the version has not been already bumped in `web/conf/rhn_web.conf` (`web.version`), as requested in one of the previous points.
 - [ ] Check that the job [manager-5.1-releng-2obs](https://ci.suse.de/view/Manager/view/Manager-5.1/job/manager-5.1-releng-2obs/) and [manager-5.1-uyunitools-2obs](https://ci.suse.de/view/Manager/view/Manager-5.1/job/manager-5.1-uyunitools-2obs/) have packaged and submitted the changes from `Manager-5.1` branch into the relevant https://build.suse.de/project/subprojects/Devel:Galaxy:Manager:5.1 project.
 - [ ] Prepare the submissions with `mu-massive-task` or `patch-creator`. For any new packages that will be added to the codestreams, fetch the groups what will maintain them (one per package) and document this at the release card.
 - [ ] Add all the IDs (and notes, if any), to the JIRA ticket, and ping the Maintenance Team at [#discuss-susemamanager-maintenance](https://app.slack.com/client/T02863RC2AC/C02DEF2U0E5)
