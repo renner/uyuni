@@ -50,6 +50,9 @@ public class UyuniQueryParser extends QueryParser {
     public UyuniQueryParser(String defaultField, Analyzer analyzer, boolean fineGrained) {
         super(defaultField, analyzer);
         this.fineGrained = fineGrained;
+        // Lucene 2 split unquoted text at white space and combined the words with OR. Without this, the
+        // words of name:(nginx static) would be analyzed together and all their n-grams required at once.
+        setSplitOnWhitespace(true);
     }
 
     @Override

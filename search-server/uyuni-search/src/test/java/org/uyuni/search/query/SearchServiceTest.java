@@ -86,6 +86,12 @@ class SearchServiceTest {
     }
 
     @Test
+    void severalWordsAreAlternativesAlsoWhenFineGrained() throws SearchException {
+        assertEquals(List.of("1", "2", "3"), ids("package", "name:(vim kernel)", true).stream().sorted().toList());
+        assertEquals(List.of("3"), ids("package", "name:(\"vim\" nothingelse)", true));
+    }
+
+    @Test
     void keywordFieldsAreCaseSensitiveAndExact() throws SearchException {
         assertEquals(List.of("3"), ids("package", "version:9.0", true));
         assertTrue(ids("package", "arch:X86_64", true).isEmpty());
