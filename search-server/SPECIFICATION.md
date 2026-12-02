@@ -740,7 +740,7 @@ and phrases, and measures recall and noise (`measure.py`). What it found, and wh
 - **Whether a threshold of 0.5 cuts hits that users expect**, such as summary-only matches in a loose search when
   a query has complete matches in names only.
 - **Whole-word ranking.** A short word cannot be told from a fragment (§5.5). An extra field of whole words, ranked
-  higher, would fix that and make `vi` find `vi` and `vim` before `device`.
+  higher, would fix that and make `vi` find `vi` and `vim` before `device`. Designed, not done, see §11 item 11.
 - **Size beyond 322 thousand packages**, and memory with the default heap of 512 MB under concurrent searches.
 
 ## 11. Possible improvements
@@ -768,6 +768,19 @@ Items 1 to 3 are in scope of Phase 1 (they do not change the contract). The rest
    the nutch reference.
 10. **Per-hit matching field:** report the field each hit matched in, not the first field of the query, so that the
     UI can show why a hit was found (§5.5, item 4). The `matchingField` member stays, it only becomes correct.
+11. **Whole-word fields** (candidate, not done). The index holds n-grams only, so a word shorter than
+    `search.min_query_ngram` cannot be told from the same letters inside another word: `vi` finds `device`, and `qt`,
+    `go` or `lib` find thousands of packages (§5.5, §10.1). For every n-gram text field `F`, also index an unstored
+    field `F_word` with the whole words (standard analyzer, lower case, no n-grams. For the system `name` and
+    `hostname` the splitter of §5.1 without n-grams). Then:
+    - A query adds a boosted clause on `F_word` to every n-gram term of `F`, so that exact word matches rank above
+      fragments (`vi` and `vim`, whose summary starts with the word Vi, before `device`).
+    - The complete match of a word shorter than 3 characters is the exact word in `F_word`, instead of no complete
+      match at all.
+    Costs: one more field per text field (check the size of the index and the time of the first run), a rebuild
+    through the format marker (§7.6), and a boost to tune on real data with `golden/real/measure.py`, so that typo
+    tolerance does not suffer. Clients are not affected. Decide after the end-to-end test with the web UI, which shows
+    how often short words are searched.
 
 ### 11.1 Known defects (candidates to fix in the re-implementation)
 
@@ -890,3 +903,5 @@ state; nothing in Phase 1 or 2 is wasted, because the API of §12 is engine-neut
 9. The location of the code: `search-server/uyuni-search` today, `microservices/uyuni-search` in §9.2.
 10. Lucene 10 once a JDK 21 is available for the build (§9.1).
 11. The tokenizer difference of §5.1, hyphens and digits in a word.
+12. Whether to add whole-word fields (§11 item 11), and with which boost. Waits for the end-to-end test with the
+    web UI.
