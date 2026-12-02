@@ -11,6 +11,10 @@ Status: draft for review. It describes the behavior of `search-server/spacewalk-
 the planned improvements. Code references are relative to
 `search-server/spacewalk-search/`.
 
+A prototype of Phase 1 exists in `search-server/uyuni-search`. Where it differs from the text, or where this spec
+changed because of it, the section says so. It was compared with the old server on synthetic data
+(`uyuni-search/golden`), not yet on real data (§10.1).
+
 ## 1. Purpose and scope
 
 The search server is a local, internal service. It does **not** search documentation.
@@ -34,8 +38,8 @@ sees objects they are allowed to see.
 ### 1.1 Delivery phases
 
 - **Phase 1 (this spec's main body):** a drop-in replacement. It keeps the XML-RPC
-  contract (§3) and Lucene-compatible query behavior (§5) unchanged. No change is needed in
-  `java/core`.
+  contract (§3) and Lucene-compatible query behavior (§5) unchanged, apart from the score thresholds (§5.5)
+  and the small differences of §5.1 and §5.2. No change is needed in `java/core`.
 - **Phase 2 (planned, keep in mind from the start):** replace XML-RPC with a REST-like
   JSON-over-HTTP API (§12) and migrate the Java callers. The Phase 1 design must not
   block this. In particular, the transport layer must be thin and separate from the
@@ -115,6 +119,12 @@ CI runs it as a standalone process or container against a seeded PostgreSQL (nee
 that the separation of Phase 1.5 is proven early. Still open for Phase 1.5: how the single-container (mgradm/podman)
 installation, whose tooling lives outside this repository (uyuni-tools), starts the additional container.
 
+Status of the prototype: the configuration through environment variables (§8), logging to stdout, the
+`cleanindex` and `index-once` commands without systemd, a database that is unavailable at start (indexing retries at
+every interval) and a clean stop on SIGTERM are done. A health endpoint, `GET /healthz`, is already there, with the
+number of documents and the state of the jobs per index. Open: a JSON log format, the dedicated database role, the
+image, the Helm values and the migration of the old service.
+
 ## 3. Wire protocol (Phase 1: must stay compatible)
 
 ### 3.1 Transport
@@ -144,7 +154,8 @@ index.search(sessionId: string, indexName: string, query: string, fineGrained: b
 - Legacy overloads also exist (a numeric `sessionId`, a missing `fineGrained`, and a `lang` parameter
   which is accepted but ignored). Only the 4-argument string form is used by clients. A
   re-implementation may drop the others, but must not reject the 4-argument form. `lang` is
-  hard-coded to `en_US`.
+  hard-coded to `en_US`. The prototype takes the session id, the index name and the query, then an optional
+  language string, which it ignores, and an optional boolean `fineGrained` (false if missing).
 - For `package`, `errata` and `server`, results are post-filtered by visibility (§6). Other indexes
   are not filtered by the server today.
 
@@ -168,7 +179,9 @@ to errata in channels available to the session user's organization. Results cont
 | `listErrataByCVE` | `%cve%` (SQL LIKE pattern) | Errata whose CVE name matches `LOWER(cve.name) LIKE param0` |
 | `listErrataByIssueDateRange` | `from`, `to` as `YYYY-MM-DD HH24:MI:SS` | Errata issued in the range (inclusive), ordered by issue date ascending |
 
-A malformed query (no `:(` or no `)`) is a query error (100).
+A malformed query (no `:(` or no `)`) is a query error (100). So is an unknown query name in the prototype, the old
+server answered with a generic fault (code -1). The prototype numbers the results by position in `rank`, the old server
+returned -1.
 
 #### `admin.updateIndex`
 
@@ -326,12 +339,16 @@ The original uses Lucene 2.x (`NGramTokenFilter`, `StandardAnalyzer`). The behav
   then n-gram.
 - **Keyword:** the whole value is a single token. Case is preserved; queries on keyword fields are
   case-sensitive.
-- **Std** (errata `synopsis`, `description`, `topic`, `solution`): standard tokenization and lowercase,
-  no n-grams.
+- **Std** (errata `synopsis`, `description`, `topic`, `solution`, and in the prototype `notes` and `product`):
+  standard tokenization and lowercase, no n-grams, and no stop words (D15).
 - The query is analyzed with the same analyzer as the field it targets. The prototype only differs in one point: a
   word is expanded into n-grams of at least 3 characters (`search.min_query_ngram`, default 3), because the
   1 and 2 character n-grams of a longer word match almost every document and only add noise. A word shorter than that
   is searched as it is, it is an n-gram of the index as well. The index is unchanged.
+- **Known difference (tokenizer):** the standard tokenizer of Lucene 9 follows the Unicode word rules and splits
+  a word at a hyphen. The one of Lucene 2 kept a word with a hyphen and a digit whole (`asset-12`, `upgrade-5`).
+  A query for `asset-12` now needs the n-grams of `asset` and of `12`, which can be in different places of a text. On the
+  seeded data this added a few hits and removed none. Check it on real data (§10.1).
 
 ### 5.2 Query syntax
 
@@ -343,6 +360,11 @@ Classic Lucene query parser syntax, as produced by the clients:
 - Default field when none is given: `name`.
 - Ranges: `field:{a TO b}` (exclusive) and `field:[a TO b]` (inclusive).
 - Parse errors produce fault 100.
+- Unquoted words are split at white space and combined with OR, as in Lucene 2. This needs an explicit setting in
+  Lucene 9. Without it, the words of `name:(nginx static)` were analyzed together and all their n-grams required at
+  once, so a fine-grained search behaved like AND.
+- The limit of boolean clauses is raised to 65536, a long text has up to 15 n-grams per character. This replaces the
+  retry loop of the old server (D11). A query above the limit is a query error (100).
 
 Examples of real queries, to be used as acceptance cases:
 
@@ -470,6 +492,11 @@ Jobs are independent of each other and run in a scheduler thread pool. A job's r
 stateful, so an on-demand run can overlap a periodic run. This is only prevented by the Lucene index write lock;
 a run that cannot get it logs "Indexer already running. Skipping" and ends without error.
 
+Prototype: every index has its own thread, so runs of one index never overlap (D4). The interval is measured between
+the starts of two runs. Requests of `admin.updateIndex` that arrive while one is queued share that run. The checkpoint
+time is only written at the end of a complete run, and it is the database time from before the first row was read
+(D5), so an interrupted run reads all changed rows again.
+
 ### 7.3 Run algorithm (per job)
 
 Common steps (`GenericIndexTask`, used by `server`, `hwdevice`, `snapshotTag`, `serverCustomInfo`, `xccdfIdent`):
@@ -483,7 +510,7 @@ Common steps (`GenericIndexTask`, used by `server`, `hwdevice`, `snapshotTag`, `
    the queries that support it, changed (`modified >= last_modified`; see §7.4).
 4. For each row, build the document (§4) and **upsert** it by the unique field: delete any existing document
    with that key, then add the new one.
-5. Every 10 documents, and after the last one, write a checkpoint: `UPDATE rhnIndexerWork SET last_id = <id of
+5. Every 10 documents (the prototype: 1000, after committing the documents), and after the last one, write a checkpoint: `UPDATE rhnIndexerWork SET last_id = <id of
    the current row>, last_modified = <now>`, or `INSERT` if no row exists. `now` is the indexer's clock at that time.
 6. After all rows, **delete** stale documents: select all ids that exist in the source table, walk through
    all documents in the index, and remove each document whose unique field is not in that id set.
@@ -530,12 +557,17 @@ A re-implementation with a different index format must either use a new `search.
 detect an incompatible directory and rebuild on its own (§11), and must not read old Lucene directories.
 It needs no migration: all data can be regenerated from PostgreSQL.
 
+Prototype: the commit data of every index holds a format marker. At start, an index without the current marker, such as
+one of the old server, is deleted, together with its checkpoint, and rebuilt. Raise the marker whenever the analysis or
+the document layout changes. `uyuni-search cleanindex` deletes all indexes and checkpoints, with the service stopped.
+
 ### 7.7 Testing hook
 
 If the JVM system property `isTesting` is set, the interval becomes 100 ms with no repeat, checkpoints
 are not written, and the package checkpoint is cleared before the run, so unit tests index the full data set.
 This is a test-only behavior and need not be carried over, but the new implementation should offer an
-equivalent way to run one indexing pass synchronously (a CLI command or test API).
+equivalent way to run one indexing pass synchronously (a CLI command or test API). The prototype has
+`uyuni-search index-once`, with the service stopped.
 
 ## 8. Configuration reference
 
@@ -546,11 +578,12 @@ From `src/config/search/rhn_search.conf` (all in `rhn.conf` syntax, `key = value
 | `search.rpc_address` / `search.rpc_port` | `127.0.0.1` / `2828` | Listen address |
 | `search.index_work_dir` | `/var/lib/rhn/search/indexes` | Index storage (required) |
 | `search.schedule.interval` | `300000` | Indexing interval, ms |
-| `search.score_threshold` | `.10` | §5.5 |
-| `search.system_score_threshold` | `.01` | §5.5 |
-| `search.errata_score_threshold` | `.01` | §5.5 |
-| `search.errata.advisory_score_threshold` | `.30` | §5.5 |
+| `search.score_threshold` | `.10` (prototype `.5`) | §5.5, in the prototype a fraction of the top score |
+| `search.system_score_threshold` | `.01` (prototype `.5`) | §5.5, as above |
+| `search.errata_score_threshold` | `.01` (prototype `.5`) | §5.5, as above |
+| `search.errata.advisory_score_threshold` | `.30` (prototype `.3`) | §5.5, as above |
 | `search.min_ngram` / `search.max_ngram` | `1` / `5` | §5.1 |
+| `search.min_query_ngram` | prototype only, `3` | §5.1, shortest n-gram of a query word |
 | `search.max_hits_returned` | `0` | Hit cap, 0 = none |
 | `search.doc.limit_results` | `false` | Read but unused; may be dropped |
 | `search.log.explain.results` | `false` | Debug: log score explanations |
@@ -558,6 +591,12 @@ From `src/config/search/rhn_search.conf` (all in `rhn.conf` syntax, `key = value
 | `search.connection.maxPoolSize` | `10` | DB pool size |
 | `search.connection.max_idle_time*` | `0` | Pool tuning (c3p0 only) |
 | `db_*` (`db_name`, `db_host`, `db_port`, `db_user`, `db_password`, ...) | from `rhn.conf` | Database connection; the same settings as the rest of Uyuni |
+
+The prototype reads every key from the environment too, which wins over the files: the key in upper case with every
+character that is not a letter or digit replaced by `_` (`search.rpc_port` becomes `SEARCH_RPC_PORT`, `db_host`
+becomes `DB_HOST`). It does not read `search.rpc_handlers` (the three handlers are fixed), `search.doc.limit_results`,
+`search.connection.driver_class` and the c3p0 settings. `search.max_hits_returned` cuts exactly at the number, and at
+most 100000 hits are fetched from the index per query.
 
 ## 9. Packaging and operations to update on replacement
 
@@ -595,6 +634,22 @@ From `src/config/search/rhn_search.conf` (all in `rhn.conf` syntax, `key = value
 - **Do not change the OBS packages before the prototype passes the golden tests of §10.** Until then, the old package stays the
   shipped one, and the new code is built and tested in CI only.
 
+**Dependencies of the prototype** (the record that this section asks for):
+
+| Dependency | Version | Scope |
+|---|---|---|
+| `lucene-core`, `lucene-analysis-common`, `lucene-queryparser` | 9.12.1 | runtime |
+| `lucene-queries`, `lucene-sandbox`, `lucene-facet` | 9.12.1 | runtime, pulled in by `lucene-queryparser` |
+| `postgresql` (JDBC) | 42.7.7 | runtime |
+| `log4j-api`, `log4j-core` | 2.20.0 | runtime |
+| `junit-jupiter` | 5.8.2 | test |
+
+The versions of PostgreSQL JDBC and log4j are the ones that `microservices/uyuni-java-parent` manages. The build
+needs JDK 17 (`release 17` of the parent). No XML-RPC library, scheduler, pool, DI container or web framework is used:
+the XML-RPC codec, the scheduler, the connection pool and the HTTP server (`com.sun.net.httpserver`) are small classes
+of the project. Still open: which of these packages the Leap, SLE and Uyuni projects on OBS provide, and at which
+version.
+
 ### 9.2 Naming
 
 The new search server is called **`uyuni-search`**. It follows the naming of the existing components
@@ -627,6 +682,41 @@ alias for operators (§2, §7.6) for at least one release. The configuration key
   runs; `admin.updateIndex` for each task name, and for an unknown name (`false`).
 - **Protocol tests:** the XML-RPC faults, 404 for other paths, string session ids larger than 2^31.
 - The repository acceptance test suite (`testsuite/`, run by CI only) covers the end-to-end UI paths.
+
+Status of the prototype:
+
+- Done: unit tests for the analysis, the query parser, ranges, the search service and the thresholds, the index store,
+  the XML-RPC codec and the transport (faults, 404, session ids above 2^31). Database tests run all jobs and searches
+  against the real schema (enabled by `UYUNI_SEARCH_TEST_DB`): new, changed and deleted rows, a lost index, a restart,
+  visibility for two organizations and an unknown session, failing closed.
+- Done: the golden comparison `uyuni-search/golden` (`seed.sql`, `compare.py`, README) replays 283 requests against
+  the old and the new server and compares the id sets.
+- Not done: the unit tests of the old server were not ported, the new tests were written from the behavior. The
+  visibility tests do not cover protected channels with a channel trust and channel family permissions. There is no test
+  for two overlapping runs of the same index through `admin.updateIndex`, for a restart in the middle of a run, or for a
+  failing stale-document query.
+
+### 10.1 Validation on real data (open)
+
+The comparison of the prototype with the old server (`uyuni-search/golden`) ran only on synthetic data: 20000
+packages, 3000 errata and 500 systems with regular names. The tuning of §5.5 (relative thresholds of 0.5 and 0.3,
+query n-grams of at least 3 characters) rests on it, and on 19 package, 11 system and 11 errata queries. Before the
+values are fixed, repeat the comparison with real data:
+
+- **Packages and errata:** the names, summaries and descriptions of a real distribution (for example the repository
+  metadata of openSUSE Leap), and its real advisories. Real names are irregular (`kernel-default-base`, `libxml2-2`,
+  `python311-pip`), and real data has many more near-duplicates of one name.
+- **Systems:** hostnames, hardware and custom info of a real installation, anonymized. Check names with several `-`
+  and `.`.
+- **Queries:** take real search strings from the logs of a running server (`Performing system search`, the
+  `index.search` calls) instead of inventing them. Include misspellings and 1 to 2 character searches.
+- **Questions to answer:** does a threshold of 0.5 cut hits that users expect (summary-only matches in loose mode)?
+  Is the result count of loose searches acceptable for the Java side, which passes all ids to an SQL `IN` list? Is
+  the typo tolerance without 1 and 2 character n-grams good enough? Do hyphens and digits (`asset-12`, `python3`,
+  `libxml2`) behave as users expect, now that the tokenizer splits them?
+- **Size:** also measure indexing time, memory and the time of one search on hundreds of thousands of packages. The
+  prototype indexed 200000 packages in 16 seconds with a 512 MB heap, but searches that match all of them take about a
+  second.
 
 ## 11. Possible improvements
 
@@ -678,6 +768,9 @@ user-visible effect. IDs are stable so they can be referenced in issues and comm
 | D13 | `snapshotTag`: the unique key `uniqId` is indexed as n-gram text, so the lookup of an existing document by that key never finds it and every run adds the same documents again. Observed: the hit counts of one query grew from 849 to 1516 on unchanged data | Index `uniqId` as keyword, upsert by it | No duplicate hits |
 | D14 | `search.max_hits_returned` cuts after the hit with that index, so one hit too many is returned | Cut at the configured number | One hit fewer |
 | D15 | Errata text fields use `StandardAnalyzer` with the English stop words. A query for a stop word (`the`) has no terms and the clause is dropped | Analyze without stop words | Such words can be searched |
+
+Status: all of D1 to D15 are fixed in the prototype. D8 because all indexes are created at start, so an empty index
+returns an empty list. D11 as far as the code goes: the `lang` argument is accepted and ignored.
 
 **Decision (D2, D3): fix them.** Stale content in the package and errata results is not wanted. The
 regression risk is low, because the fix reuses the pattern the `server` job has used for years. Both tables
