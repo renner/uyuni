@@ -215,6 +215,30 @@ class SearchServiceTest {
     }
 
     @Test
+    void theWeakTailOfALooseSearchIsCutButTheFirstTenAreKept() throws IOException, SearchException {
+        for (int i = 0; i < 30; i++) {
+            fixture.addPackage(100 + i, "kernel-extra" + i, "1", "1", "x86_64", "Extra kernel module");
+            fixture.addPackage(200 + i, "lenox" + i, "1", "1", "x86_64", "Teaching tool");
+        }
+        List<Hit> hits = fixture.service.search("package", "name:(kernel)", false);
+        assertEquals("kernel-extra", hits.get(0).getName().substring(0, 12));
+        assertEquals(30, hits.stream().filter(h -> h.getName().startsWith("kernel")).count() - 2);
+        assertTrue(hits.stream().noneMatch(h -> h.getName().startsWith("lenox")), "weak matches are cut");
+        assertTrue(hits.size() >= 10);
+    }
+
+    @Test
+    void completeMatchesAreKeptEvenIfTheyScoreLow() throws IOException, SearchException {
+        for (int i = 0; i < 30; i++) {
+            fixture.addPackage(100 + i, "kernel-extra" + i, "1", "1", "x86_64", "Extra module");
+            fixture.addPackage(200 + i, "tool" + i, "1", "1", "x86_64", "Needs the kernel to run");
+        }
+        // the summary of tool<i> contains the word, but the name field is boosted, so these score lower
+        List<Hit> hits = fixture.service.search("package", "(name:(kernel)^2 summary:(kernel))", false);
+        assertEquals(30, hits.stream().filter(h -> h.getName().startsWith("tool")).count());
+    }
+
+    @Test
     void maxHitsLimitsTheList() throws Exception {
         fixture.close();
         Path other = Files.createTempDirectory(dir, "limited");

@@ -13,11 +13,15 @@ import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.lucene.document.Document;
+import org.apache.lucene.index.LeafReaderContext;
 import org.apache.lucene.queryparser.classic.ParseException;
 import org.apache.lucene.search.IndexSearcher;
 import org.apache.lucene.search.Query;
 import org.apache.lucene.search.ScoreDoc;
+import org.apache.lucene.search.ScoreMode;
+import org.apache.lucene.search.SimpleCollector;
 import org.apache.lucene.search.TopDocs;
+import org.apache.lucene.util.FixedBitSet;
 import org.uyuni.search.Hit;
 import org.uyuni.search.SearchException;
 import org.uyuni.search.SearchException.Kind;
@@ -40,7 +44,6 @@ public class SearchService {
     private static final int MAX_CLAUSES = 65_536;
     private static final int EXPLAINED_HITS = 10;
     private static final int FIRST_HITS_EXEMPT_FROM_THRESHOLD = 10;
-    private static final float MIN_SCORE = 0.001f;
 
     private final Map<String, IndexStore> stores;
     private final List<IndexDefinition> definitions;
@@ -60,10 +63,10 @@ public class SearchService {
         this.stores = storesIn;
         this.definitions = definitionsIn;
         this.maxHits = settings.getInt("search.max_hits_returned", 0);
-        this.scoreThreshold = settings.getDouble("search.score_threshold", .10);
-        this.systemScoreThreshold = settings.getDouble("search.system_score_threshold", .01);
-        this.errataScoreThreshold = settings.getDouble("search.errata_score_threshold", .01);
-        this.errataAdvisoryScoreThreshold = settings.getDouble("search.errata.advisory_score_threshold", .30);
+        this.scoreThreshold = settings.getDouble("search.score_threshold", .5);
+        this.systemScoreThreshold = settings.getDouble("search.system_score_threshold", .5);
+        this.errataScoreThreshold = settings.getDouble("search.errata_score_threshold", .5);
+        this.errataAdvisoryScoreThreshold = settings.getDouble("search.errata.advisory_score_threshold", .3);
         this.explainResults = settings.getBoolean("search.log.explain.results");
         IndexSearcher.setMaxClauseCount(MAX_CLAUSES);
     }
@@ -80,8 +83,10 @@ public class SearchService {
                 .orElseThrow(() -> new SearchException(Kind.INDEX, "Unknown index: " + indexName));
         IndexStore store = stores.get(indexName);
         Query query = parse(store, queryText, fineGrained);
+        // In loose mode, hits that match completely are never cut, see isAccepted
+        Query completeMatches = fineGrained ? null : parse(store, queryText, true);
         try {
-            return store.search(searcher -> run(searcher, definition, query, queryText));
+            return store.search(searcher -> run(searcher, definition, query, completeMatches, queryText));
         }
         catch (IndexSearcher.TooManyClauses e) {
             throw new SearchException(Kind.QUERY, "Query is too complex: " + queryText, e);
@@ -100,26 +105,30 @@ public class SearchService {
         }
     }
 
-    private List<Hit> run(IndexSearcher searcher, IndexDefinition definition, Query query, String queryText)
-            throws IOException {
+    private List<Hit> run(IndexSearcher searcher, IndexDefinition definition, Query query, Query completeMatches,
+            String queryText) throws IOException {
         int fetch = Math.max(1, Math.min(MAX_FETCHED_HITS, searcher.getIndexReader().maxDoc()));
         TopDocs top = searcher.search(query, fetch);
         String matchingField = MatchingField.fieldOf(query, queryText);
         String firstField = MatchingField.firstFieldName(queryText);
 
-        // Lucene 2 normalized all scores to a top score of 1 if the best score was above 1. The thresholds
-        // were chosen with that.
-        float scale = top.scoreDocs.length > 0 && top.scoreDocs[0].score > 1.0f ? 1.0f / top.scoreDocs[0].score : 1;
+        // Lucene 2 normalized all scores to a top score of 1 if the best score was above 1, the returned scores
+        // keep that. The thresholds are relative to the top score, see isScoreAcceptable.
+        float topScore = top.scoreDocs.length > 0 ? top.scoreDocs[0].score : 1;
+        float scale = topScore > 1.0f ? 1.0f / topScore : 1;
+
+        FixedBitSet complete = completeMatches == null ? null : matchingDocuments(searcher, completeMatches);
 
         List<Hit> hits = new ArrayList<>();
         for (int rank = 0; rank < top.scoreDocs.length; rank++) {
             ScoreDoc scoreDoc = top.scoreDocs[rank];
             float score = scoreDoc.score * scale;
-            if (!isScoreAcceptable(definition.name(), score, rank, firstField)) {
-                break;
-            }
             if (maxHits > 0 && hits.size() >= maxHits) {
                 break;
+            }
+            boolean isComplete = complete == null || complete.get(scoreDoc.doc);
+            if (!isComplete && !isScoreAcceptable(definition.name(), scoreDoc.score / topScore, rank, firstField)) {
+                continue;
             }
             Document doc = searcher.storedFields().document(scoreDoc.doc);
             Hit hit = definition.hit().apply(doc);
@@ -135,17 +144,51 @@ public class SearchService {
         return hits;
     }
 
-    private boolean isScoreAcceptable(String indexName, float score, int rank, String firstField) {
+    private static FixedBitSet matchingDocuments(IndexSearcher searcher, Query query) throws IOException {
+        FixedBitSet matches = new FixedBitSet(searcher.getIndexReader().maxDoc());
+        searcher.search(query, new SimpleCollector() {
+            private int docBase;
+
+            @Override
+            protected void doSetNextReader(LeafReaderContext context) {
+                docBase = context.docBase;
+            }
+
+            @Override
+            public void collect(int doc) {
+                matches.set(docBase + doc);
+            }
+
+            @Override
+            public ScoreMode scoreMode() {
+                return ScoreMode.COMPLETE_NO_SCORES;
+            }
+        });
+        return matches;
+    }
+
+    /**
+     * Cuts the weak tail of a loose search. A loose search matches every document that shares any n-gram with
+     * the query, so most of the tail is noise. Hits that match completely (all n-grams of the query, what a
+     * fine-grained search returns) are always kept, whatever field they match in. Other hits need a fraction of
+     * the top score, the first hits are always kept. The old server used absolute thresholds, which depended on
+     * how Lucene 2 normalized the score of a query and cut valid hits of queries with many clauses.
+     */
+    private boolean isScoreAcceptable(String indexName, float relativeScore, int rank, String firstField) {
+        if (rank < FIRST_HITS_EXEMPT_FROM_THRESHOLD) {
+            return true;
+        }
         switch (indexName) {
             case "server":
             case "hwdevice":
             case "snapshotTag":
             case "serverCustomInfo":
-                return score >= systemScoreThreshold;
+                return relativeScore >= systemScoreThreshold;
             case "errata":
-                return score >= ("name".equals(firstField) ? errataAdvisoryScoreThreshold : errataScoreThreshold);
+                return relativeScore >= ("name".equals(firstField) ? errataAdvisoryScoreThreshold
+                        : errataScoreThreshold);
             default:
-                return score >= MIN_SCORE && !(score < scoreThreshold && rank > FIRST_HITS_EXEMPT_FROM_THRESHOLD);
+                return relativeScore >= scoreThreshold;
         }
     }
 }
