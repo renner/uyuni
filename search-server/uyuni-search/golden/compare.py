@@ -9,10 +9,13 @@ Usage: compare.py [--old URL] [--new URL] [--verbose] [--only SUBSTRING]
 Seed the database first with seed.sql, see README.md.
 """
 import argparse
+import random
+import re
 import sys
 import time
 from datetime import datetime, timedelta, timezone
-from xmlrpc.client import Fault, ServerProxy
+from xml.parsers.expat import ExpatError
+from xmlrpc.client import Fault, ProtocolError, ServerProxy
 
 # sessions of seed.sql: users of org 1 and 2, and a session that does not exist
 SESSIONS = {"org1": "7000000000001", "org1-limited": "7000000000002", "org2": "7000000000003", "nobody": "7000000000099"}
@@ -22,6 +25,56 @@ AND_ARCHES = " AND (arch:x86_64 arch:noarch )"
 
 def minute(moment):
     return moment.strftime("%Y%m%d%H%M")
+
+
+def mutate(word, rng):
+    """A typical typo: a missing, a doubled, a replaced or a transposed character."""
+    position = rng.randrange(1, len(word) - 1)
+    kind = rng.choice(["delete", "double", "replace", "swap"])
+    if kind == "delete":
+        return word[:position] + word[position + 1:]
+    if kind == "double":
+        return word[:position] + word[position] + word[position:]
+    if kind == "replace":
+        return word[:position] + rng.choice("abcdefghijklmnopqrstuvwxyz") + word[position + 1:]
+    return word[:position] + word[position + 1] + word[position] + word[position + 2:]
+
+
+def real_package_queries(directory):
+    """Package queries from the names of real repositories, in the shapes of PackageSearchHelper."""
+    rng = random.Random(42)
+    names = open(f"{directory}/names.txt", encoding="utf-8").read().split("\n")
+    names = [n for n in names if len(n) > 4 and re.fullmatch(r"[A-Za-z0-9_.+-]+", n)]
+    terms = rng.sample(names, 45)
+    terms += ["kernel", "python", "devel", "firefox", "java", "postgresql", "systemd", "zypper", "docs", "lib",
+              "gcc", "vi", "qt", "go", "python311-pip", "libxml2-2", "glibc-2.38", "kernel-default-base",
+              "web browser", "text editor", "command line", "xml parser", "shared library", "development files"]
+    typed = [mutate(n, rng) for n in rng.sample(names, 25)]
+    for term in terms + typed:
+        for fine in (False, True):
+            yield ("package", f"(name:({term})^2 summary:({term}) filename:({term}))", fine, "org1")
+        yield ("package", f"(name:({term})^2 description:({term}) filename:({term})){AND_ARCHES}", False, "org1")
+        yield ("package", f"(name:({term}) filename:({term}))", False, "org2")
+
+
+def real_errata_queries(directory):
+    """Errata queries from real advisories, in the shapes of ErrataSearchAction."""
+    rng = random.Random(43)
+    rows = [line.split("\t") for line in open(f"{directory}/advisories.tsv", encoding="utf-8").read().split("\n")
+            if line]
+    words = ["kernel", "openssl", "security update", "curl", "firefox", "python", "important", "vulnerability",
+             "memory", "buffer overflow", "recommended update", "CVE-2024-2961", "denial of service", "libxml2"]
+    words += [mutate(w, rng) for w in ("kernel", "openssl", "firefox", "vulnerability", "python")]
+    for word in words:
+        for fine in (False, True):
+            yield ("errata", f"(description:({word}) topic:({word}) solution:({word}) notes:({word}) "
+                             f"product:({word}) name:({word}) synopsis:({word}))", fine, "org1")
+    for advisory, _ in rng.sample(rows, 20):
+        escaped = advisory.replace(":", "\\:")
+        for fine in (False, True):
+            yield ("errata", f"(name:({escaped}))", fine, "org1")
+    for advisory, _ in rng.sample(rows, 6):
+        yield ("errata", f"(name:({advisory.split(':')[0].replace(':', chr(92) + ':')}))", False, "org1")
 
 
 def package_queries():
@@ -118,6 +171,9 @@ def call(server, index, query, fine, session):
         return results, None, time.monotonic() - start
     except Fault as fault:
         return [], fault.faultCode, time.monotonic() - start
+    except (ExpatError, OSError, ProtocolError) as error:
+        # for example the old server answering nothing after an OutOfMemoryError
+        return [], f"no answer: {type(error).__name__}", time.monotonic() - start
 
 
 def key(index, result):
@@ -159,12 +215,18 @@ def main():
     parser.add_argument("--old", default="http://127.0.0.1:2828/RPC2")
     parser.add_argument("--new", default="http://127.0.0.1:2929/RPC2")
     parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("--real", metavar="DIR", help="use package and errata queries made from the real data "
+                        "of load.py in DIR (names.txt, advisories.tsv)")
     parser.add_argument("--only", default="", help="only requests whose query or index contains this text")
     args = parser.parse_args()
     old, new = ServerProxy(args.old), ServerProxy(args.new)
 
-    requests = [r for generator in (package_queries, errata_queries, system_queries, other_queries,
-                                    database_queries) for r in generator()]
+    generators = [system_queries, other_queries, database_queries]
+    if args.real:
+        generators = [lambda: real_package_queries(args.real), lambda: real_errata_queries(args.real)] + generators
+    else:
+        generators = [package_queries, errata_queries] + generators
+    requests = [r for generator in generators for r in generator()]
     requests = [r for r in requests if args.only in r[0] or args.only in r[1]]
     results = [compare(old, new, request, args.verbose) for request in requests]
 
