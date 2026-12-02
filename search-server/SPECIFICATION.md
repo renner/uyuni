@@ -376,7 +376,7 @@ A new implementation does not have to use this encoding internally, as long as t
 ### 5.5 Result post-processing
 
 1. Results are ordered by score, descending. `rank` is the index in that order.
-2. Hits below a score threshold are dropped, and the cut-off applies to all following hits (the list is sorted):
+2. Old server: hits below a score threshold are dropped, and the cut-off applies to all following hits (the list is sorted). The prototype changes this, see the decision below the list:
 
    | Index | Rule |
    |---|---|
@@ -390,8 +390,25 @@ A new implementation does not have to use this encoding internally, as long as t
    name in the query string). `matchingFieldValue` is the stored value of that field in the hit
    (`""` if not stored). The UI shows these to explain why a result matched.
 
-The prototype uses `ClassicSimilarity` (the TF-IDF of Lucene 2) and normalizes scores to a top score of 1 when the best
-score is above 1, as the old `Hits` did, so that the thresholds keep their meaning.
+The prototype uses `ClassicSimilarity` (the TF-IDF of Lucene 2) and normalizes the returned scores to a top score
+of 1 when the best score is above 1, as the old `Hits` did.
+
+**Decision: relative thresholds.** The absolute thresholds above depended on the score normalization of Lucene 2
+(coordination and query norm), which Lucene 9 no longer has. Copied over, they let all weak n-gram matches of a loose
+search pass (3.6 times more package hits than the old server, mostly noise), and in the other direction the old
+values cut valid errata hits of queries with many clauses. Measured against the old server on seeded data
+(`uyuni-search/golden`), the prototype uses these rules instead:
+
+- Only loose searches (`fineGrained=false`) are cut.
+- A hit that matches completely, meaning all n-grams of its terms are found (what a fine-grained search returns),
+  is always kept, whatever field it matches in.
+- Any other hit needs a fraction of the top score: `search.system_score_threshold` (0.5),
+  `search.errata.advisory_score_threshold` (0.3), `search.errata_score_threshold` (0.5), `search.score_threshold`
+  (0.5, packages and `xccdfIdent`). The first 10 hits are always kept.
+
+With these values the typo tolerance is the same or better than before (recall 0.93 against 0.80 for misspelled
+package names) with 28 instead of 71 non-matching hits per query. The values are to be checked on real package and
+system names.
 
 Scores are engine-specific. A different engine will not produce the same numbers, so the thresholds must be
 re-tuned empirically in the new implementation, using the golden tests of §10. Preserve the **ordering by relevance**
