@@ -37,8 +37,14 @@ public class DefaultSearchApi implements SearchApi {
     @Override
     public List<Hit> search(long sessionId, String indexName, String query, boolean fineGrained)
             throws SearchException {
-        List<Hit> hits = searchService.search(indexName, query, fineGrained);
-        return Visibility.isFiltered(indexName) ? visibility.filter(sessionId, indexName, hits) : hits;
+        // The first group with a visible hit is shown, see SearchService.searchInTiers
+        for (List<Hit> tier : searchService.searchInTiers(indexName, query, fineGrained)) {
+            List<Hit> hits = Visibility.isFiltered(indexName) ? visibility.filter(sessionId, indexName, tier) : tier;
+            if (!hits.isEmpty()) {
+                return hits;
+            }
+        }
+        return List.of();
     }
 
     @Override

@@ -53,6 +53,7 @@ public class SearchService {
     private final double errataScoreThreshold;
     private final double errataAdvisoryScoreThreshold;
     private final boolean explainResults;
+    private final int minQueryNgram;
 
     /**
      * @param storesIn the open indexes, by index name
@@ -68,6 +69,7 @@ public class SearchService {
         this.errataScoreThreshold = settings.getDouble("search.errata_score_threshold", .5);
         this.errataAdvisoryScoreThreshold = settings.getDouble("search.errata.advisory_score_threshold", .3);
         this.explainResults = settings.getBoolean("search.log.explain.results");
+        this.minQueryNgram = settings.getInt("search.min_query_ngram", 3);
         IndexSearcher.setMaxClauseCount(MAX_CLAUSES);
     }
 
@@ -79,12 +81,28 @@ public class SearchService {
      * @throws SearchException if the query is invalid or the index cannot be read
      */
     public List<Hit> search(String indexName, String queryText, boolean fineGrained) throws SearchException {
+        return searchInTiers(indexName, queryText, fineGrained).stream().filter(tier -> !tier.isEmpty()).findFirst()
+                .orElse(List.of());
+    }
+
+    /**
+     * Like {@link #search}, but without the decision which hits to show. A loose search has two groups, the hits
+     * that match completely and the near matches (what a misspelled word finds). The caller shows the first group
+     * that still has a hit after the visibility check. Deciding before it would show nothing to a user who cannot
+     * see the complete matches. A fine-grained search has one group.
+     * @param indexName an index name
+     * @param queryText the query in Lucene syntax
+     * @param fineGrained true to require all n-grams of a term
+     * @return the groups, each best hit first, in the order they are to be shown
+     * @throws SearchException if the query is invalid or the index cannot be read
+     */
+    public List<List<Hit>> searchInTiers(String indexName, String queryText, boolean fineGrained)
+            throws SearchException {
         IndexDefinition definition = IndexDefinitions.byName(definitions, indexName)
                 .orElseThrow(() -> new SearchException(Kind.INDEX, "Unknown index: " + indexName));
         IndexStore store = stores.get(indexName);
         Query query = parse(store, queryText, fineGrained);
-        // In loose mode, hits that match completely are never cut, see isAccepted
-        Query completeMatches = fineGrained ? null : parse(store, queryText, true);
+        Query completeMatches = fineGrained ? null : parseCompleteMatches(store, queryText);
         try {
             return store.search(searcher -> run(searcher, definition, query, completeMatches, queryText));
         }
@@ -105,8 +123,21 @@ public class SearchService {
         }
     }
 
-    private List<Hit> run(IndexSearcher searcher, IndexDefinition definition, Query query, Query completeMatches,
-            String queryText) throws IOException {
+    /** @return the query for the hits that match completely, or null if a short word makes that impossible */
+    private Query parseCompleteMatches(IndexStore store, String queryText) throws SearchException {
+        try {
+            UyuniQueryParser parser = UyuniQueryParser.forCompleteMatches("name", store.queryAnalyzer(),
+                    minQueryNgram);
+            Query query = parser.parse(queryText);
+            return parser.hasDroppedShortWord() ? null : query;
+        }
+        catch (ParseException | IndexSearcher.TooManyClauses e) {
+            throw new SearchException(Kind.QUERY, "Could not parse query: '" + queryText + "'", e);
+        }
+    }
+
+    private List<List<Hit>> run(IndexSearcher searcher, IndexDefinition definition, Query query,
+            Query completeMatches, String queryText) throws IOException {
         int fetch = Math.max(1, Math.min(MAX_FETCHED_HITS, searcher.getIndexReader().maxDoc()));
         TopDocs top = searcher.search(query, fetch);
         String matchingField = MatchingField.fieldOf(query, queryText);
@@ -118,16 +149,20 @@ public class SearchService {
         float scale = topScore > 1.0f ? 1.0f / topScore : 1;
 
         FixedBitSet complete = completeMatches == null ? null : matchingDocuments(searcher, completeMatches);
-
+        // Only a loose search has two groups and is cut (complete is null for a fine-grained one, its hits all
+        // match completely)
+        List<Hit> completeHits = new ArrayList<>();
         List<Hit> hits = new ArrayList<>();
         for (int rank = 0; rank < top.scoreDocs.length; rank++) {
             ScoreDoc scoreDoc = top.scoreDocs[rank];
             float score = scoreDoc.score * scale;
-            if (maxHits > 0 && hits.size() >= maxHits) {
-                break;
+            boolean isComplete = complete != null && complete.get(scoreDoc.doc);
+            List<Hit> group = isComplete ? completeHits : hits;
+            if (maxHits > 0 && group.size() >= maxHits) {
+                continue;
             }
-            boolean isComplete = complete == null || complete.get(scoreDoc.doc);
-            if (!isComplete && !isScoreAcceptable(definition.name(), scoreDoc.score / topScore, rank, firstField)) {
+            if (complete != null && !isComplete
+                    && !isScoreAcceptable(definition.name(), scoreDoc.score / topScore, rank, firstField)) {
                 continue;
             }
             Document doc = searcher.storedFields().document(scoreDoc.doc);
@@ -136,12 +171,12 @@ public class SearchService {
             hit.setScore(score);
             hit.setMatchingField(matchingField);
             hit.setMatchingFieldValue(MatchingField.valueOf(doc, matchingField));
-            hits.add(hit);
+            group.add(hit);
             if (explainResults && rank < EXPLAINED_HITS) {
                 LOG.debug("Hit {}: {}", hit, searcher.explain(query, scoreDoc.doc));
             }
         }
-        return hits;
+        return complete == null ? List.of(hits) : List.of(completeHits, hits);
     }
 
     private static FixedBitSet matchingDocuments(IndexSearcher searcher, Query query) throws IOException {
@@ -168,11 +203,10 @@ public class SearchService {
     }
 
     /**
-     * Cuts the weak tail of a loose search. A loose search matches every document that shares any n-gram with
-     * the query, so most of the tail is noise. Hits that match completely (all n-grams of the query, what a
-     * fine-grained search returns) are always kept, whatever field they match in. Other hits need a fraction of
-     * the top score, the first hits are always kept. The old server used absolute thresholds, which depended on
-     * how Lucene 2 normalized the score of a query and cut valid hits of queries with many clauses.
+     * The cut of the near matches of a loose search, the hits that do not match completely. A query that has
+     * no complete match is usually misspelled, and shares n-grams with many documents, so most of the tail is noise. A hit needs a fraction of the top
+     * score, the first hits are always kept. The old server used absolute thresholds, which depended on how
+     * Lucene 2 normalized the score of a query and cut valid hits of queries with many clauses.
      */
     private boolean isScoreAcceptable(String indexName, float relativeScore, int rank, String firstField) {
         if (rank < FIRST_HITS_EXEMPT_FROM_THRESHOLD) {

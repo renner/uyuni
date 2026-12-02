@@ -241,6 +241,55 @@ class SearchServiceTest {
     }
 
     @Test
+    void aFineGrainedSearchIsNeverCutBelowTheTopScore() throws IOException, SearchException {
+        for (int i = 0; i < 30; i++) {
+            fixture.addPackage(100 + i, "kernel-extra" + i, "1", "1", "x86_64", "Extra module");
+            fixture.addPackage(200 + i, "tool" + i, "1", "1", "x86_64", "Needs the kernel to run");
+        }
+        // the name is boosted, so the summary-only matches score far below the top and are beyond the first ten
+        List<Hit> hits = fixture.service.search("package", "(name:(kernel)^2 summary:(kernel))", true);
+        assertEquals(30, hits.stream().filter(h -> h.getName().startsWith("tool")).count());
+    }
+
+    @Test
+    void aLooseSearchShowsOnlyCompleteMatchesIfThereAreAny() throws IOException, SearchException {
+        fixture.addPackage(100, "kernel-extra", "1", "1", "x86_64", "Extra module");
+        fixture.addPackage(101, "lenox", "1", "1", "x86_64", "Shares only single letters with kernel");
+        List<Hit> hits = fixture.service.search("package", "name:(kernel)", false);
+        assertEquals(List.of("1", "100", "2"), hits.stream().map(Hit::getId).sorted().toList());
+    }
+
+    @Test
+    void aLooseSearchWithoutCompleteMatchShowsNearMatches() throws IOException, SearchException {
+        // a misspelled word
+        List<Hit> hits = fixture.service.search("package", "name:(kernal)", false);
+        assertTrue(hits.stream().anyMatch(h -> h.getName().equals("kernel-default")));
+    }
+
+    @Test
+    void allWordsInAFieldMustMatchForACompleteMatch() throws IOException, SearchException {
+        fixture.addPackage(100, "shared-library-extra", "1", "1", "x86_64", "x");
+        fixture.addPackage(101, "shared-thing", "1", "1", "x86_64", "x");
+        fixture.addPackage(102, "library-only", "1", "1", "x86_64", "x");
+        List<Hit> hits = fixture.service.search("package", "(name:(shared library)^2 summary:(shared library))",
+                false);
+        assertEquals(List.of("100"), hits.stream().map(Hit::getId).toList());
+        // with fine-grained search the words are alternatives, as before
+        assertEquals(3, ids("package", "name:(shared library)", true).size());
+    }
+
+    @Test
+    void aShortWordIsNoCompleteMatchAndDoesNotTurnTheRestOfTheQueryIntoOne() throws IOException,
+            SearchException {
+        fixture.addPackage(100, "vi", "1", "1", "x86_64", "The editor");
+        // If the word vi were left out of the query of the complete matches, it would find all x86_64 packages
+        // and show only those, kernel-default among them.
+        List<Hit> hits = fixture.service.search("package", "(name:(vi)^2 summary:(vi)) AND (arch:x86_64)", false);
+        assertTrue(hits.stream().anyMatch(h -> h.getId().equals("100")), "vi is found");
+        assertTrue(hits.stream().noneMatch(h -> h.getId().equals("1")), "kernel-default has no vi");
+    }
+
+    @Test
     void maxHitsLimitsTheList() throws Exception {
         fixture.close();
         Path other = Files.createTempDirectory(dir, "limited");

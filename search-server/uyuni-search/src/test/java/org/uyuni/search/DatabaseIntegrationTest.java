@@ -214,6 +214,33 @@ class DatabaseIntegrationTest {
     }
 
     @Test
+    void aLooseSearchFallsBackToNearMatchesWhenTheCompleteMatchesAreNotVisible() throws Exception {
+        seedSql("""
+                INSERT INTO rhnPackageName (id, name) VALUES (9003, 'zebrafish'), (9004, 'zebrafisch');
+                INSERT INTO rhnPackageEVR (id, version, release, evr)
+                    VALUES (9003, '1', '1', ROW(NULL, '1', '1', 'rpm')::evr_t),
+                           (9004, '2', '1', ROW(NULL, '2', '1', 'rpm')::evr_t);
+                INSERT INTO rhnPackage (id, name_id, evr_id, package_arch_id, package_size, checksum_id)
+                    VALUES (9103, 9003, 9003, 9001, 1, 9103), (9104, 9004, 9004, 9001, 1, 9104);
+                INSERT INTO rhnChannel (id, org_id, channel_arch_id, label, basedir, name, summary, channel_access)
+                    VALUES (9952, 2, 1, 'org2-public', '/', 'Org 2 public', 'x', 'public');
+                INSERT INTO rhnTrustedOrgs (org_id, org_trust_id) VALUES (2, 2);
+                INSERT INTO rhnChannelPackage (channel_id, package_id) VALUES (9952, 9103), (9951, 9104);
+                """);
+        server.getScheduler().runAllNow();
+
+        List<String> org1 = server.getApi().search(SESSION_ORG_1, "package", "name:(zebrafish)", false).stream()
+                .map(Hit::getName).toList();
+        List<String> org2 = server.getApi().search(SESSION_ORG_2, "package", "name:(zebrafish)", false).stream()
+                .map(Hit::getName).toList();
+        // org 2 sees the package that matches completely, and only that
+        assertEquals(List.of("zebrafish"), org2);
+        // org 1 cannot see it, so it gets the near match instead of nothing
+        assertTrue(org1.contains("zebrafisch"), org1.toString());
+        assertFalse(org1.contains("zebrafish"), org1.toString());
+    }
+
+    @Test
     void visibilityFailsClosedWhenTheDatabaseFails() throws Exception {
         server.getScheduler().runAllNow();
         sql("ALTER TABLE rhnUserServerPerms RENAME TO rhnUserServerPerms_away");
