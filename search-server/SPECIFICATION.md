@@ -263,6 +263,8 @@ Source: `listErrataFromId` (`errata.xml`).
   `issueDate`, `updateDate`, `notes`, `orgId`, `created`, `modified`, `lastModified`.
   **Known bug:** clients build queries on `notes` and `product` (`ErrataSearchAction.java` "all fields" mode), which therefore never match. A
   re-implementation should index them (improvement, §11); the observable change is only that more results appear.
+  The prototype indexes them as Std like the other free text fields. As n-gram text, a loose search matched every erratum
+  with an `e` or `n` in its notes.
 - Result `name` = advisory.
 - Only the first indexing of an errata is recorded (§7.4).
 
@@ -324,7 +326,10 @@ The original uses Lucene 2.x (`NGramTokenFilter`, `StandardAnalyzer`). The behav
   case-sensitive.
 - **Std** (errata `synopsis`, `description`, `topic`, `solution`): standard tokenization and lowercase,
   no n-grams.
-- The query is analyzed with the same analyzer as the field it targets.
+- The query is analyzed with the same analyzer as the field it targets. The prototype only differs in one point: a
+  word is expanded into n-grams of at least 3 characters (`search.min_query_ngram`, default 3), because the
+  1 and 2 character n-grams of a longer word match almost every document and only add noise. A word shorter than that
+  is searched as it is, it is an n-gram of the index as well. The index is unchanged.
 
 ### 5.2 Query syntax
 

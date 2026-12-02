@@ -10,6 +10,8 @@ import java.util.Map;
 import org.apache.lucene.analysis.Analyzer;
 import org.apache.lucene.analysis.CharArraySet;
 import org.apache.lucene.analysis.LowerCaseFilter;
+import org.apache.lucene.analysis.miscellaneous.ConditionalTokenFilter;
+import org.apache.lucene.analysis.tokenattributes.CharTermAttribute;
 import org.apache.lucene.analysis.TokenStream;
 import org.apache.lucene.analysis.Tokenizer;
 import org.apache.lucene.analysis.core.KeywordAnalyzer;
@@ -24,14 +26,31 @@ public final class Analyzers {
 
     private final int minNgram;
     private final int maxNgram;
+    private final int minTokenLengthToExpand;
 
     /**
      * @param minNgramIn shortest n-gram ({@code search.min_ngram})
      * @param maxNgramIn longest n-gram ({@code search.max_ngram})
      */
     public Analyzers(int minNgramIn, int maxNgramIn) {
+        this(minNgramIn, maxNgramIn, 0);
+    }
+
+    private Analyzers(int minNgramIn, int maxNgramIn, int minTokenLengthToExpandIn) {
         this.minNgram = minNgramIn;
         this.maxNgram = maxNgramIn;
+        this.minTokenLengthToExpand = minTokenLengthToExpandIn;
+    }
+
+    /**
+     * The analyzers to parse queries with. A word is only expanded into n-grams of at least
+     * {@code minQueryNgram} characters, shorter n-grams of a long word match almost everything and only add
+     * noise. A word shorter than that is searched as it is, it is also an n-gram of the index.
+     * @param minQueryNgram shortest n-gram of a query ({@code search.min_query_ngram})
+     * @return analyzers for queries, those for indexing are unchanged
+     */
+    public Analyzers forQueries(int minQueryNgram) {
+        return new Analyzers(Math.max(minNgram, minQueryNgram), maxNgram, Math.max(minNgram, minQueryNgram));
     }
 
     /**
@@ -93,6 +112,16 @@ public final class Analyzers {
     }
 
     private TokenStream grams(Tokenizer source) {
-        return new NGramTokenFilter(new LowerCaseFilter(source), minNgram, maxNgram, false);
+        TokenStream lowerCase = new LowerCaseFilter(source);
+        if (minTokenLengthToExpand == 0) {
+            return new NGramTokenFilter(lowerCase, minNgram, maxNgram, false);
+        }
+        CharTermAttribute term = lowerCase.addAttribute(CharTermAttribute.class);
+        return new ConditionalTokenFilter(lowerCase, input -> new NGramTokenFilter(input, minNgram, maxNgram, false)) {
+            @Override
+            protected boolean shouldFilter() {
+                return term.length() >= minTokenLengthToExpand;
+            }
+        };
     }
 }

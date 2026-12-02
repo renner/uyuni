@@ -56,11 +56,12 @@ public class SearchServer implements AutoCloseable {
                 settings.getInt("search.connection.maxPoolSize", 10));
         Analyzers analyzers = new Analyzers(settings.getInt("search.min_ngram", 1),
                 settings.getInt("search.max_ngram", 5));
+        Analyzers queryAnalyzers = analyzers.forQueries(settings.getInt("search.min_query_ngram", 3));
         Path indexDir = indexDirectory(settings);
         try {
             for (IndexDefinition definition : definitions) {
-                stores.put(definition.name(),
-                        new IndexStore(indexDir.resolve(definition.name()), definition.analyzer().apply(analyzers)));
+                stores.put(definition.name(), new IndexStore(indexDir.resolve(definition.name()),
+                        definition.analyzer().apply(analyzers), definition.analyzer().apply(queryAnalyzers)));
             }
         }
         catch (IOException | RuntimeException e) {

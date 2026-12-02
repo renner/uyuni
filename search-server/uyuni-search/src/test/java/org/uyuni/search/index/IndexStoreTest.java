@@ -14,6 +14,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Set;
 
+import org.apache.lucene.analysis.Analyzer;
 import org.apache.lucene.document.Document;
 import org.apache.lucene.document.Field;
 import org.apache.lucene.document.StringField;
@@ -35,7 +36,8 @@ class IndexStoreTest {
     }
 
     private IndexStore open() throws IOException {
-        return new IndexStore(dir.resolve("package"), new Analyzers(1, 5).keyword());
+        Analyzer keyword = new Analyzers(1, 5).keyword();
+        return new IndexStore(dir.resolve("package"), keyword, keyword);
     }
 
     @Test

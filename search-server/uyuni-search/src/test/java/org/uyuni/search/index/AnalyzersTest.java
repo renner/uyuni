@@ -42,6 +42,16 @@ class AnalyzersTest {
     }
 
     @Test
+    void queriesDoNotUseShortNgramsOfLongWords() throws IOException {
+        Analyzers forQueries = analyzers.forQueries(3);
+        assertEquals(List.of("abc", "abcd", "abcde", "bcd", "bcde", "bcdef", "cde", "cdef", "cdefg", "def", "defg",
+                "efg"), tokens(forQueries.ngram(), "Abcdefg"));
+        // words shorter than the minimum stay as they are, they are n-grams of the index as well
+        assertEquals(List.of("db", "7", "abc", "abcd", "bcd"), tokens(forQueries.ngram(), "db 7 abcd"));
+        assertEquals(tokens(analyzers.ngram(), "abcdefg"), tokens(analyzers.forQueries(1).ngram(), "abcdefg"));
+    }
+
+    @Test
     void everyWordIsExpandedSeparately() throws IOException {
         List<String> tokens = tokens(analyzers.ngram(), "ab cd");
         assertEquals(List.of("a", "ab", "b", "c", "cd", "d"), tokens);

@@ -66,6 +66,7 @@ public final class IndexStore implements Closeable {
     }
 
     private final Analyzer analyzer;
+    private final Analyzer queryAnalyzer;
     private final Directory directory;
     private final IndexWriter writer;
     private final SearcherManager searchers;
@@ -74,11 +75,13 @@ public final class IndexStore implements Closeable {
     /**
      * Opens or creates the index.
      * @param path the directory of this index
-     * @param analyzerIn the analyzer of the index, used for indexing and for parsing queries
+     * @param analyzerIn the analyzer of the index, used for indexing
+     * @param queryAnalyzerIn the analyzer for parsing queries, must produce terms that exist in the index
      * @throws IOException on index errors
      */
-    public IndexStore(Path path, Analyzer analyzerIn) throws IOException {
+    public IndexStore(Path path, Analyzer analyzerIn, Analyzer queryAnalyzerIn) throws IOException {
         this.analyzer = analyzerIn;
+        this.queryAnalyzer = queryAnalyzerIn;
         Files.createDirectories(path);
         Directory dir = FSDirectory.open(path);
         if (!isCurrentFormat(dir)) {
@@ -136,9 +139,9 @@ public final class IndexStore implements Closeable {
         }
     }
 
-    /** @return the analyzer of this index */
-    public Analyzer analyzer() {
-        return analyzer;
+    /** @return the analyzer for parsing queries on this index */
+    public Analyzer queryAnalyzer() {
+        return queryAnalyzer;
     }
 
     /**

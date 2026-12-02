@@ -98,7 +98,7 @@ public class SearchService {
 
     private Query parse(IndexStore store, String queryText, boolean fineGrained) throws SearchException {
         try {
-            return new UyuniQueryParser("name", store.analyzer(), fineGrained).parse(queryText);
+            return new UyuniQueryParser("name", store.queryAnalyzer(), fineGrained).parse(queryText);
         }
         catch (ParseException | IndexSearcher.TooManyClauses e) {
             throw new SearchException(Kind.QUERY, "Could not parse query: '" + queryText + "'", e);

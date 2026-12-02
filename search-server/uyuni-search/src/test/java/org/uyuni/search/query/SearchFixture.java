@@ -28,9 +28,10 @@ final class SearchFixture implements AutoCloseable {
 
     SearchFixture(Path dir, Settings settings) throws IOException {
         Analyzers analyzers = new Analyzers(1, 5);
+        Analyzers queryAnalyzers = analyzers.forQueries(settings.getInt("search.min_query_ngram", 3));
         for (IndexDefinition definition : definitions) {
-            stores.put(definition.name(),
-                    new IndexStore(dir.resolve(definition.name()), definition.analyzer().apply(analyzers)));
+            stores.put(definition.name(), new IndexStore(dir.resolve(definition.name()),
+                    definition.analyzer().apply(analyzers), definition.analyzer().apply(queryAnalyzers)));
         }
         service = new SearchService(stores, definitions, settings);
     }
