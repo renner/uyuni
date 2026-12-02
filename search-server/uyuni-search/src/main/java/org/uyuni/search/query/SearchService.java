@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.function.UnaryOperator;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -44,6 +45,8 @@ public class SearchService {
     private static final int MAX_CLAUSES = 65_536;
     private static final int EXPLAINED_HITS = 10;
     private static final int FIRST_HITS_EXEMPT_FROM_THRESHOLD = 10;
+    /** Near matches below this fraction of the top score are never returned, the user may not see the top. */
+    private static final float PRE_CUT = 0.1f;
 
     private final Map<String, IndexStore> stores;
     private final List<IndexDefinition> definitions;
@@ -81,9 +84,18 @@ public class SearchService {
      * @throws SearchException if the query is invalid or the index cannot be read
      */
     public List<Hit> search(String indexName, String queryText, boolean fineGrained) throws SearchException {
-        return searchInTiers(indexName, queryText, fineGrained).stream().filter(tier -> !tier.isEmpty()).findFirst()
+        return searchInTiers(indexName, queryText, fineGrained).stream()
+                .map(tier -> tier.cut().apply(tier.hits())).filter(hits -> !hits.isEmpty()).findFirst()
                 .orElse(List.of());
     }
+
+    /**
+     * A group of hits, in the order they are to be shown.
+     * @param hits the hits, best first
+     * @param cut drops the weak hits of the hits that remain after the visibility check. It has to run after it,
+     * as the threshold is a fraction of the best hit that the user can see.
+     */
+    public record Tier(List<Hit> hits, UnaryOperator<List<Hit>> cut) { }
 
     /**
      * Like {@link #search}, but without the decision which hits to show. A loose search has two groups, the hits
@@ -93,10 +105,10 @@ public class SearchService {
      * @param indexName an index name
      * @param queryText the query in Lucene syntax
      * @param fineGrained true to require all n-grams of a term
-     * @return the groups, each best hit first, in the order they are to be shown
+     * @return the groups, in the order they are to be shown
      * @throws SearchException if the query is invalid or the index cannot be read
      */
-    public List<List<Hit>> searchInTiers(String indexName, String queryText, boolean fineGrained)
+    public List<Tier> searchInTiers(String indexName, String queryText, boolean fineGrained)
             throws SearchException {
         IndexDefinition definition = IndexDefinitions.byName(definitions, indexName)
                 .orElseThrow(() -> new SearchException(Kind.INDEX, "Unknown index: " + indexName));
@@ -136,7 +148,7 @@ public class SearchService {
         }
     }
 
-    private List<List<Hit>> run(IndexSearcher searcher, IndexDefinition definition, Query query,
+    private List<Tier> run(IndexSearcher searcher, IndexDefinition definition, Query query,
             Query completeMatches, String queryText) throws IOException {
         int fetch = Math.max(1, Math.min(MAX_FETCHED_HITS, searcher.getIndexReader().maxDoc()));
         TopDocs top = searcher.search(query, fetch);
@@ -161,8 +173,7 @@ public class SearchService {
             if (maxHits > 0 && group.size() >= maxHits) {
                 continue;
             }
-            if (complete != null && !isComplete
-                    && !isScoreAcceptable(definition.name(), scoreDoc.score / topScore, rank, firstField)) {
+            if (complete != null && !isComplete && scoreDoc.score / topScore < PRE_CUT) {
                 continue;
             }
             Document doc = searcher.storedFields().document(scoreDoc.doc);
@@ -176,7 +187,12 @@ public class SearchService {
                 LOG.debug("Hit {}: {}", hit, searcher.explain(query, scoreDoc.doc));
             }
         }
-        return complete == null ? List.of(hits) : List.of(completeHits, hits);
+        UnaryOperator<List<Hit>> keepAll = visible -> visible;
+        if (complete == null) {
+            return List.of(new Tier(hits, keepAll));
+        }
+        return List.of(new Tier(completeHits, keepAll),
+                new Tier(hits, visible -> cutNearMatches(definition.name(), firstField, visible)));
     }
 
     private static FixedBitSet matchingDocuments(IndexSearcher searcher, Query query) throws IOException {
@@ -204,25 +220,41 @@ public class SearchService {
 
     /**
      * The cut of the near matches of a loose search, the hits that do not match completely. A query that has
-     * no complete match is usually misspelled, and shares n-grams with many documents, so most of the tail is noise. A hit needs a fraction of the top
-     * score, the first hits are always kept. The old server used absolute thresholds, which depended on how
-     * Lucene 2 normalized the score of a query and cut valid hits of queries with many clauses.
+     * no complete match is usually misspelled, and shares n-grams with many documents, so most of the tail is
+     * noise. A hit needs a fraction of the score of the best hit, the first hits are always kept. The old server
+     * used absolute thresholds, which depended on how Lucene 2 normalized the score of a query and cut valid
+     * hits of queries with many clauses.
+     * @param indexName the index
+     * @param firstField the first field of the query, the old server cut advisory names by another threshold
+     * @param hits the near matches that the user may see, best first
+     * @return the hits that remain
      */
-    private boolean isScoreAcceptable(String indexName, float relativeScore, int rank, String firstField) {
-        if (rank < FIRST_HITS_EXEMPT_FROM_THRESHOLD) {
-            return true;
+    List<Hit> cutNearMatches(String indexName, String firstField, List<Hit> hits) {
+        if (hits.isEmpty()) {
+            return hits;
         }
+        double threshold = thresholdOf(indexName, firstField);
+        float top = hits.get(0).getScore();
+        List<Hit> kept = new ArrayList<>();
+        for (int position = 0; position < hits.size(); position++) {
+            if (position < FIRST_HITS_EXEMPT_FROM_THRESHOLD || hits.get(position).getScore() >= threshold * top) {
+                kept.add(hits.get(position));
+            }
+        }
+        return kept;
+    }
+
+    private double thresholdOf(String indexName, String firstField) {
         switch (indexName) {
             case "server":
             case "hwdevice":
             case "snapshotTag":
             case "serverCustomInfo":
-                return relativeScore >= systemScoreThreshold;
+                return systemScoreThreshold;
             case "errata":
-                return relativeScore >= ("name".equals(firstField) ? errataAdvisoryScoreThreshold
-                        : errataScoreThreshold);
+                return "name".equals(firstField) ? errataAdvisoryScoreThreshold : errataScoreThreshold;
             default:
-                return relativeScore >= scoreThreshold;
+                return scoreThreshold;
         }
     }
 }

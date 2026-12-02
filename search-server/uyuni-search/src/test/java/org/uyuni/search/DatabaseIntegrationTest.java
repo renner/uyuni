@@ -241,6 +241,36 @@ class DatabaseIntegrationTest {
     }
 
     @Test
+    void nearMatchesAreCutRelativeToTheBestOneTheUserCanSee() throws Exception {
+        // Twelve near matches that only org 2 can see score far above the one that org 1 can see. Cut before the
+        // visibility check, the user of org 1 would get nothing.
+        seedSql("""
+                INSERT INTO rhnPackageName (id, name)
+                    SELECT 9100 + g, 'abcdefghi' || g FROM generate_series(1, 12) g;
+                INSERT INTO rhnPackageName (id, name) VALUES (9200, 'abcdexyzij');
+                INSERT INTO rhnPackageEVR (id, version, release, evr)
+                    SELECT 9100 + g, g::text, '1', ROW(NULL, g::text, '1', 'rpm')::evr_t
+                      FROM generate_series(1, 13) g;
+                INSERT INTO rhnPackage (id, name_id, evr_id, package_arch_id, package_size, checksum_id)
+                    SELECT 9300 + g, 9100 + g, 9100 + g, 9001, 1, 9300 + g FROM generate_series(1, 12) g;
+                INSERT INTO rhnPackage (id, name_id, evr_id, package_arch_id, package_size, checksum_id)
+                    VALUES (9313, 9200, 9113, 9001, 1, 9313);
+                INSERT INTO rhnChannel (id, org_id, channel_arch_id, label, basedir, name, summary, channel_access)
+                    VALUES (9952, 2, 1, 'org2-public', '/', 'Org 2 public', 'x', 'public');
+                INSERT INTO rhnTrustedOrgs (org_id, org_trust_id) VALUES (2, 2);
+                INSERT INTO rhnChannelPackage (channel_id, package_id)
+                    SELECT 9952, 9300 + g FROM generate_series(1, 12) g;
+                INSERT INTO rhnChannelPackage (channel_id, package_id) VALUES (9951, 9313);
+                """);
+        server.getScheduler().runAllNow();
+
+        List<String> org1 = server.getApi().search(SESSION_ORG_1, "package", "name:(abcdefghij)", false).stream()
+                .map(Hit::getName).toList();
+        assertEquals(List.of("abcdexyzij"), org1);
+        assertEquals(12, server.getApi().search(SESSION_ORG_2, "package", "name:(abcdefghij)", false).size());
+    }
+
+    @Test
     void visibilityFailsClosedWhenTheDatabaseFails() throws Exception {
         server.getScheduler().runAllNow();
         sql("ALTER TABLE rhnUserServerPerms RENAME TO rhnUserServerPerms_away");

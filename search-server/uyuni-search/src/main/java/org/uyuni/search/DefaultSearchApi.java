@@ -38,8 +38,10 @@ public class DefaultSearchApi implements SearchApi {
     public List<Hit> search(long sessionId, String indexName, String query, boolean fineGrained)
             throws SearchException {
         // The first group with a visible hit is shown, see SearchService.searchInTiers
-        for (List<Hit> tier : searchService.searchInTiers(indexName, query, fineGrained)) {
-            List<Hit> hits = Visibility.isFiltered(indexName) ? visibility.filter(sessionId, indexName, tier) : tier;
+        for (SearchService.Tier tier : searchService.searchInTiers(indexName, query, fineGrained)) {
+            List<Hit> visible = Visibility.isFiltered(indexName)
+                    ? visibility.filter(sessionId, indexName, tier.hits()) : tier.hits();
+            List<Hit> hits = tier.cut().apply(visible);
             if (!hits.isEmpty()) {
                 return hits;
             }
