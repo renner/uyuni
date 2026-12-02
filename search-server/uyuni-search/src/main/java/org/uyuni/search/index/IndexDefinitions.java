@@ -86,7 +86,7 @@ public final class IndexDefinitions {
         return new IndexDefinition(ERRATA, "errata", "errata", ID,
                 a -> {
                     Map<String, org.apache.lucene.analysis.Analyzer> fields = keywords(a, ID, "advisoryName");
-                    for (String field : List.of("synopsis", "description", "topic", "solution")) {
+                    for (String field : List.of("synopsis", "description", "topic", "solution", "notes", "product")) {
                         fields.put(field, a.standard());
                     }
                     return Analyzers.perField(a.ngram(), fields);

@@ -120,6 +120,8 @@ class SearchServiceTest {
     void errataTextIsTokenizedWithoutNgrams() throws SearchException {
         assertEquals(List.of("10"), ids("errata", "(description:(kernel))", true));
         assertTrue(ids("errata", "(description:(erne))", true).isEmpty());
+        // notes and product are free text as well, a single letter must not match them
+        assertTrue(ids("errata", "(notes:(kernel) product:(kernel))", false).isEmpty());
     }
 
     @Test

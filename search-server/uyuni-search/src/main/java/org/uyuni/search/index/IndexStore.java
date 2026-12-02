@@ -48,7 +48,7 @@ import org.apache.lucene.util.BytesRef;
 public final class IndexStore implements Closeable {
 
     /** Increase when the analysis or the document layout changes, so that all indexes are rebuilt. */
-    static final String FORMAT = "1";
+    static final String FORMAT = "2";
 
     private static final Logger LOG = LogManager.getLogger(IndexStore.class);
     private static final String FORMAT_KEY = "uyuni-search.format";
