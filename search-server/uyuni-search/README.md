@@ -50,8 +50,9 @@ Logs go to stdout. `GET /healthz` reports document counts and the state of the i
 ## Differences to the old server
 
 - Lucene 9.12 instead of 2.4.1, with `ClassicSimilarity` (the TF-IDF of Lucene 2). Scores are not the same
-  numbers, so the thresholds changed: they are fractions of the top score, only loose searches are cut, and hits
-  that match completely are always kept (spec section 5.5). Defaults 0.5, errata advisories 0.3.
+  numbers, so the thresholds changed (spec section 5.5): a loose search returns the hits that match completely
+  and, only if the user can see none, the near matches above a fraction of the best visible score (0.5, advisories
+  0.3). A fine-grained search is not cut.
 - Fixed defects: D1 (errata notes and product), D2/D3 (changed and deleted packages and errata), D4 (no
   duplicates, runs of one index never overlap), D5 (database clock), D6, D7, D8, D9 (epoch), D10 (one visibility
   query per request with an array parameter), D11 (dead code). `search.max_hits_returned` caps the list exactly.

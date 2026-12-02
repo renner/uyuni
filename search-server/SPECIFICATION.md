@@ -430,16 +430,22 @@ search pass (3.6 times more package hits than the old server, mostly noise), and
 values cut valid errata hits of queries with many clauses. Measured against the old server on seeded data
 (`uyuni-search/golden`), the prototype uses these rules instead:
 
-- Only loose searches (`fineGrained=false`) are cut.
-- A hit that matches completely, meaning all n-grams of its terms are found (what a fine-grained search returns),
-  is always kept, whatever field it matches in.
-- Any other hit needs a fraction of the top score: `search.system_score_threshold` (0.5),
-  `search.errata.advisory_score_threshold` (0.3), `search.errata_score_threshold` (0.5), `search.score_threshold`
-  (0.5, packages and `xccdfIdent`). The first 10 hits are always kept.
+- Only loose searches (`fineGrained=false`) are cut. A fine-grained search returns everything that matches
+  completely.
+- A loose search has two groups of hits, and returns the **first group that has a hit the user may see**: first the
+  hits that match completely (all n-grams of every word, and all words searched in the same field, as the result
+  of the fine-grained search of the same query), then the near matches, which is what a misspelled word finds.
+  Deciding before the visibility check would show nothing to a user who cannot see the complete matches.
+- A word shorter than 3 characters (`search.min_query_ngram`) never makes a complete match: it is part of every name
+  that contains these letters, `vi` of `device`, and the index cannot tell a whole word from a fragment.
+- A near match needs a fraction of the score of the best hit **that the user may see**: `search.system_score_threshold`
+  (0.5), `search.errata.advisory_score_threshold` (0.3), `search.errata_score_threshold` (0.5),
+  `search.score_threshold` (0.5, packages and `xccdfIdent`). The first 10 are always kept. Before the visibility
+  check, hits below 10 percent of the top score are dropped, to bound the number of ids that are checked.
 
-With these values the typo tolerance is the same or better than before (recall 0.93 against 0.80 for misspelled
-package names) with 28 instead of 71 non-matching hits per query. The values are to be checked on real package and
-system names.
+Measured on real data (§10.1), packages of openSUSE Leap, loose search, per query: spelled correctly, recall 1.00 and
+0 non-matching hits (old server: 1.00 and 191); misspelled, recall 0.87 and 42 non-matching hits (old server: 0.92
+and 380). A loose search for `qt` returns 2.8 thousand hits in 0.17 seconds, the old server 84 thousand in 10 seconds.
 
 Scores are engine-specific. A different engine will not produce the same numbers, so the thresholds must be
 re-tuned empirically in the new implementation, using the golden tests of §10. Preserve the **ordering by relevance**
@@ -696,27 +702,46 @@ Status of the prototype:
   for two overlapping runs of the same index through `admin.updateIndex`, for a restart in the middle of a run, or for a
   failing stale-document query.
 
-### 10.1 Validation on real data (open)
+### 10.1 Validation on real data
 
-The comparison of the prototype with the old server (`uyuni-search/golden`) ran only on synthetic data: 20000
-packages, 3000 errata and 500 systems with regular names. The tuning of §5.5 (relative thresholds of 0.5 and 0.3,
-query n-grams of at least 3 characters) rests on it, and on 19 package, 11 system and 11 errata queries. Before the
-values are fixed, repeat the comparison with real data:
+**Done for packages and errata.** `uyuni-search/golden/real` loads the metadata of openSUSE Leap 15.6 (base,
+non-OSS, updates) and 16.0 into the seeded database: 322139 packages of all architectures, 5153 advisories and 21062
+CVEs, spread over channels of two organizations, one private, and some packages in no channel. It replays 558
+requests built from real names, with misspellings, hyphens with digits (`python311-pip`, `libxml2-2`), short words
+and phrases, and measures recall and noise (`measure.py`). What it found, and what was changed because of it:
 
-- **Packages and errata:** the names, summaries and descriptions of a real distribution (for example the repository
-  metadata of openSUSE Leap), and its real advisories. Real names are irregular (`kernel-default-base`, `libxml2-2`,
-  `python311-pip`), and real data has many more near-duplicates of one name.
-- **Systems:** hostnames, hardware and custom info of a real installation, anonymized. Check names with several `-`
-  and `.`.
-- **Queries:** take real search strings from the logs of a running server (`Performing system search`, the
-  `index.search` calls) instead of inventing them. Include misspellings and 1 to 2 character searches.
-- **Questions to answer:** does a threshold of 0.5 cut hits that users expect (summary-only matches in loose mode)?
-  Is the result count of loose searches acceptable for the Java side, which passes all ids to an SQL `IN` list? Is
-  the typo tolerance without 1 and 2 character n-grams good enough? Do hyphens and digits (`asset-12`, `python3`,
-  `libxml2`) behave as users expect, now that the tokenizer splits them?
-- **Size:** also measure indexing time, memory and the time of one search on hundreds of thousands of packages. The
-  prototype indexed 200000 packages in 16 seconds with a 512 MB heap, but searches that match all of them take about a
-  second.
+- Every complete match in a loose search was kept, which flooded multi-word queries (`shared library`, 46 thousand
+  hits against 3.7 thousand), advisory ids (all 2456 visible advisories, as their ids share most words) and two
+  letter words (`vi`, `lib`). The two groups of §5.5 and the minimum word length came from this.
+- A threshold applied before the visibility check can leave a user without a hit. The cut is made after it now.
+- Fine-grained results of the new server contain complete matches that the old server dropped by its score cut-off,
+  for example `kernel` in the summary of `pcfclock-kmp-default`.
+- The real schema is stricter than the synthetic seed: empty descriptions are rejected, and text columns have a
+  length limit.
+
+**Weaknesses of the old server seen on the way:**
+
+- Out of memory on searches with tens of thousands of hits (the default of 512 MB), the server answers nothing.
+- Loose searches take 5 to 10 seconds where they match 80 thousand packages.
+- Indexing 322 thousand packages takes about 12 minutes, the prototype needs under 2 minutes.
+- The same documents are indexed again whenever the checkpoint is gone (D4), and the hit counts of snapshot tags
+  grew on unchanged data (D13).
+- Two servers must not share the table `rhnIndexerWork`: each skips what the other has indexed. A comparison needs
+  a database copy for each.
+
+**Still open:**
+
+- **Systems and custom data** are synthetic. Check names with several `-` and `.`, and real hardware and custom
+  info of an anonymized installation.
+- **Real search strings** from the logs of a running server (`Performing system search`, the `index.search` calls)
+  instead of generated ones. The distribution of real queries decides whether the thresholds are right.
+- **The web UI.** The paths of the Java server (`PackageSearchHelper`, `ErrataSearchAction`, the system search) have
+  not been run against the prototype. This is the integration test of the dev container.
+- **Whether a threshold of 0.5 cuts hits that users expect**, such as summary-only matches in a loose search when
+  a query has complete matches in names only.
+- **Whole-word ranking.** A short word cannot be told from a fragment (§5.5). An extra field of whole words, ranked
+  higher, would fix that and make `vi` find `vi` and `vim` before `device`.
+- **Size beyond 322 thousand packages**, and memory with the default heap of 512 MB under concurrent searches.
 
 ## 11. Possible improvements
 
@@ -855,9 +880,8 @@ state; nothing in Phase 1 or 2 is wasted, because the API of §12 is engine-neut
    should expect the corrected behavior.
 3. (Resolved by D2/D3 if accepted) packages and errata start tracking updates and deletions.
 4. Whether result scores are part of the contract (today: returned, but only used for ordering by the Java side).
-5. The values of the relative score thresholds of §5.5 (0.5, advisories 0.3), to be checked on real data (§10.1). In
-   particular whether hits that match completely only in a lower weighted field, such as the summary of a package,
-   belong in the result of a loose search.
+5. The values of the relative score thresholds of §5.5 (0.5, advisories 0.3). Checked on real package and advisory
+   data (§10.1), not on real search strings, systems and the web UI.
 6. Errata typo tolerance. The text fields of an erratum are searched word by word, as before, so a misspelled word
    finds nothing. N-grams would find it, but measured on the seeded data they add noise. Keep, or add fuzzy matching.
 7. A default for `search.max_hits_returned` (today 0, unlimited, with at most 100000 hits fetched per query). The
