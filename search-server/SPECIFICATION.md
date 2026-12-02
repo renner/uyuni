@@ -200,7 +200,8 @@ Additional members, for specific indexes only:
 - `serverCustomInfo`: `serverId`, `value`.
 
 Clients read `id` and `name` (and `uuid`, `matchingField*`, and the extras above). A new implementation
-may add fields but must not remove or rename any.
+may add fields but must not remove or rename any. The Java callers do not interpret the `id` of `serverCustomInfo`
+results (they read `serverId` and `value`), so its format may change (§4.6).
 
 ### 3.4 Index names versus task names
 
@@ -295,8 +296,9 @@ Result `name` = `description`.
 
 Source: `getSnapshotTagByIdOrDate` (`snapshot_tag.xml`). The unique key `uniqId` is a composite id of
 `(serverId, snapshotId)` computed by `SnapshotTag.makeUniqId`. Fields (keyword): `snapshotId`, `tagNameId`,
-`serverId`, `orgId`, `created`, `modified`. Text: `name`. The document `id` is the composite id
-(the same value as `uniqId`), not the tag id from the SQL. Clients use `serverId`/`snapshotId`.
+`serverId`, `orgId`, `created`, `modified`. Text: `name`. The document `id` is the tag id from the SQL
+(`rhnTag.id`), several snapshots can share it. The composite id is only the unique key `uniqId`, which the old
+server indexes as n-gram text (D13). Clients use `serverId`/`snapshotId`.
 Result `name` = tag name.
 
 ### 4.6 `serverCustomInfo`
@@ -393,7 +395,9 @@ A new implementation does not have to use this encoding internally, as long as t
 3. `search.max_hits_returned` (0 = unlimited) caps the list.
 4. `matchingField` is the field of the first term of the rewritten query (falling back to the first field
    name in the query string). `matchingFieldValue` is the stored value of that field in the hit
-   (`""` if not stored). The UI shows these to explain why a result matched.
+   (`""` if not stored). The UI shows these to explain why a result matched. Note that the field is decided by the
+   query alone: it is the same for every hit of a request, even if a hit matched in another field. Only the value
+   is per hit. A per-hit matching field would explain the results better (§11, item 10).
 
 The prototype uses `ClassicSimilarity` (the TF-IDF of Lucene 2) and normalizes the returned scores to a top score
 of 1 when the best score is above 1, as the old `Hits` did.
@@ -628,7 +632,7 @@ alias for operators (§2, §7.6) for at least one release. The configuration key
 
 Items 1 to 3 are in scope of Phase 1 (they do not change the contract). The rest are candidates for planning.
 
-1. **Fix the known defects** D1 to D11 of §11.1 (none changes the wire contract).
+1. **Fix the known defects** D1 to D15 of §11.1 (none changes the wire contract).
 2. **Reliable change detection:** use database timestamps only (`SELECT now()` at the start of the run as the new
    checkpoint, not the app clock), and write the checkpoint only after the batch is committed. Or reindex by comparing
    `modified` columns, or a change-log table.
@@ -647,6 +651,8 @@ Items 1 to 3 are in scope of Phase 1 (they do not change the contract). The rest
    filtering for `hwdevice`, `snapshotTag`, `serverCustomInfo` and `xccdfIdent` in the server, a bounded result size.
 9. **Remove dead code and config:** `search.doc.limit_results`, the `lang` parameter, the `BooleanQuery.TooManyClauses` retry loop, unused `maxPackageId`/`maxErrataId`/`maxServerId` queries,
    the nutch reference.
+10. **Per-hit matching field:** report the field each hit matched in, not the first field of the query, so that the
+    UI can show why a hit was found (§5.5, item 4). The `matchingField` member stays, it only becomes correct.
 
 ### 11.1 Known defects (candidates to fix in the re-implementation)
 
@@ -668,6 +674,10 @@ user-visible effect. IDs are stable so they can be referenced in issues and comm
 | D9 | `package` documents define `epoch` as keyword, but the task never fills it (§4.1) | Fill it from `rhnPackageEVR.epoch`, or drop it | Searches on `epoch:` work, if anything uses them |
 | D10 | Visibility checks use IN lists in batches of 1000, a leftover of an Oracle limit (§6) | One query per request using an array parameter (like the recent package-lookup fix) | Faster large result sets |
 | D11 | Dead code and config: `search.doc.limit_results` (read but unused), the `lang` parameters, the `TooManyClauses` retry loop, unused `max*Id` queries | Remove | None |
+| D12 | The document builders call `String.valueOf` on column values, so a database NULL is indexed as the text `null` | Skip null and empty values | A search for the word `null` no longer matches |
+| D13 | `snapshotTag`: the unique key `uniqId` is indexed as n-gram text, so the lookup of an existing document by that key never finds it and every run adds the same documents again. Observed: the hit counts of one query grew from 849 to 1516 on unchanged data | Index `uniqId` as keyword, upsert by it | No duplicate hits |
+| D14 | `search.max_hits_returned` cuts after the hit with that index, so one hit too many is returned | Cut at the configured number | One hit fewer |
+| D15 | Errata text fields use `StandardAnalyzer` with the English stop words. A query for a stop word (`the`) has no terms and the clause is dropped | Analyze without stop words | Such words can be searched |
 
 **Decision (D2, D3): fix them.** Stale content in the package and errata results is not wanted. The
 regression risk is low, because the fix reuses the pattern the `server` job has used for years. Both tables
@@ -747,8 +757,19 @@ state; nothing in Phase 1 or 2 is wasted, because the API of §12 is engine-neut
 
 1. Index engine: current Lucene on a modern JVM for Phase 1 (recommended), which keeps the query behavior of §5. PostgreSQL full-text search
    is a Phase 3 evaluation (§12.1). The sections of this spec are otherwise engine-neutral.
-2. Which of the defects D1 to D11 (§11.1) are fixed in the re-implementation. Recommended: all of them, since
+2. Which of the defects D1 to D15 (§11.1) are fixed in the re-implementation. Recommended: all of them, since
    none changes the contract. They should be separate, individually testable changes, and the golden tests of §10
    should expect the corrected behavior.
 3. (Resolved by D2/D3 if accepted) packages and errata start tracking updates and deletions.
 4. Whether result scores are part of the contract (today: returned, but only used for ordering by the Java side).
+5. The values of the relative score thresholds of §5.5 (0.5, advisories 0.3), to be checked on real data (§10.1). In
+   particular whether hits that match completely only in a lower weighted field, such as the summary of a package,
+   belong in the result of a loose search.
+6. Errata typo tolerance. The text fields of an erratum are searched word by word, as before, so a misspelled word
+   finds nothing. N-grams would find it, but measured on the seeded data they add noise. Keep, or add fuzzy matching.
+7. A default for `search.max_hits_returned` (today 0, unlimited, with at most 100000 hits fetched per query). The
+   Java side passes all returned ids to an SQL `IN` list, thousands of ids cost time there.
+8. Whether the per-hit matching field (§11, item 10) is worth a change of the Java callers.
+9. The location of the code: `search-server/uyuni-search` today, `microservices/uyuni-search` in §9.2.
+10. Lucene 10 once a JDK 21 is available for the build (§9.1).
+11. The tokenizer difference of §5.1, hyphens and digits in a word.
