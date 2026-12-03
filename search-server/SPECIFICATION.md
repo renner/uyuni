@@ -729,18 +729,63 @@ and phrases, and measures recall and noise (`measure.py`). What it found, and wh
 - Two servers must not share the table `rhnIndexerWork`: each skips what the other has indexed. A comparison needs
   a database copy for each.
 
+### 10.2 End-to-end test with a running Uyuni server
+
+Done with the dev container of the repository (`.devcontainer/dev`, a server installed by `mgradm install podman`).
+The jar of the prototype with its eight runtime dependencies was copied into the server container, `rhn-search` was
+stopped, and `uyuni-search` was started in its place on port 2828 with the existing `/etc/rhn/rhn.conf`. The data is
+a real sync of the openSUSE Leap 15.6 update repository (254 packages of x86_64 and noarch, 41 advisories) and six
+system profiles. `golden/e2e/api_search.py` runs the package search methods of the XML-RPC API, which go through the
+Java code that talks to the search server, once per server, and compares the results.
+
+- **Upgrade of a running server works.** At its first start, `uyuni-search` found the Lucene 2 indexes of the old
+  server in the same directory, recognized them as a foreign format (§7.6), deleted and rebuilt all seven within a
+  second, and reset the checkpoints. No manual step was needed.
+- **Package search through the API:** 98 calls, 63 with hits. 91 return exactly the hits of the old server, none
+  fails. The 7 that differ all return more hits with the new server: one hyphenated name gets one more near match
+  (the tokenizer, §5.1), and the short words `lib` (86 against 79) and `vi` (177 against 25) get many more. The
+  short words are the whole-word problem of §5.5 in the real application.
+- **System search:** hostname and name-and-description searches return the right systems. `admin.updateIndex` returned
+  true and the six systems were searchable at once, without waiting for the interval of §7.2. The IP search found
+  nothing, because the profiles created through the API have no network address, so there was nothing to find.
+- **Patch (errata) search in the web UI:** the all-fields search works. The search by CVE failed with an internal server
+  error. The search server was not the cause: it answered `db.search` correctly (one hit, the right advisory). The page
+  `erratasearch.jsp` read `${cve.name}` of CVEs that are strings since a change of 2026-08-28, which fails for every
+  result that has a CVE. This is a bug of the web application on `master`, independent of the search server. A fix is
+  on the branch `fix-erratasearch-cve-view` (two lines and a changelog fragment). No test covers the page: the unit test
+  of the action asserts nothing and never renders the page, there are no JSP tests, and no acceptance test submits the
+  patch search form.
+- **Not yet done in the web UI:** the package search page and the system search page, the XCCDF search, and the
+  patch search by advisory name.
+
+Things the test showed that matter for the integration:
+
+- **The names of the score thresholds must change.** The server image ships a defaults file
+  (`/usr/share/rhn/config-defaults/rhn_search.conf`) with the absolute thresholds of the old server
+  (`search.score_threshold=.10` and three more). The prototype reads the same keys with a new meaning, fractions of
+  the best score (§5.5). An old file, or a value that an administrator set in `rhn.conf`, would change the behavior
+  without a message. The test overrode them through the environment. New keys (for example
+  `search.near_match_ratio`) avoid this. See §13, item 13.
+- **The JSPs of the server are precompiled.** `web.xml` maps the page URLs to the generated classes and the Jasper
+  servlet runs with `development=false`, so editing a deployed `.jsp` has no effect. To test a fix of a page in the dev
+  container, remove the mapping of that page from the deployed `web.xml` and restart Tomcat. Whoever tests a page fix
+  needs to know this.
+- **The database service of the dev container does not survive a restart** (restart loop, the init script of the image
+  cannot run twice). A fix is on the branch `fix-db4eclipse-restart`. The `uyuni-server` unit also starts before its
+  database is healthy and then stays failed, a report for uyuni-tools.
+
 **Still open:**
 
 - **Systems and custom data** are synthetic. Check names with several `-` and `.`, and real hardware and custom
   info of an anonymized installation.
 - **Real search strings** from the logs of a running server (`Performing system search`, the `index.search` calls)
   instead of generated ones. The distribution of real queries decides whether the thresholds are right.
-- **The web UI.** The paths of the Java server (`PackageSearchHelper`, `ErrataSearchAction`, the system search) have
-  not been run against the prototype. This is the integration test of the dev container.
+- **The rest of the web UI** (§10.2): the package and system search pages, the XCCDF search, patch search by advisory.
 - **Whether a threshold of 0.5 cuts hits that users expect**, such as summary-only matches in a loose search when
   a query has complete matches in names only.
 - **Whole-word ranking.** A short word cannot be told from a fragment (§5.5). An extra field of whole words, ranked
-  higher, would fix that and make `vi` find `vi` and `vim` before `device`. Designed, not done, see §11 item 11.
+  higher, would fix that and make `vi` find `vi` and `vim` before `device`. Designed, not done, see §11 item 11. The
+  end-to-end test (§10.2) found it in the real application: `vi` returns 177 hits where the old server returns 25.
 - **Size beyond 322 thousand packages**, and memory with the default heap of 512 MB under concurrent searches.
 
 ## 11. Possible improvements
@@ -903,5 +948,7 @@ state; nothing in Phase 1 or 2 is wasted, because the API of §12 is engine-neut
 9. The location of the code: `search-server/uyuni-search` today, `microservices/uyuni-search` in §9.2.
 10. Lucene 10 once a JDK 21 is available for the build (§9.1).
 11. The tokenizer difference of §5.1, hyphens and digits in a word.
-12. Whether to add whole-word fields (§11 item 11), and with which boost. Waits for the end-to-end test with the
-    web UI.
+12. Whether to add whole-word fields (§11 item 11), and with which boost. The end-to-end test (§10.2) shows the effect
+    on short words: `vi` 177 hits against 25.
+13. New names for the score threshold keys of §8, because the old names are in the defaults file of the server image
+    with the old absolute meaning (§10.2).
