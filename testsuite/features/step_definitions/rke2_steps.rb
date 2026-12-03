@@ -127,23 +127,22 @@ end
 # The podman server gets this from sumaform (server_containerized/testsuite.sls); on RKE2 the server is
 # installed by the testsuite, so the Salt event logger read by srv_debug.feature is set up here, after the install.
 When('I start logging the Salt events on the RKE2 server') do
-  script = <<~SH
-    set -e
-    cat > /usr/lib/systemd/system/salt-events.service <<'UNIT'
-    [Unit]
-    Description=Log salt events
+  server = get_target('server')
+  source = "#{File.dirname(__FILE__)}/../upload_files/salt-events.service"
+  success = file_inject(server, source, '/usr/lib/systemd/system/salt-events.service')
+  raise ScriptError, 'File injection failed' unless success
 
-    [Install]
-    WantedBy=multi-user.target
+  server.run('systemctl daemon-reload')
+  server.run('systemctl start salt-events.service')
+  server.run_until_ok('systemctl is-active salt-events.service')
+  server.run_until_ok('test -f /var/log/rhn/salt-event.log')
+end
 
-    [Service]
-    ExecStart=sh -c 'salt-run state.event pretty=True >/var/log/rhn/salt-event.log'
-    UNIT
-    systemctl daemon-reload
-    systemctl start salt-events.service
-  SH
-  get_target('server').run("mgrctl exec -- sh -c #{Shellwords.escape(script)}", runs_in_container: false)
-  get_target('server').run_until_ok('test -f /var/log/rhn/salt-event.log')
+# The server node is created before MLM is installed, so it does not detect mgrctl then.
+# Rebuild it once the uyuni pods are ready, so that run and inject go into the server pod.
+When('I rebuild the server node now that MLM runs on RKE2') do
+  node = get_target('server', refresh: true)
+  raise ScriptError, 'mgrctl is still not detected on the server after the install' unless node.has_mgrctl
 end
 
 Then('the setup marker file should exist on "server"') do
@@ -426,20 +425,19 @@ end
 When(/^I configure the certificate in the controller$/) do
   server = get_target('server')
   controller = get_target('localhost')
-  remote_file = '/tmp/tls.crt'
   local_file = '/etc/pki/trust/anchors/tls.crt'
   nssdb = 'sql:/root/.pki/nssdb'
   nickname = 'susemanager'
 
+  ca_cert = ''
   repeat_until_timeout(timeout: 300, message: 'uyuni-ca configmap was not populated') do
-    server.run("kubectl get cm -n $SERVER_NAMESPACE uyuni-ca -o 'jsonpath={.data.ca\\.crt}' > #{remote_file}", check_errors: false)
-    out, _code = server.run("test -s #{remote_file} && echo present", check_errors: false)
-    break if out.strip == 'present'
+    ca_cert, _err, _code = server.run_local("kubectl get cm -n $SERVER_NAMESPACE uyuni-ca -o 'jsonpath={.data.ca\\.crt}'", separated_results: true, check_errors: false)
+    break unless ca_cert.strip.empty?
 
     sleep 5
   end
 
-  file_extract(server, remote_file, local_file)
+  File.write(local_file, ca_cert)
   raise ScriptError, 'Failed to update CA certificates' unless system('update-ca-certificates')
 
   # Chrome/Selenium reads the NSS db, not the system OpenSSL bundle - import there too.
