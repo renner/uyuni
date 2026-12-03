@@ -9,6 +9,7 @@
 #   servers.sh start-old    the old rhn-search from the server image, port 2828, own database copy susemanager_old
 #   servers.sh start-new    uyuni-search from this checkout, port 2929, database susemanager
 #   servers.sh stop         stop both
+#   servers.sh stop-new     stop only the new one
 #   servers.sh status
 #   servers.sh reset-old    stop the old server and delete its index, so that it indexes again (about 12 minutes)
 #
@@ -37,6 +38,13 @@ hibernate.connection.driver_class = org.postgresql.Driver
 hibernate.connection.driver_proto = jdbc:postgresql
 search.index_work_dir = /var/lib/rhn/search/indexes
 CONF
+    # The old server keeps its checkpoint in the database and does not notice a lost index: it would believe that
+    # everything is indexed, and find nothing. Forget the checkpoint if there is no index.
+    if [ -z "$(ls -A "$home/old-search/indexes/package" 2>/dev/null)" ]; then
+        podman exec -e PGPASSWORD=spacewalk uyuni-search-db psql -h 127.0.0.1 -U spacewalk -d susemanager_old \
+            -c "delete from rhnindexerwork" >/dev/null
+        echo "no index of the old server, its checkpoint is deleted"
+    fi
     podman rm -f old-search >/dev/null 2>&1 || true
     podman run -d --name old-search --network host --entrypoint /usr/sbin/rhn-search \
         -v "$home/old-search/etc/rhn.conf:/etc/rhn/rhn.conf:ro,Z" \
@@ -56,6 +64,13 @@ start-new)
         > "$home/new-search.log" 2>&1 &
     echo $! > "$home/new.pid"
     echo "new server started, port 2929, log $home/new-search.log"
+    ;;
+stop-new)
+    if new_pid >/dev/null; then
+        kill "$(cat "$home/new.pid")"
+        while kill -0 "$(cat "$home/new.pid")" 2>/dev/null; do sleep 1; done
+        echo "new server stopped"
+    fi
     ;;
 stop)
     if new_pid >/dev/null; then
