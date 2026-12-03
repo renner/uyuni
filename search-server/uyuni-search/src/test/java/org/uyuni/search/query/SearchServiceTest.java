@@ -289,6 +289,49 @@ class SearchServiceTest {
         assertTrue(hits.stream().noneMatch(h -> h.getId().equals("1")), "kernel-default has no vi");
     }
 
+    private static List<Hit> hitsWithScores(float... scores) {
+        List<Hit> hits = new java.util.ArrayList<>();
+        for (int i = 0; i < scores.length; i++) {
+            Hit hit = new Hit(String.valueOf(i), "hit" + i);
+            hit.setScore(scores[i]);
+            hits.add(hit);
+        }
+        return hits;
+    }
+
+    // ten hits at the best score, which are always kept, then four weaker ones
+    private static final float[] SCORES = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.8f, 0.4f, 0.2f, 0.1f};
+
+    @Test
+    void nearMatchesAreCutByTheirRatioToTheBestHit() throws IOException {
+        SearchService defaults = fixture.service;
+        assertEquals(11, defaults.cutNearMatches("package", "name", hitsWithScores(SCORES)).size());
+        try (SearchFixture strict = new SearchFixture(Files.createTempDirectory(dir, "strict"),
+                new Settings(Map.of()).set("search.near_match_ratio", "0.9"))) {
+            assertEquals(10, strict.service.cutNearMatches("package", "name", hitsWithScores(SCORES)).size());
+            // the other kinds of index have their own ratio
+            assertEquals(11, strict.service.cutNearMatches("server", "name", hitsWithScores(SCORES)).size());
+        }
+        try (SearchFixture lenient = new SearchFixture(Files.createTempDirectory(dir, "lenient"),
+                new Settings(Map.of()).set("search.near_match_ratio.errata_advisory", "0.05"))) {
+            assertEquals(14, lenient.service.cutNearMatches("errata", "name", hitsWithScores(SCORES)).size());
+            assertEquals(11, lenient.service.cutNearMatches("errata", "synopsis", hitsWithScores(SCORES)).size());
+        }
+    }
+
+    @Test
+    void theKeysOfTheOldServerAreIgnored() throws IOException {
+        // absolute scores of Lucene 2, as in the defaults file of the old package, mean nothing here
+        try (SearchFixture old = new SearchFixture(Files.createTempDirectory(dir, "old"),
+                new Settings(Map.of()).set("search.score_threshold", "0.99")
+                        .set("search.system_score_threshold", "0.99").set("search.errata_score_threshold", "0.99")
+                        .set("search.errata.advisory_score_threshold", "0.99"))) {
+            assertEquals(11, old.service.cutNearMatches("package", "name", hitsWithScores(SCORES)).size());
+            assertEquals(11, old.service.cutNearMatches("server", "name", hitsWithScores(SCORES)).size());
+            assertEquals(11, old.service.cutNearMatches("errata", "synopsis", hitsWithScores(SCORES)).size());
+        }
+    }
+
     @Test
     void maxHitsLimitsTheList() throws Exception {
         fixture.close();

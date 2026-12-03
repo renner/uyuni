@@ -67,13 +67,29 @@ public class SearchService {
         this.stores = storesIn;
         this.definitions = definitionsIn;
         this.maxHits = settings.getInt("search.max_hits_returned", 0);
-        this.scoreThreshold = settings.getDouble("search.score_threshold", .5);
-        this.systemScoreThreshold = settings.getDouble("search.system_score_threshold", .5);
-        this.errataScoreThreshold = settings.getDouble("search.errata_score_threshold", .5);
-        this.errataAdvisoryScoreThreshold = settings.getDouble("search.errata.advisory_score_threshold", .3);
+        warnAboutRemovedKeys(settings);
+        this.scoreThreshold = settings.getDouble("search.near_match_ratio", .5);
+        this.systemScoreThreshold = settings.getDouble("search.near_match_ratio.system", .5);
+        this.errataScoreThreshold = settings.getDouble("search.near_match_ratio.errata", .5);
+        this.errataAdvisoryScoreThreshold = settings.getDouble("search.near_match_ratio.errata_advisory", .3);
         this.explainResults = settings.getBoolean("search.log.explain.results");
         this.minQueryNgram = settings.getInt("search.min_query_ngram", 3);
         IndexSearcher.setMaxClauseCount(MAX_CLAUSES);
+    }
+
+    /**
+     * The old server had the keys {@code search.score_threshold} and three more, absolute scores of Lucene 2 that
+     * are read from the defaults file of the old package. Their values mean nothing here, where a near match needs a
+     * fraction of the best score. They have new names, and the old ones are ignored.
+     */
+    private static void warnAboutRemovedKeys(Settings settings) {
+        for (String key : List.of("search.score_threshold", "search.system_score_threshold",
+                "search.errata_score_threshold", "search.errata.advisory_score_threshold")) {
+            if (settings.getString(key) != null) {
+                LOG.warn("{} of the old search server is ignored. Near matches are cut by search.near_match_ratio "
+                        + "(and .system, .errata, .errata_advisory), a fraction of the best score", key);
+            }
+        }
     }
 
     /**

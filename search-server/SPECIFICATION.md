@@ -438,9 +438,11 @@ values cut valid errata hits of queries with many clauses. Measured against the 
   Deciding before the visibility check would show nothing to a user who cannot see the complete matches.
 - A word shorter than 3 characters (`search.min_query_ngram`) never makes a complete match: it is part of every name
   that contains these letters, `vi` of `device`, and the index cannot tell a whole word from a fragment.
-- A near match needs a fraction of the score of the best hit **that the user may see**: `search.system_score_threshold`
-  (0.5), `search.errata.advisory_score_threshold` (0.3), `search.errata_score_threshold` (0.5),
-  `search.score_threshold` (0.5, packages and `xccdfIdent`). The first 10 are always kept. Before the visibility
+- A near match needs a fraction of the score of the best hit **that the user may see**: `search.near_match_ratio.system`
+  (0.5), `search.near_match_ratio.errata_advisory` (0.3), `search.near_match_ratio.errata` (0.5),
+  `search.near_match_ratio` (0.5, packages and `xccdfIdent`). The old keys `search.score_threshold` and the three
+  others are ignored, with a warning in the log, because their values are absolute scores of Lucene 2. The first 10
+  are always kept. Before the visibility
   check, hits below 10 percent of the top score are dropped, to bound the number of ids that are checked.
 
 Measured on real data (§10.1), packages of openSUSE Leap, loose search, per query: spelled correctly, recall 1.00 and
@@ -584,10 +586,14 @@ From `src/config/search/rhn_search.conf` (all in `rhn.conf` syntax, `key = value
 | `search.rpc_address` / `search.rpc_port` | `127.0.0.1` / `2828` | Listen address |
 | `search.index_work_dir` | `/var/lib/rhn/search/indexes` | Index storage (required) |
 | `search.schedule.interval` | `300000` | Indexing interval, ms |
-| `search.score_threshold` | `.10` (prototype `.5`) | §5.5, in the prototype a fraction of the top score |
-| `search.system_score_threshold` | `.01` (prototype `.5`) | §5.5, as above |
-| `search.errata_score_threshold` | `.01` (prototype `.5`) | §5.5, as above |
-| `search.errata.advisory_score_threshold` | `.30` (prototype `.3`) | §5.5, as above |
+| `search.score_threshold` | `.10` | Old server only, absolute score. Ignored by the prototype, with a warning |
+| `search.system_score_threshold` | `.01` | Old server only, as above |
+| `search.errata_score_threshold` | `.01` | Old server only, as above |
+| `search.errata.advisory_score_threshold` | `.30` | Old server only, as above |
+| `search.near_match_ratio` | prototype only, `.5` | §5.5, fraction of the best visible score, packages and XCCDF |
+| `search.near_match_ratio.system` | prototype only, `.5` | §5.5, systems, hardware, snapshot tags, custom info |
+| `search.near_match_ratio.errata` | prototype only, `.5` | §5.5, patches |
+| `search.near_match_ratio.errata_advisory` | prototype only, `.3` | §5.5, patches, search by advisory name |
 | `search.min_ngram` / `search.max_ngram` | `1` / `5` | §5.1 |
 | `search.min_query_ngram` | prototype only, `3` | §5.1, shortest n-gram of a query word |
 | `search.max_hits_returned` | `0` | Hit cap, 0 = none |
@@ -760,12 +766,12 @@ Java code that talks to the search server, once per server, and compares the res
 
 Things the test showed that matter for the integration:
 
-- **The names of the score thresholds must change.** The server image ships a defaults file
+- **The names of the score thresholds had to change.** The server image ships a defaults file
   (`/usr/share/rhn/config-defaults/rhn_search.conf`) with the absolute thresholds of the old server
-  (`search.score_threshold=.10` and three more). The prototype reads the same keys with a new meaning, fractions of
-  the best score (§5.5). An old file, or a value that an administrator set in `rhn.conf`, would change the behavior
-  without a message. The test overrode them through the environment. New keys (for example
-  `search.near_match_ratio`) avoid this. See §13, item 13.
+  (`search.score_threshold=.10` and three more). The prototype first read the same keys with a new meaning, fractions
+  of the best score (§5.5), so an old file, or a value that an administrator set in `rhn.conf`, would have changed
+  the behavior without a message. The test overrode them through the environment. The keys have new names now
+  (`search.near_match_ratio` and three more, §8), and the old ones are ignored with a warning in the log.
 - **The JSPs of the server are precompiled.** `web.xml` maps the page URLs to the generated classes and the Jasper
   servlet runs with `development=false`, so editing a deployed `.jsp` has no effect. To test a fix of a page in the dev
   container, remove the mapping of that page from the deployed `web.xml` and restart Tomcat. Whoever tests a page fix
@@ -950,5 +956,5 @@ state; nothing in Phase 1 or 2 is wasted, because the API of §12 is engine-neut
 11. The tokenizer difference of §5.1, hyphens and digits in a word.
 12. Whether to add whole-word fields (§11 item 11), and with which boost. The end-to-end test (§10.2) shows the effect
     on short words: `vi` 177 hits against 25.
-13. New names for the score threshold keys of §8, because the old names are in the defaults file of the server image
-    with the old absolute meaning (§10.2).
+13. (Decided and done) New names for the score threshold keys of §8, because the old names are in the defaults file of
+    the server image with the old absolute meaning (§10.2).
