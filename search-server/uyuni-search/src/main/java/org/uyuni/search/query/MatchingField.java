@@ -11,6 +11,7 @@ import org.apache.lucene.document.Document;
 import org.apache.lucene.search.BooleanClause;
 import org.apache.lucene.search.Query;
 import org.apache.lucene.search.QueryVisitor;
+import org.uyuni.search.index.Analyzers;
 import org.uyuni.search.index.NumberCodec;
 
 /** Finds the field a query matched on, so the UI can show why a result was found. */
@@ -71,7 +72,9 @@ final class MatchingField {
         @Override
         public boolean acceptField(String candidate) {
             if (field == null) {
-                field = candidate;
+                // a hit of the whole words of a field is a hit of the field
+                field = candidate.endsWith(Analyzers.WORD_SUFFIX)
+                        ? candidate.substring(0, candidate.length() - Analyzers.WORD_SUFFIX.length()) : candidate;
             }
             return true;
         }

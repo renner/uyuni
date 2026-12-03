@@ -22,10 +22,12 @@ import org.apache.lucene.queryparser.classic.ParseException;
 import org.apache.lucene.queryparser.classic.QueryParser;
 import org.apache.lucene.search.BooleanClause;
 import org.apache.lucene.search.BooleanQuery;
+import org.apache.lucene.search.BoostQuery;
 import org.apache.lucene.search.Query;
 import org.apache.lucene.search.QueryVisitor;
 import org.apache.lucene.search.TermQuery;
 import org.apache.lucene.search.TermRangeQuery;
+import org.uyuni.search.index.Analyzers;
 import org.uyuni.search.index.NumberCodec;
 
 /**
@@ -35,12 +37,17 @@ import org.uyuni.search.index.NumberCodec;
  *   <li>The text of a term is analyzed with the analyzer of its field. If that gives several tokens (all
  *       n-grams of a word, or the words of a phrase), the query is a boolean query over them. They are optional
  *       by default, so that near matches are found, and all required if {@code fineGrained} is set.</li>
+ *   <li>A word in a field that is expanded into n-grams also searches the companion field of its whole words,
+ *       and a hit that contains the word scores higher than one that only contains its n-grams.</li>
  *   <li>A range with two bounds of 12 characters is a date range and compared as string.</li>
  *   <li>A range with two bounds of only digits is a number range, compared in the encoding of
  *       {@link NumberCodec}.</li>
  * </ul>
  */
 public class UyuniQueryParser extends QueryParser {
+
+    /** Score factor of a hit that contains the whole word, not only its n-grams. */
+    static final float WORD_BOOST = 3f;
 
     private static final int DATE_LENGTH = 12;
     private static final Pattern DIGITS = Pattern.compile("\\d+");
@@ -62,10 +69,10 @@ public class UyuniQueryParser extends QueryParser {
     /**
      * A parser for the query of the complete matches of a loose search: all n-grams of a word, and all words
      * that are searched in the same field, are required (unless the query says OR). A text matches completely if
-     * one of its fields does. Words shorter than {@code minCompleteWordLength} are
-     * left out of text fields that are expanded into n-grams, as such a word matches any text that contains
-     * these letters. Then {@link #hasDroppedShortWord()} is true and the query is no description of a
-     * complete match.
+     * one of its fields does. A word shorter than {@code minCompleteWordLength} is no fragment in a text field that
+     * is expanded into n-grams, as it matches any text that contains these letters ({@code vi} in {@code device}).
+     * It has to be the whole word there. If it has no word at all, it is left out and
+     * {@link #hasDroppedShortWord()} is true, the query is no description of a complete match then.
      * @param defaultField field of terms that name none
      * @param analyzer analyzer of the index
      * @param minCompleteWordLength shortest word that can make a complete match
@@ -99,7 +106,8 @@ public class UyuniQueryParser extends QueryParser {
                 clause.getQuery().visit(new QueryVisitor() {
                     @Override
                     public boolean acceptField(String field) {
-                        fields.add(field);
+                        fields.add(field.endsWith(Analyzers.WORD_SUFFIX)
+                                ? field.substring(0, field.length() - Analyzers.WORD_SUFFIX.length()) : field);
                         return true;
                     }
                 });
@@ -119,9 +127,9 @@ public class UyuniQueryParser extends QueryParser {
 
     @Override
     protected Query getFieldQuery(String field, String queryText, boolean quoted) throws ParseException {
-        if (queryText.length() < minCompleteWordLength && isExpandedIntoNgrams(field)) {
-            droppedShortWord = true;
-            return null;
+        boolean expanded = isExpandedIntoNgrams(field);
+        if (queryText.length() < minCompleteWordLength && expanded) {
+            return wholeWords(field, queryText);
         }
         List<String> tokens;
         try {
@@ -133,15 +141,58 @@ public class UyuniQueryParser extends QueryParser {
         if (tokens.isEmpty()) {
             return null;
         }
+        Query query;
         if (tokens.size() == 1) {
-            return new TermQuery(new Term(field, tokens.get(0)));
+            query = new TermQuery(new Term(field, tokens.get(0)));
         }
-        BooleanClause.Occur occur = fineGrained ? BooleanClause.Occur.MUST : BooleanClause.Occur.SHOULD;
-        BooleanQuery.Builder builder = new BooleanQuery.Builder();
-        for (String token : tokens) {
-            builder.add(new TermQuery(new Term(field, token)), occur);
+        else {
+            BooleanClause.Occur occur = fineGrained ? BooleanClause.Occur.MUST : BooleanClause.Occur.SHOULD;
+            BooleanQuery.Builder builder = new BooleanQuery.Builder();
+            for (String token : tokens) {
+                builder.add(new TermQuery(new Term(field, token)), occur);
+            }
+            query = builder.build();
+        }
+        return expanded ? withWholeWords(field, queryText, query) : query;
+    }
+
+    /** The n-grams of a word, and in addition its whole words of the companion field, which only add score. */
+    private Query withWholeWords(String field, String queryText, Query ngrams) throws ParseException {
+        List<String> words = analyzeWords(field, queryText);
+        if (words.isEmpty()) {
+            return ngrams;
+        }
+        // The n-grams decide what matches, the words only add to the score. If a word could match on its own, a
+        // query of several words, such as CVE-2020-1234, would match everything that contains one of them.
+        BooleanQuery.Builder builder = new BooleanQuery.Builder().add(ngrams, BooleanClause.Occur.MUST);
+        for (String word : words) {
+            builder.add(new BoostQuery(new TermQuery(new Term(field + Analyzers.WORD_SUFFIX, word)), WORD_BOOST),
+                    BooleanClause.Occur.SHOULD);
         }
         return builder.build();
+    }
+
+    /** The whole words of a text, all required. Null, and a short word dropped, if there is none. */
+    private Query wholeWords(String field, String queryText) throws ParseException {
+        List<String> words = analyzeWords(field, queryText);
+        if (words.isEmpty()) {
+            droppedShortWord = true;
+            return null;
+        }
+        BooleanQuery.Builder builder = new BooleanQuery.Builder();
+        for (String word : words) {
+            builder.add(new TermQuery(new Term(field + Analyzers.WORD_SUFFIX, word)), BooleanClause.Occur.MUST);
+        }
+        return builder.build();
+    }
+
+    private List<String> analyzeWords(String field, String text) throws ParseException {
+        try {
+            return analyze(field + Analyzers.WORD_SUFFIX, text);
+        }
+        catch (IOException e) {
+            throw new ParseException("Cannot analyze '" + text + "': " + e.getMessage());
+        }
     }
 
     @Override

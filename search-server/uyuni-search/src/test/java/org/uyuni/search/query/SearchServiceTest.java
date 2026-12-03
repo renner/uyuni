@@ -333,6 +333,50 @@ class SearchServiceTest {
     }
 
     @Test
+    void aShortWordIsFoundAsAWordNotAsLettersInsideOtherWords() throws IOException, SearchException {
+        fixture.addPackage(100, "vi", "1", "1", "x86_64", "The editor");
+        for (int i = 0; i < 20; i++) {
+            fixture.addPackage(200 + i, "device" + i, "1", "1", "x86_64", "A device");
+        }
+        // the package vi, and vim whose summary starts with the word Vi. The 20 devices only contain the letters.
+        List<Hit> hits = fixture.service.search("package", "(name:(vi)^2 summary:(vi))", false);
+        assertEquals(List.of("100", "3"), hits.stream().map(Hit::getId).sorted().toList());
+    }
+
+    @Test
+    void theWholeWordOfAHostnameIsFoundNotItsFragment() throws IOException, SearchException {
+        fixture.addServer(102, "web-010", "web-010.example.com", "10.0.9.9", 1024,
+                Instant.parse("2021-06-01T10:15:30Z"), "uuid-010");
+        // 01 is a word of the first system and a part of the word 010 of the new one
+        assertEquals(List.of("100"), fixture.service.search("server", "hostname:(01)", false).stream()
+                .map(Hit::getId).toList());
+        // with three or more characters, fragments are still found
+        assertTrue(ids("server", "hostname:(010)", true).contains("102"));
+        assertTrue(ids("server", "hostname:(xamp)", true).contains("100"));
+    }
+
+    @Test
+    void anExactWordRanksAboveWordsThatContainIt() throws IOException, SearchException {
+        fixture.addPackage(100, "kernels-extra", "1", "1", "x86_64", "Many things");
+        fixture.addPackage(101, "kernel", "1", "1", "x86_64", "Just that");
+        List<Hit> hits = fixture.service.search("package", "name:(kernel)", false);
+        assertEquals("kernel", hits.get(0).getName());
+        assertTrue(hits.stream().anyMatch(h -> h.getName().equals("kernels-extra")), "the fragment is found too");
+        assertEquals("name", hits.get(0).getMatchingField());
+    }
+
+    @Test
+    void theWholeWordsOnlyAddScoreAndNeverMakeAHit() throws IOException, SearchException {
+        fixture.add("xccdfIdent", Row.of("id", 1, "identifier", "CVE-2020-1234"));
+        fixture.add("xccdfIdent", Row.of("id", 2, "identifier", "CVE-2021-9999"));
+        // both contain the word cve, but a fine-grained search needs all words of the query
+        assertEquals(List.of("1"), ids("xccdfIdent", "identifier:(CVE-2020-1234)", true));
+        // a loose search finds the other identifier as a near match only if nothing matches completely
+        assertEquals(List.of("1"), fixture.service.search("xccdfIdent", "identifier:(CVE-2020-1234)", false).stream()
+                .map(Hit::getId).toList());
+    }
+
+    @Test
     void maxHitsLimitsTheList() throws Exception {
         fixture.close();
         Path other = Files.createTempDirectory(dir, "limited");

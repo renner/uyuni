@@ -67,9 +67,9 @@ public final class IndexDefinitions {
                 row -> row.string(ID),
                 row -> {
                     Doc doc = new Doc().keyword(ID, row.string(ID));
-                    doc.text("name", row.string("name"), true);
-                    doc.text("description", row.string("description"), true);
-                    doc.text("summary", row.string("summary"), true);
+                    doc.ngramText("name", row.string("name"), true);
+                    doc.ngramText("description", row.string("description"), true);
+                    doc.ngramText("summary", row.string("summary"), true);
                     doc.keyword("arch", row.string("arch"));
                     doc.keyword("epoch", row.string("epoch"));
                     doc.keyword("version", row.string("version"));
@@ -103,14 +103,14 @@ public final class IndexDefinitions {
                 row -> row.string(ID),
                 row -> {
                     Doc doc = new Doc().keyword(ID, row.string(ID));
-                    doc.text("name", row.string("advisory"), true);
+                    doc.ngramText("name", row.string("advisory"), true);
                     doc.keyword("advisoryName", row.string("advisoryName"));
-                    doc.text("synopsis", row.string("synopsis"), false);
-                    doc.text("description", row.string("description"), false);
-                    doc.text("topic", row.string("topic"), false);
-                    doc.text("solution", row.string("solution"), false);
-                    doc.text("notes", row.string("notes"), false);
-                    doc.text("product", row.string("product"), false);
+                    doc.wordText("synopsis", row.string("synopsis"));
+                    doc.wordText("description", row.string("description"));
+                    doc.wordText("topic", row.string("topic"));
+                    doc.wordText("solution", row.string("solution"));
+                    doc.wordText("notes", row.string("notes"));
+                    doc.wordText("product", row.string("product"));
                     return doc.build();
                 },
                 doc -> new Hit(doc.get(ID), doc.get("name")));
@@ -130,6 +130,8 @@ public final class IndexDefinitions {
                             "registered", "ram", "swap", "cpuMHz", "cpuNumberOfCpus");
                     fields.put("name", a.serverName());
                     fields.put("hostname", a.serverName());
+                    fields.put("name" + Analyzers.WORD_SUFFIX, a.serverNameWords());
+                    fields.put("hostname" + Analyzers.WORD_SUFFIX, a.serverNameWords());
                     return Analyzers.perField(a.ngram(), fields);
                 },
                 """
@@ -180,11 +182,11 @@ public final class IndexDefinitions {
                 row -> row.string(ID),
                 row -> {
                     Doc doc = new Doc().keyword(ID, row.string(ID));
-                    doc.text("system_id", row.string(ID), true);
-                    doc.text("name", row.string("name"), true);
-                    doc.text("hostname", row.string("hostname"), true);
-                    SERVER_TEXT_FIELDS.forEach(field -> doc.text(field, row.string(field), true));
-                    doc.text("cpuBogoMIPs", Optional.ofNullable(row.truncated("cpuBogoMIPS"))
+                    doc.ngramText("system_id", row.string(ID), true);
+                    doc.ngramText("name", row.string("name"), true);
+                    doc.ngramText("hostname", row.string("hostname"), true);
+                    SERVER_TEXT_FIELDS.forEach(field -> doc.ngramText(field, row.string(field), true));
+                    doc.ngramText("cpuBogoMIPs", Optional.ofNullable(row.truncated("cpuBogoMIPS"))
                             .map(String::valueOf).orElse(null), true);
                     doc.keyword("checkin", minute(row.instant("checkin")));
                     doc.keyword("registered", minute(row.instant("registered")));
@@ -223,7 +225,7 @@ public final class IndexDefinitions {
                     doc.keyword("pciType", row.string("pciType"));
                     for (String field : List.of("classInfo", "bus", "detached", "device", "driver", "description",
                             "vendorId", "deviceId", "subVendorId", "subDeviceId")) {
-                        doc.text(field, row.string(field), true);
+                        doc.ngramText(field, row.string(field), true);
                     }
                     return doc.build();
                 },
@@ -261,7 +263,7 @@ public final class IndexDefinitions {
                             "modified")) {
                         doc.keyword(field, row.string(field));
                     }
-                    doc.text("name", row.string("name"), true);
+                    doc.ngramText("name", row.string("name"), true);
                     return doc.build();
                 },
                 doc -> {
@@ -297,8 +299,8 @@ public final class IndexDefinitions {
                     for (String field : List.of("serverId", "createdBy", "lastModifiedBy", "created", "modified")) {
                         doc.keyword(field, row.string(field));
                     }
-                    doc.text("value", row.string("value"), true);
-                    doc.text("label", row.string("label"), true);
+                    doc.ngramText("value", row.string("value"), true);
+                    doc.ngramText("label", row.string("label"), true);
                     return doc.build();
                 },
                 doc -> {
@@ -319,7 +321,7 @@ public final class IndexDefinitions {
                 row -> row.string(ID),
                 row -> {
                     Doc doc = new Doc().keyword(ID, row.string(ID));
-                    doc.text("identifier", row.string("identifier"), true);
+                    doc.ngramText("identifier", row.string("identifier"), true);
                     return doc.build();
                 },
                 doc -> new Hit(doc.get(ID), Optional.ofNullable(doc.get("identifier")).orElse("")));
@@ -353,9 +355,19 @@ public final class IndexDefinitions {
             return this;
         }
 
-        Doc text(String field, String value, boolean stored) {
+        /** A text field that is expanded into n-grams, with a companion field of its whole words. */
+        Doc ngramText(String field, String value, boolean stored) {
             if (value != null && !value.isEmpty()) {
                 document.add(new TextField(field, value, stored ? Field.Store.YES : Field.Store.NO));
+                document.add(new TextField(field + Analyzers.WORD_SUFFIX, value, Field.Store.NO));
+            }
+            return this;
+        }
+
+        /** A text field that is searched as words, not stored. */
+        Doc wordText(String field, String value) {
+            if (value != null && !value.isEmpty()) {
+                document.add(new TextField(field, value, Field.Store.NO));
             }
             return this;
         }

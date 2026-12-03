@@ -8,6 +8,7 @@ package org.uyuni.search.index;
 import java.util.Map;
 
 import org.apache.lucene.analysis.Analyzer;
+import org.apache.lucene.analysis.DelegatingAnalyzerWrapper;
 import org.apache.lucene.analysis.CharArraySet;
 import org.apache.lucene.analysis.LowerCaseFilter;
 import org.apache.lucene.analysis.miscellaneous.ConditionalTokenFilter;
@@ -15,7 +16,6 @@ import org.apache.lucene.analysis.tokenattributes.CharTermAttribute;
 import org.apache.lucene.analysis.TokenStream;
 import org.apache.lucene.analysis.Tokenizer;
 import org.apache.lucene.analysis.core.KeywordAnalyzer;
-import org.apache.lucene.analysis.miscellaneous.PerFieldAnalyzerWrapper;
 import org.apache.lucene.analysis.ngram.NGramTokenFilter;
 import org.apache.lucene.analysis.standard.StandardAnalyzer;
 import org.apache.lucene.analysis.standard.StandardTokenizer;
@@ -23,6 +23,12 @@ import org.apache.lucene.analysis.util.CharTokenizer;
 
 /** The analyzers of the text analysis described in section 5.1 of the specification. */
 public final class Analyzers {
+
+    /**
+     * Every field that is expanded into n-grams has a companion with this suffix that holds its whole words. The n-grams
+     * cannot tell the word {@code vi} from the letters in {@code device}, the words can.
+     */
+    public static final String WORD_SUFFIX = "_word";
 
     private final int minNgram;
     private final int maxNgram;
@@ -103,12 +109,44 @@ public final class Analyzers {
     }
 
     /**
+     * Like {@link #standard()} for the words of a system name: split at white space, '.' and '-', lower case, without
+     * n-grams. This is the analyzer of {@code name_word} and {@code hostname_word} of the systems.
+     * @return the analyzer for whole system names
+     */
+    public Analyzer serverNameWords() {
+        return new Analyzer() {
+            @Override
+            protected TokenStreamComponents createComponents(String fieldName) {
+                Tokenizer source = CharTokenizer.fromSeparatorCharPredicate(
+                        c -> Character.isWhitespace(c) || c == '.' || c == '-');
+                return new TokenStreamComponents(source, new LowerCaseFilter(source));
+            }
+
+            @Override
+            protected TokenStream normalize(String fieldName, TokenStream in) {
+                return new LowerCaseFilter(in);
+            }
+        };
+    }
+
+    /**
      * @param fallback analyzer for fields that are not listed
      * @param perField analyzers by field name
-     * @return the analyzer for a whole index
+     * @return the analyzer for a whole index. A field that is not listed and ends in {@link #WORD_SUFFIX} is
+     * analyzed as whole words, see {@link #standard()}
      */
     public static Analyzer perField(Analyzer fallback, Map<String, Analyzer> perField) {
-        return new PerFieldAnalyzerWrapper(fallback, perField);
+        Analyzer words = new StandardAnalyzer(CharArraySet.EMPTY_SET);
+        return new DelegatingAnalyzerWrapper(Analyzer.PER_FIELD_REUSE_STRATEGY) {
+            @Override
+            protected Analyzer getWrappedAnalyzer(String fieldName) {
+                Analyzer listed = perField.get(fieldName);
+                if (listed != null) {
+                    return listed;
+                }
+                return fieldName.endsWith(WORD_SUFFIX) ? words : fallback;
+            }
+        };
     }
 
     private TokenStream grams(Tokenizer source) {

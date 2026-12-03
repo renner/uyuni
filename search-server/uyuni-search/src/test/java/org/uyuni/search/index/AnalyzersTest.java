@@ -22,8 +22,12 @@ class AnalyzersTest {
     private final Analyzers analyzers = new Analyzers(1, 5);
 
     static List<String> tokens(Analyzer analyzer, String text) throws IOException {
+        return tokens(analyzer, "f", text);
+    }
+
+    static List<String> tokens(Analyzer analyzer, String field, String text) throws IOException {
         List<String> tokens = new ArrayList<>();
-        try (TokenStream stream = analyzer.tokenStream("f", text)) {
+        try (TokenStream stream = analyzer.tokenStream(field, text)) {
             CharTermAttribute term = stream.addAttribute(CharTermAttribute.class);
             stream.reset();
             while (stream.incrementToken()) {
@@ -62,6 +66,20 @@ class AnalyzersTest {
         List<String> tokens = tokens(analyzers.serverName(), "Web-01.example.com");
         assertTrue(tokens.containsAll(List.of("web", "01", "com", "examp", "ampl")));
         assertTrue(tokens.stream().noneMatch(t -> t.contains(".") || t.contains("-")));
+    }
+
+    @Test
+    void theWordsOfASystemNameAreNotExpanded() throws IOException {
+        assertEquals(List.of("web", "01", "example", "com"),
+                tokens(analyzers.serverNameWords(), "Web-01.example.com"));
+    }
+
+    @Test
+    void aCompanionFieldOfWholeWordsIsAnalyzedAsWordsWhateverTheIndexUses() throws IOException {
+        Analyzer index = Analyzers.perField(analyzers.ngram(), java.util.Map.of("id", analyzers.keyword()));
+        assertEquals(List.of("kernel", "default"), tokens(index, "name_word", "Kernel-Default"));
+        assertEquals(tokens(analyzers.ngram(), "Kernel"), tokens(index, "name", "Kernel"));
+        assertEquals(List.of("Kernel-Default"), tokens(index, "id", "Kernel-Default"));
     }
 
     @Test
