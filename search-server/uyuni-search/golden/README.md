@@ -6,103 +6,108 @@ SPDX-License-Identifier: GPL-2.0-only
 
 # Comparing the old and the new search server
 
-Seeds a database with synthetic data, runs the old `rhn-search` and `uyuni-search` on it, replays the queries of
-the Java helpers against both and compares the returned ids. Run all commands from the repository root.
+Seeds a database with data, runs the old `rhn-search` and `uyuni-search` on it, replays the queries of the Java
+helpers against both and compares the returned ids. Run all commands from the repository root. The state (indexes,
+logs, downloaded metadata) is in `$GOLDEN_HOME`, by default `~/.local/share/uyuni-search-golden`, and the database
+is on a podman volume. Both survive a reboot, unlike `/tmp`, which is memory on many systems.
 
-1. Start the database of the dev container, loaded with the Uyuni schema (takes about two minutes), and make the
-   user a superuser, so that the seed can skip foreign keys:
+```bash
+cd search-server/uyuni-search/golden
+```
+
+## First time
+
+1. Create the database (the dev container image with the schema of this checkout, about 3 minutes) and start it:
 
    ```bash
-   podman run -d --name uyuni-search-db -p 127.0.0.1:54320:5432 -v $PWD:/manager:ro,Z \
-     registry.opensuse.org/systemsmanagement/uyuni/master/docker/containers/uyuni-master-pgsql-4eclipse
-   podman exec uyuni-search-db psql -U postgres -c "ALTER ROLE spacewalk SUPERUSER"
+   ./db.sh init && ./db.sh start
    ```
 
 2. Seed it. This empties the search related tables first, never use a real database:
 
    ```bash
    podman exec -i -e PGPASSWORD=spacewalk uyuni-search-db psql -h 127.0.0.1 -U spacewalk -d susemanager \
-     -v ON_ERROR_STOP=1 < search-server/uyuni-search/golden/seed.sql
+     -v ON_ERROR_STOP=1 < seed.sql
    ```
 
-3. Start the old server from the released server image, on port 2828:
+3. **Optional, real data instead of the regular synthetic names.** Download the metadata of openSUSE Leap
+   15.6 and 16.0 (needs `zstd`, about 2.5 GB), and replace the packages, errata and CVEs of the seed with
+   322000 real packages and 5000 advisories. Systems, devices, tags and users stay synthetic:
 
    ```bash
-   mkdir -p /tmp/old-search/{etc,indexes,log}
-   cat > /tmp/old-search/etc/rhn.conf <<'CONF'
-   db_backend = postgresql
-   db_user = spacewalk
-   db_password = spacewalk
-   db_name = //127.0.0.1:54320/susemanager
-   hibernate.connection.driver_class = org.postgresql.Driver
-   hibernate.connection.driver_proto = jdbc:postgresql
-   search.index_work_dir = /var/lib/rhn/search/indexes
-   CONF
-   podman run -d --name old-search --network host --entrypoint /usr/sbin/rhn-search \
-     -v /tmp/old-search/etc/rhn.conf:/etc/rhn/rhn.conf:ro,Z -v /tmp/old-search/indexes:/var/lib/rhn/search/indexes:Z \
-     -v /tmp/old-search/log:/var/log/rhn/search:Z registry.opensuse.org/uyuni/server:latest
-   ```
-
-4. Build and start the new server, on port 2929:
-
-   ```bash
-   mvn -q -f search-server/uyuni-search compile dependency:build-classpath -Dmdep.outputFile=/tmp/uyuni-search.cp
-   mkdir -p /tmp/new-search-idx
-   DB_NAME=susemanager DB_HOST=127.0.0.1 DB_PORT=54320 DB_USER=spacewalk DB_PASSWORD=spacewalk \
-   SEARCH_INDEX_WORK_DIR=/tmp/new-search-idx SEARCH_RPC_PORT=2929 \
-     java -cp search-server/uyuni-search/target/classes:$(cat /tmp/uyuni-search.cp) org.uyuni.search.Main &
-   ```
-
-5. Wait until both have indexed everything. The new server is ready when `curl -s localhost:2929/healthz` shows
-   `firstRunComplete":true` for all indexes. The old one is ready when `/tmp/old-search/log/rhn_search.log` has a
-   line `Deleted 0 records from index <xccdfIdent>` and no new `Indexing package` lines appear (about a minute).
-
-6. Compare. The first lines show one request each, `same` or `DIFF`, with the hit counts of both servers and
-   the ids found by only one of them. The last line is the summary. `--only TEXT` selects requests, `--verbose`
-   shows the ids of identical requests too:
-
-   ```bash
-   search-server/uyuni-search/golden/compare.py
-   ```
-
-To start over after changing the seed, empty `/tmp/old-search/indexes` and `/tmp/new-search-idx` and restart both
-servers. Remove everything with `podman rm -f old-search uyuni-search-db`.
-
-## With real package and advisory data
-
-The synthetic seed has regular names. For a comparison on real data (322000 packages of openSUSE Leap 15.6 and
-16.0, 5000 advisories with CVEs), replace its packages and errata. Systems, devices, tags and users stay
-synthetic. Steps 1, 3 and 4 of the first part stay as they are, with these changes:
-
-1. Run `seed.sql` (step 2), then download the metadata and load it (needs `zstd`, about 2.5 GB of disk):
-
-   ```bash
-   search-server/uyuni-search/golden/real/fetch.sh /tmp/realdata
-   search-server/uyuni-search/golden/real/load.py /tmp/realdata > /tmp/realdata/load.sql
+   export GOLDEN_HOME=${GOLDEN_HOME:-$HOME/.local/share/uyuni-search-golden}
+   real/fetch.sh $GOLDEN_HOME/realdata
+   real/load.py $GOLDEN_HOME/realdata > $GOLDEN_HOME/realdata/load.sql
    podman exec -i -e PGPASSWORD=spacewalk uyuni-search-db psql -h 127.0.0.1 -U spacewalk -d susemanager \
-     -v ON_ERROR_STOP=1 < /tmp/realdata/load.sql
+     -v ON_ERROR_STOP=1 < $GOLDEN_HOME/realdata/load.sql
    ```
 
-2. **Give the old server its own copy of the database.** Both servers keep their checkpoints in the table
-   `rhnIndexerWork`, and a shared one lets one server skip what the other has done. Stop both servers, then:
+4. Make the database copies. Both servers keep their checkpoints in the table `rhnIndexerWork`, and a shared one lets
+   one server skip what the other has indexed, so the old server gets its own copy. The unit tests of the project get
+   a third one, they empty the tables they use. Do this again after every change of the data, with both servers
+   stopped:
 
    ```bash
-   podman exec uyuni-search-db psql -U postgres -c "CREATE DATABASE susemanager_old TEMPLATE susemanager OWNER spacewalk"
+   ./servers.sh stop && ./db.sh copies
    ```
 
-   and set `db_name = //127.0.0.1:54320/susemanager_old` in the `rhn.conf` of the old server. Empty its index
-   directory. Indexing 322000 packages takes about 15 minutes for the old server and under 2 minutes for the new one.
-
-3. **Run the unit tests of the project against a third database**, for example
-   `susemanager_test` (`CREATE DATABASE susemanager_test TEMPLATE susemanager OWNER spacewalk`,
-   `UYUNI_SEARCH_TEST_DB=jdbc:postgresql://127.0.0.1:54320/susemanager_test`). They empty the tables they use.
-
-4. Compare, and measure recall and noise for real and misspelled package names:
+5. Start both servers. The new one indexes 322000 packages in under 2 minutes, the old one needs about 12:
 
    ```bash
-   search-server/uyuni-search/golden/compare.py --real /tmp/realdata
-   search-server/uyuni-search/golden/real/measure.py /tmp/realdata
+   ./servers.sh start-new && ./servers.sh start-old
+   ./servers.sh status
    ```
 
-Both servers need a 512 MB or larger heap for this. The old server runs out of memory on searches that return tens
-of thousands of hits and then answers nothing, `compare.py` reports that as `no answer`.
+   The new server is ready when the status shows `firstRunComplete":true` for all indexes. The old one is ready when
+   `$GOLDEN_HOME/old-search/log/rhn_search.log` has a line `Deleted 0 records from index <xccdfIdent>` and no new
+   `Indexing package` lines appear. Its log is in UTC.
+
+6. Compare. The first lines show one request each, `same` or `DIFF`, with the hit counts of both servers and the ids
+   found by only one of them. The last line is the summary. `--only TEXT` selects requests, `--verbose` shows the ids
+   of identical requests too. With real data, add `--real`, and measure recall and noise for real and misspelled
+   package names:
+
+   ```bash
+   ./compare.py                                 # synthetic packages and errata
+   ./compare.py --real $GOLDEN_HOME/realdata    # queries made from the real names
+   real/measure.py $GOLDEN_HOME/realdata
+   ```
+
+The old server runs out of memory on searches that return tens of thousands of hits and then answers nothing,
+`compare.py` reports that as `no answer`.
+
+## After a reboot
+
+```bash
+./db.sh start && ./servers.sh start-new && ./servers.sh start-old
+```
+
+Nothing is rebuilt: the database is on the volume, the new index in `$GOLDEN_HOME` is used as it is (it catches up
+with changes within 5 minutes), the old server is started again with its index.
+
+## Before a reboot, or to stop
+
+```bash
+./servers.sh stop && ./db.sh stop
+```
+
+`db.sh stop` stops PostgreSQL with a fast shutdown first and reports the exit code of the container, 0 means clean.
+The init script of the dev container image cannot do this, it runs PostgreSQL as the child of a shell that does not
+pass on SIGTERM, and it fails when it is started a second time. `db.sh` therefore runs it only once (`init`) and
+starts PostgreSQL from the volume with its own entrypoint after that.
+
+## Run the unit tests of the project against the database
+
+```bash
+UYUNI_SEARCH_TEST_DB=jdbc:postgresql://127.0.0.1:54320/susemanager_test mvn -f search-server/uyuni-search verify
+```
+
+Always the `susemanager_test` copy. The tests empty the tables they use, on `susemanager` they destroy the data of the
+comparison.
+
+## Start over
+
+```bash
+./servers.sh stop; podman rm -f uyuni-search-db old-search; podman volume rm uyuni-search-pgdata
+rm -rf ~/.local/share/uyuni-search-golden
+```
