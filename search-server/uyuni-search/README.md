@@ -61,6 +61,9 @@ Logs go to stdout. `GET /healthz` reports document counts and the state of the i
 - Queries expand a word into n-grams of at least 3 characters (`search.min_query_ngram`), see spec section 5.1.
   Without it, a loose search matched noise through single letters.
 - Errata `notes` and `product` are word-level text, like `description`.
+- Every text field that is expanded into n-grams also has a companion field of its whole words (`name_word` for
+  `name` and so on, spec section 5.1). Exact words rank above fragments, and a word shorter than 3 characters has to
+  be a whole word. Without it, `vi` found every name that contains these letters.
 - Null and empty values are not indexed. The old server indexed the text `null`.
 - The id of `serverCustomInfo` documents is `<serverId>-<keyId>`. The old plain concatenation could collide.
 - `cpuBogoMIPs` is indexed as its plain integer value, not as an encoded one.

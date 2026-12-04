@@ -256,6 +256,9 @@ Uyuni schema has changed. Fields are named as in the indexer tasks
 n-gram analysis (§5.1). "Std" means standard tokenization without n-grams. "Stored" fields
 can be returned in results. Unless stated, a field is text and stored.
 
+The prototype also indexes a companion field `F_word` for every text field `F` that is expanded into n-grams. It holds
+the whole words of the value, is not stored, and is not listed with each field below (§5.1). Std fields have none.
+
 ### 4.1 `package`
 
 Source: `listPackagesFromId` (`package.xml`; `rhnPackage` joined to name, EVR, arch).
@@ -345,6 +348,15 @@ The original uses Lucene 2.x (`NGramTokenFilter`, `StandardAnalyzer`). The behav
   word is expanded into n-grams of at least 3 characters (`search.min_query_ngram`, default 3), because the
   1 and 2 character n-grams of a longer word match almost every document and only add noise. A word shorter than that
   is searched as it is, it is an n-gram of the index as well. The index is unchanged.
+- **Whole words (prototype).** The n-grams cannot tell the word `vi` from the same letters inside `device`. So every
+  text field `F` that is expanded into n-grams has a companion field `F_word` with its whole words: standard
+  analyzer, lower case, no n-grams. For the system `name` and `hostname` the splitter of this section without
+  n-grams. The field is added automatically for every such field and named by its suffix `_word`. A query word in
+  `F` adds a clause on `F_word` for each of its words, with a score factor (`WORD_BOOST`, 3, not tuned), so that a
+  hit that contains the word ranks above one that only contains its fragments. This clause only adds score. The
+  n-gram clause stays the one that decides what matches. If a word could match on its own, a query of several words
+  such as `CVE-2020-1234` would match everything that contains `cve`. The matching field of a hit (§5.5, item 4) is
+  reported as `F`, not as `F_word`.
 - **Known difference (tokenizer):** the standard tokenizer of Lucene 9 follows the Unicode word rules and splits
   a word at a hyphen. The one of Lucene 2 kept a word with a hyphen and a digit whole (`asset-12`, `upgrade-5`).
   A query for `asset-12` now needs the n-grams of `asset` and of `12`, which can be in different places of a text. On the
@@ -436,8 +448,10 @@ values cut valid errata hits of queries with many clauses. Measured against the 
   hits that match completely (all n-grams of every word, and all words searched in the same field, as the result
   of the fine-grained search of the same query), then the near matches, which is what a misspelled word finds.
   Deciding before the visibility check would show nothing to a user who cannot see the complete matches.
-- A word shorter than 3 characters (`search.min_query_ngram`) never makes a complete match: it is part of every name
-  that contains these letters, `vi` of `device`, and the index cannot tell a whole word from a fragment.
+- A word shorter than 3 characters (`search.min_query_ngram`) is no fragment in a complete match: it is part of every
+  name that contains these letters, `vi` of `device`. It has to be the whole word, found in the companion field
+  `F_word` (§5.1). A word of 3 or more characters is still searched as a fragment (`lib` finds `library`), but the
+  hits with the exact word come first.
 - A near match needs a fraction of the score of the best hit **that the user may see**: `search.near_match_ratio.system`
   (0.5), `search.near_match_ratio.errata_advisory` (0.3), `search.near_match_ratio.errata` (0.5),
   `search.near_match_ratio` (0.5, packages and `xccdfIdent`). The old keys `search.score_threshold` and the three
@@ -448,6 +462,14 @@ values cut valid errata hits of queries with many clauses. Measured against the 
 Measured on real data (§10.1), packages of openSUSE Leap, loose search, per query: spelled correctly, recall 1.00 and
 0 non-matching hits (old server: 1.00 and 191); misspelled, recall 0.87 and 42 non-matching hits (old server: 0.92
 and 380). A loose search for `qt` returns 2.8 thousand hits in 0.17 seconds, the old server 84 thousand in 10 seconds.
+
+The whole-word fields (§5.1) changed the short words of the same data (322 thousand packages, loose search in name
+and summary). `vi` returns 81 hits instead of 3837, the first are `myspell-vi` and `aspell-vi`. `go` returns 1106 hits
+instead of 2902, and the package `go` is first. For `gcc`, `git` and `vim` the number of hits is the same, but the
+package of that name is the first hit now, where it was `relaxngcc-javadoc`, `jgit` and `vimb`. Typo tolerance did not
+change (recall 0.87, 43 non-matching hits per query, before 42). The index is rebuilt automatically after the change of
+the format (about 100 seconds for the 322 thousand packages), the package index has 367 MB on disk. There is no
+figure from before the change for the size.
 
 Scores are engine-specific. A different engine will not produce the same numbers, so the thresholds must be
 re-tuned empirically in the new implementation, using the golden tests of §10. Preserve the **ordering by relevance**
@@ -749,7 +771,8 @@ Java code that talks to the search server, once per server, and compares the res
   second, and reset the checkpoints. No manual step was needed.
 - **Package search through the API:** 98 calls, 63 with hits. 91 return exactly the hits of the old server, none
   fails. The 7 that differ all return more hits with the new server: one hyphenated name gets one more near match
-  (the tokenizer, §5.1), and the short words `lib` (86 against 79) and `vi` (177 against 25) get many more. The
+  (the tokenizer, §5.1), and the short words `lib` (86 against 79) and `vi` (177 against 25, measured before the
+  whole-word fields, §11 item 11) get many more. The
   short words are the whole-word problem of §5.5 in the real application.
 - **System search:** hostname and name-and-description searches return the right systems. `admin.updateIndex` returned
   true and the six systems were searchable at once, without waiting for the interval of §7.2. The IP search found
@@ -789,9 +812,11 @@ Things the test showed that matter for the integration:
 - **The rest of the web UI** (§10.2): the package and system search pages, the XCCDF search, patch search by advisory.
 - **Whether a threshold of 0.5 cuts hits that users expect**, such as summary-only matches in a loose search when
   a query has complete matches in names only.
-- **Whole-word ranking.** A short word cannot be told from a fragment (§5.5). An extra field of whole words, ranked
-  higher, would fix that and make `vi` find `vi` and `vim` before `device`. Designed, not done, see §11 item 11. The
-  end-to-end test (§10.2) found it in the real application: `vi` returns 177 hits where the old server returns 25.
+- **The boost of the whole-word clause** (`WORD_BOOST`, 3, in `UyuniQueryParser`) is not tuned. The measurements by
+  sets of hits cannot see it, it only changes the order. A check would search about 50 real package names by their
+  exact name with the boost at 1, 2, 3 and 5 and keep the smallest value with which the exact package is nearly
+  always first. The order looked right on `gcc`, `git`, `vim` and `go`.
+- **The end-to-end test with the API (§10.2) with the whole-word fields.** Its numbers are from before them.
 - **Size beyond 322 thousand packages**, and memory with the default heap of 512 MB under concurrent searches.
 
 ## 11. Possible improvements
@@ -819,19 +844,13 @@ Items 1 to 3 are in scope of Phase 1 (they do not change the contract). The rest
    the nutch reference.
 10. **Per-hit matching field:** report the field each hit matched in, not the first field of the query, so that the
     UI can show why a hit was found (§5.5, item 4). The `matchingField` member stays, it only becomes correct.
-11. **Whole-word fields** (candidate, not done). The index holds n-grams only, so a word shorter than
-    `search.min_query_ngram` cannot be told from the same letters inside another word: `vi` finds `device`, and `qt`,
-    `go` or `lib` find thousands of packages (§5.5, §10.1). For every n-gram text field `F`, also index an unstored
-    field `F_word` with the whole words (standard analyzer, lower case, no n-grams. For the system `name` and
-    `hostname` the splitter of §5.1 without n-grams). Then:
-    - A query adds a boosted clause on `F_word` to every n-gram term of `F`, so that exact word matches rank above
-      fragments (`vi` and `vim`, whose summary starts with the word Vi, before `device`).
-    - The complete match of a word shorter than 3 characters is the exact word in `F_word`, instead of no complete
-      match at all.
-    Costs: one more field per text field (check the size of the index and the time of the first run), a rebuild
-    through the format marker (§7.6), and a boost to tune on real data with `golden/real/measure.py`, so that typo
-    tolerance does not suffer. Clients are not affected. Decide after the end-to-end test with the web UI, which shows
-    how often short words are searched.
+11. **Whole-word fields** (done in the prototype, §5.1). The index held n-grams only, so a word shorter than
+    `search.min_query_ngram` could not be told from the same letters inside another word: `vi` found `device`, and
+    `qt`, `go` or `lib` found thousands of packages (§5.5, §10.1). Every n-gram text field `F` has a companion field
+    `F_word` with its whole words now. A query adds a boosted clause on it, so that exact word matches rank above
+    fragments, and the complete match of a word shorter than 3 characters is the exact word. Results are in §5.5.
+    It costs one more field per text field, a rebuild through the format marker (§7.6, the format is 3), and a boost
+    that is not tuned (§10.1). Clients are not affected.
 
 ### 11.1 Known defects (candidates to fix in the re-implementation)
 
@@ -954,7 +973,6 @@ state; nothing in Phase 1 or 2 is wasted, because the API of §12 is engine-neut
 9. The location of the code: `search-server/uyuni-search` today, `microservices/uyuni-search` in §9.2.
 10. Lucene 10 once a JDK 21 is available for the build (§9.1).
 11. The tokenizer difference of §5.1, hyphens and digits in a word.
-12. Whether to add whole-word fields (§11 item 11), and with which boost. The end-to-end test (§10.2) shows the effect
-    on short words: `vi` 177 hits against 25.
+12. (Decided and done) Whole-word fields (§11 item 11). Open is only the value of the boost (§10.1), 3 now.
 13. (Decided and done) New names for the score threshold keys of §8, because the old names are in the defaults file of
     the server image with the old absolute meaning (§10.2).
