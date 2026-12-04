@@ -29842,13 +29842,13 @@ lt;/pgt;
         </context-group>
         <target state="translated">Usa una actualització transaccional</target>
       </trans-unit>
-    <trans-unit id="pkg.lock.message.lockmissingpkg" xml:space="preserve">
+      <trans-unit id="pkg.lock.message.lockmissingpkg" xml:space="preserve">
         <source>Failed to lock selected packages. Can't find one of the packages to lock.</source>
-            <context-group name="ctx">
+        <context-group name="ctx">
           <context context-type="sourcefile">/rhn/systems/details/packages/LockPackages.do</context>
         </context-group>
-      <target state="new"/>
-  </trans-unit>
-      </body>
+        <target state="translated">No s'han pogut blocar els paquets seleccionats. No es pot trobar un dels paquets que s'ha de blocar.</target>
+      </trans-unit>
+    </body>
   </file>
 </xliff>
