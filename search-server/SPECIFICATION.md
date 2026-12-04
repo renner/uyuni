@@ -609,10 +609,18 @@ equivalent way to run one indexing pass synchronously (a CLI command or test API
 
 From `src/config/search/rhn_search.conf` (all in `rhn.conf` syntax, `key = value`). Keep names and defaults.
 
+The prototype reads the defaults from `/usr/share/rhn/config-defaults/uyuni_search.conf`, not from `rhn_search.conf`.
+That file belongs to the old package, it may be installed on the same system, and it names the index directory of the old
+server. Reading it would make the prototype use, and then delete as a foreign format, the indexes of the old server.
+For the same reason the default of `search.index_work_dir` is `/var/lib/rhn/uyuni-search/indexes` in the prototype.
+Both servers read `/etc/rhn/rhn.conf`, and the keys have the same names, so a value that an administrator set there for
+the old server (`search.index_work_dir`, `search.rpc_port`) applies to the new one too. The unit file pins the index
+directory (§13, item 14).
+
 | Key | Default | Meaning |
 |---|---|---|
 | `search.rpc_address` / `search.rpc_port` | `127.0.0.1` / `2828` | Listen address |
-| `search.index_work_dir` | `/var/lib/rhn/search/indexes` | Index storage (required) |
+| `search.index_work_dir` | `/var/lib/rhn/search/indexes` (prototype `/var/lib/rhn/uyuni-search/indexes`) | Index storage (required) |
 | `search.schedule.interval` | `300000` | Indexing interval, ms |
 | `search.score_threshold` | `.10` | Old server only, absolute score. Ignored by the prototype, with a warning |
 | `search.system_score_threshold` | `.01` | Old server only, as above |
@@ -984,3 +992,7 @@ state; nothing in Phase 1 or 2 is wasted, because the API of §12 is engine-neut
 12. (Decided and done) Whole-word fields (§11 item 11). Open is only the value of the boost (§10.1), 3 now.
 13. (Decided and done) New names for the score threshold keys of §8, because the old names are in the defaults file of
     the server image with the old absolute meaning (§10.2).
+14. The `search.*` keys of `rhn.conf` are shared with the old server. A value set there for one applies to the other.
+    The prototype avoids the dangerous cases with its own defaults file and index directory, and its unit file pins
+    `search.index_work_dir` by an environment variable (§8, packaging). Whether the keys of the new
+    server should get a namespace of their own is open.

@@ -31,7 +31,10 @@ java -cp ... org.uyuni.search.Main index-once                                  #
 ```
 
 Configuration is the `rhn.conf` syntax of the old server with the same keys (`search.*`, `db_*`), read from
-`/usr/share/rhn/config-defaults/rhn_search.conf` and `/etc/rhn/rhn.conf`. Every key can also be set by an
+`/usr/share/rhn/config-defaults/uyuni_search.conf` (not `rhn_search.conf`, which belongs to the old server) and
+`/etc/rhn/rhn.conf`. The index directory defaults to `/var/lib/rhn/uyuni-search/indexes`, not the one of the old
+server. Because the keys are the same, a `search.*` value that someone set in `rhn.conf` for the old server applies to
+this one too. Every key can also be set by an
 environment variable: the key in upper case, with every other character replaced by `_`
 (`search.rpc_port` -> `SEARCH_RPC_PORT`, `db_host` -> `DB_HOST`). `SEARCH_LOG_LEVEL` sets the log level.
 Logs go to stdout. `GET /healthz` reports document counts and the state of the indexing jobs.
