@@ -231,6 +231,12 @@ results (they read `serverId` and `value`), so its format may change (§4.6).
 (`package` vs `packages` is a historical inconsistency of `BuilderFactory` that must be preserved in Phase 1.
 Note that `IndexPackagesTask` writes to `package`, and `IndexHandler` and `DeleteIndexes` also use `package`.)
 
+The checkpoint names of the last column are the ones of the old server. With the same names, two search servers on one
+database skip what the other has indexed, and one resets the checkpoint of the other. The prototype uses its own names,
+`uyuni-search/<name>` (for example `uyuni-search/package` and `uyuni-search/snapshot_tag`), so that it can run next to
+the old server on one database. The column is `VARCHAR(40)`, the longest name has 31 characters. `cleanindex` of one
+server removes only its own rows.
+
 ### 3.5 Error model
 
 XML-RPC faults:
@@ -754,8 +760,10 @@ and phrases, and measures recall and noise (`measure.py`). What it found, and wh
 - Indexing 322 thousand packages takes about 12 minutes, the prototype needs under 2 minutes.
 - The same documents are indexed again whenever the checkpoint is gone (D4), and the hit counts of snapshot tags
   grew on unchanged data (D13).
-- Two servers must not share the table `rhnIndexerWork`: each skips what the other has indexed. A comparison needs
-  a database copy for each.
+- Two servers that use the same names in `rhnIndexerWork` skip what the other has indexed (the comparison needed a
+  database copy for each). The prototype has its own names there now (§3.4), so the two can run on one database.
+  A copy of a database with the checkpoints of the old server is still no start for the old server if its index is
+  gone: it believes that everything is indexed and finds nothing.
 
 ### 10.2 End-to-end test with a running Uyuni server
 

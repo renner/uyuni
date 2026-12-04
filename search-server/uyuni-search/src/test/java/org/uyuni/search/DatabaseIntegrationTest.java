@@ -327,12 +327,12 @@ class DatabaseIntegrationTest {
     void aSecondRunWithoutChangesWritesNothingAndKeepsTheCheckpoint() throws Exception {
         server.getScheduler().runAllNow();
         int documents = server.getStores().get("package").documentCount();
-        long checkpoint = checkpointId("package");
+        long checkpoint = checkpointId("uyuni-search/package");
         assertEquals(9102, checkpoint);
 
         server.getScheduler().runAllNow();
         assertEquals(documents, server.getStores().get("package").documentCount());
-        assertEquals(9102, checkpointId("package"));
+        assertEquals(9102, checkpointId("uyuni-search/package"));
         // Never indexed twice
         assertEquals(1, server.getApi().search(SESSION_ORG_1, "package", "name:(kernel)", true).size());
     }
@@ -342,7 +342,7 @@ class DatabaseIntegrationTest {
         server.getScheduler().runAllNow();
         server.close();
         server = null;
-        assertEquals(9102, checkpointId("package"));
+        assertEquals(9102, checkpointId("uyuni-search/package"));
 
         Path freshDir = indexDir.resolve("fresh");
         try (SearchServer fresh = new SearchServer(settings(freshDir))) {
@@ -350,6 +350,25 @@ class DatabaseIntegrationTest {
             assertEquals(2, fresh.getStores().get("package").documentCount());
             assertEquals(1, fresh.getStores().get("server").documentCount());
         }
+    }
+
+    @Test
+    void theCheckpointsOfTheOldServerAreNeitherUsedNorChanged() throws Exception {
+        // rhn-search says that everything is indexed. uyuni-search has its own rows and must index anyway.
+        sql("INSERT INTO rhnIndexerWork (object_type, last_id) VALUES ('package', 999999999), ('errata', 999999999)");
+        server.getScheduler().runAllNow();
+
+        assertEquals(2, server.getStores().get("package").documentCount());
+        assertEquals(1, server.getStores().get("errata").documentCount());
+        assertEquals(999999999L, checkpointId("package"));
+        assertEquals(999999999L, checkpointId("errata"));
+        assertEquals(9102, checkpointId("uyuni-search/package"));
+
+        // and a clean index of uyuni-search does not remove the checkpoints of the old one
+        server.close();
+        server = null;
+        SearchServer.cleanIndexes(settings(indexDir));
+        assertEquals(999999999L, checkpointId("package"));
     }
 
     @Test

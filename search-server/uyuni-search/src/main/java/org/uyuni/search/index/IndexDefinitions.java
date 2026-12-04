@@ -36,10 +36,22 @@ public final class IndexDefinitions {
     /** Index name of the systems. */
     public static final String SERVER = "server";
 
+    /**
+     * Prefix of the {@code object_type} of the checkpoints in {@code rhnIndexerWork}. The old server keeps its
+     * checkpoints there as {@code package}, {@code errata} and so on. With the same names, two servers on one database
+     * would skip what the other has indexed, and one would reset the checkpoint of the other.
+     */
+    static final String CHECKPOINT_PREFIX = "uyuni-search/";
+
     private static final String ID = "id";
     private static final String NOT_AVAILABLE = "N/A";
 
     private IndexDefinitions() {
+    }
+
+    /** The column {@code object_type} has 40 characters, the longest name here has 31. */
+    private static String checkpoint(String name) {
+        return CHECKPOINT_PREFIX + name;
     }
 
     /** @return all definitions, in the order the jobs are started */
@@ -50,7 +62,7 @@ public final class IndexDefinitions {
 
     /** @return the packages index (D2: changes and deletions are tracked, D9: epoch is indexed) */
     static IndexDefinition packages() {
-        return new IndexDefinition(PACKAGE, "packages", "package", ID,
+        return new IndexDefinition(PACKAGE, "packages", checkpoint("package"), ID,
                 a -> Analyzers.perField(a.ngram(), keywords(a, ID, "arch", "epoch", "version", "release", "filename")),
                 """
                 SELECT p.id AS id, pn.name AS name, pe.epoch AS epoch, pe.version AS version,
@@ -83,7 +95,7 @@ public final class IndexDefinitions {
 
     /** @return the errata index (D1: notes and product are indexed, D3: changes and deletions are tracked) */
     static IndexDefinition errata() {
-        return new IndexDefinition(ERRATA, "errata", "errata", ID,
+        return new IndexDefinition(ERRATA, "errata", checkpoint("errata"), ID,
                 a -> {
                     Map<String, org.apache.lucene.analysis.Analyzer> fields = keywords(a, ID, "advisoryName");
                     for (String field : List.of("synopsis", "description", "topic", "solution", "notes", "product")) {
@@ -124,7 +136,7 @@ public final class IndexDefinitions {
 
     /** @return the systems index */
     static IndexDefinition server() {
-        return new IndexDefinition(SERVER, "server", "server", ID,
+        return new IndexDefinition(SERVER, "server", checkpoint("server"), ID,
                 a -> {
                     Map<String, org.apache.lucene.analysis.Analyzer> fields = keywords(a, ID, "checkin",
                             "registered", "ram", "swap", "cpuMHz", "cpuNumberOfCpus");
@@ -205,7 +217,7 @@ public final class IndexDefinitions {
 
     /** @return the hardware devices index */
     static IndexDefinition hardwareDevice() {
-        return new IndexDefinition("hwdevice", "hwdevice", "hwdevice", ID,
+        return new IndexDefinition("hwdevice", "hwdevice", checkpoint("hwdevice"), ID,
                 a -> Analyzers.perField(a.ngram(), keywords(a, ID, "serverId", "pciType")),
                 """
                 SELECT rd.id AS id, rd.server_id AS serverId, rd.class AS classInfo, rd.bus AS bus,
@@ -239,7 +251,7 @@ public final class IndexDefinitions {
     /** @return the snapshot tags index (D6: driven by the modification time only) */
     static IndexDefinition snapshotTag() {
         String uniqueField = "uniqId";
-        return new IndexDefinition("snapshotTag", "snapshotTag", "snapshot_tag", uniqueField,
+        return new IndexDefinition("snapshotTag", "snapshotTag", checkpoint("snapshot_tag"), uniqueField,
                 a -> Analyzers.perField(a.ngram(), keywords(a, ID, uniqueField, "snapshotId", "tagNameId",
                         "serverId", "orgId", "created", "modified")),
                 """
@@ -277,7 +289,7 @@ public final class IndexDefinitions {
 
     /** @return the custom system info index (D7: driven by the modification time only) */
     static IndexDefinition serverCustomInfo() {
-        return new IndexDefinition("serverCustomInfo", "serverCustomInfo", "server_custom_info", ID,
+        return new IndexDefinition("serverCustomInfo", "serverCustomInfo", checkpoint("server_custom_info"), ID,
                 a -> Analyzers.perField(a.ngram(), keywords(a, ID, "serverId", "created", "modified", "createdBy",
                         "lastModifiedBy")),
                 """
@@ -313,7 +325,7 @@ public final class IndexDefinitions {
 
     /** @return the XCCDF identifiers index */
     static IndexDefinition xccdfIdent() {
-        return new IndexDefinition("xccdfIdent", "xccdfIdent", "xccdf_ident", ID,
+        return new IndexDefinition("xccdfIdent", "xccdfIdent", checkpoint("xccdf_ident"), ID,
                 a -> Analyzers.perField(a.ngram(), keywords(a, ID)),
                 "SELECT id, identifier FROM rhnXccdfIdent WHERE id > ? ORDER BY id ASC",
                 List.of(LAST_ID), true,

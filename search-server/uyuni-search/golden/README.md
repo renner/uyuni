@@ -42,9 +42,10 @@ cd search-server/uyuni-search/golden
      -v ON_ERROR_STOP=1 < $GOLDEN_HOME/realdata/load.sql
    ```
 
-4. Make the database copies. Both servers keep their checkpoints in the table `rhnIndexerWork`, and a shared one lets
-   one server skip what the other has indexed, so the old server gets its own copy. The unit tests of the project get
-   a third one, they empty the tables they use. Do this again after every change of the data, with both servers
+4. Make the database copies. The old server keeps its checkpoints in the table `rhnIndexerWork`, and a copy of them
+   without its index makes it believe that everything is indexed. uyuni-search has its own rows there (spec section
+   3.4), but it still keeps the comparison clean to give the old server its own copy. The unit tests of the project
+   get a third one, they empty the tables they use. Do this again after every change of the data, with both servers
    stopped:
 
    ```bash

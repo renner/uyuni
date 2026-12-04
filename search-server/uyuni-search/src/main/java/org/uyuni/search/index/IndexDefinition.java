@@ -19,7 +19,8 @@ import org.uyuni.search.db.Row;
  *
  * @param name index name, used in search requests and as directory name
  * @param taskName name accepted by {@code admin.updateIndex}, differs from the index name for packages
- * @param objectType value of {@code rhnIndexerWork.object_type}
+ * @param objectType value of {@code rhnIndexerWork.object_type}, not the one of the old server (see
+ *        {@link IndexDefinitions#CHECKPOINT_PREFIX})
  * @param uniqueField name of the field holding the unique key of a document
  * @param analyzer creates the analyzer of the index
  * @param sourceSql selects the new and changed rows
