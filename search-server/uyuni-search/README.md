@@ -39,6 +39,32 @@ environment variable: the key in upper case, with every other character replaced
 (`search.rpc_port` -> `SEARCH_RPC_PORT`, `db_host` -> `DB_HOST`). `SEARCH_LOG_LEVEL` sets the log level.
 Logs go to stdout. `GET /healthz` reports document counts and the state of the indexing jobs.
 
+## Running next to rhn-search (opt-in, not packaged yet)
+
+The web application reads `search_server.host` and `search_server.port` from `rhn.conf` on every call, and both
+servers speak the same protocol. So the new server can run next to the old one and be tried by pointing the web
+application at it, with no change of the Java code. `src/main/dist/` has the files that a package will install:
+
+| File | Installed as | Content |
+|---|---|---|
+| `uyuni_search.conf` | `/usr/share/rhn/config-defaults/uyuni_search.conf` | port 2830 (2828 is `rhn-search`, 2829 is Taskomatic), own index directory |
+| `uyuni-search.service` | systemd unit, not enabled by default | pins the port and the index directory by environment variables |
+| `uyuni-search` | `/usr/sbin/uyuni-search` | launcher, heap from `uyuni-search.java.maxmemory` in `rhn.conf` |
+
+With such a package installed, a tester would run:
+
+```bash
+systemctl enable --now uyuni-search           # builds its own index, 127.0.0.1:2830
+curl http://127.0.0.1:2830/healthz            # firstRunComplete true for all indexes
+echo "search_server.port = 2830" >> /etc/rhn/rhn.conf
+systemctl restart tomcat                      # assumed: rhn.conf is read at start
+```
+
+To go back: remove the line, restart Tomcat, `systemctl disable --now uyuni-search`. The two servers keep their own
+checkpoints (`uyuni-search/<name>` in `rhnIndexerWork`) and indexes, and do not touch each other. After an errata
+change, the web application tells whichever server it is pointed at to index at once, the other catches up at its
+interval.
+
 ## Layout
 
 | Package | Content |
