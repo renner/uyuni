@@ -68,6 +68,17 @@ class SettingsTest {
     }
 
     @Test
+    void theShippedDefaultsFileUsesAnotherDirectoryThanTheOldServer() {
+        Settings settings = new Settings(Map.of());
+        settings.loadFile(Path.of("src/main/dist", Settings.DEFAULTS_FILE));
+
+        assertEquals("127.0.0.1", settings.getString("search.rpc_address"));
+        // the port of the old search server, which uyuni-search replaces
+        assertEquals("2828", settings.getString("search.rpc_port"));
+        assertEquals("/var/lib/rhn/uyuni-search/indexes", settings.getString("search.index_work_dir"));
+    }
+
+    @Test
     void theDefaultIndexDirectoryIsNotTheOneOfTheOldServer() {
         assertEquals(Path.of("/var/lib/rhn/uyuni-search/indexes"),
                 SearchServer.indexDirectory(new Settings(Map.of())));
