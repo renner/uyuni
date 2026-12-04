@@ -18,9 +18,13 @@ import java.util.Set;
  *
  * <p>Precedence, highest first: environment variable (key in upper case, every character that is not a letter
  * or digit replaced by {@code _}, e.g. {@code SEARCH_RPC_PORT}, {@code DB_HOST}), {@code /etc/rhn/rhn.conf}, the
- * defaults file {@code rhn_search.conf}, built-in defaults.
+ * defaults file {@code uyuni_search.conf}, built-in defaults. Not {@code rhn_search.conf}: that is the file of the old
+ * search server, with its index directory and thresholds, and it may be installed next to this one.
  */
 public final class Settings {
+
+    /** Name of the defaults file, in {@code /usr/share/rhn/config-defaults}. */
+    static final String DEFAULTS_FILE = "uyuni_search.conf";
 
     private static final Set<String> TRUE_VALUES = Set.of("1", "y", "true", "yes", "on");
 
@@ -44,7 +48,7 @@ public final class Settings {
         Settings settings = new Settings(System.getenv());
         String rhnDir = System.getProperty("rhn.config.dir", "/etc/rhn");
         String defaultsDir = System.getProperty("search.config.dir", "/usr/share/rhn/config-defaults");
-        settings.loadFile(Path.of(defaultsDir, "rhn_search.conf"));
+        settings.loadFile(Path.of(defaultsDir, DEFAULTS_FILE));
         settings.loadFile(Path.of(rhnDir, "rhn.conf"));
         String extra = System.getenv("UYUNI_SEARCH_CONFIG");
         if (extra != null && !extra.isBlank()) {
