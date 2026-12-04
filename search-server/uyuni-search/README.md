@@ -39,6 +39,29 @@ environment variable: the key in upper case, with every other character replaced
 (`search.rpc_port` -> `SEARCH_RPC_PORT`, `db_host` -> `DB_HOST`). `SEARCH_LOG_LEVEL` sets the log level.
 Logs go to stdout. `GET /healthz` reports document counts and the state of the indexing jobs.
 
+## Replacing rhn-search (not packaged yet)
+
+uyuni-search replaces `rhn-search`. It listens on the same port, 2828, and speaks the same protocol, so the web
+application (`search_server.host` and `search_server.port` in `rhn.conf`) needs no change. The two servers cannot run
+at the same time. `src/main/dist/` has the files that a package will install:
+
+| File | Installed as | Content |
+|---|---|---|
+| `uyuni_search.conf` | `/usr/share/rhn/config-defaults/uyuni_search.conf` | port 2828, own index directory |
+| `uyuni-search.service` | systemd unit | pins the index directory by an environment variable |
+| `uyuni-search` | `/usr/sbin/uyuni-search` | launcher, heap from `uyuni-search.java.maxmemory` in `rhn.conf` |
+
+With such a package installed, a tester would run:
+
+```bash
+systemctl disable --now rhn-search
+systemctl enable --now uyuni-search           # builds its own index, 127.0.0.1:2828
+curl http://127.0.0.1:2828/healthz            # firstRunComplete true for all indexes
+```
+
+To go back: `systemctl disable --now uyuni-search`, then `systemctl enable --now rhn-search`. The new server keeps its
+own checkpoints (`uyuni-search/<name>` in `rhnIndexerWork`) and indexes, and does not touch those of the old one.
+
 ## Layout
 
 | Package | Content |
