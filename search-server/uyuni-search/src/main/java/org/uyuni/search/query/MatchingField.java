@@ -1,11 +1,16 @@
 /*
- * SPDX-FileCopyrightText: 2026 SUSE LLC
+ * Copyright (c) 2026 SUSE LLC
+ *
+ * This software is licensed to you under the GNU General Public License,
+ * version 2 (GPLv2). There is NO WARRANTY for this software, express or
+ * implied, including the implied warranties of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. You should have received a copy of GPLv2
+ * along with this software; if not, see
+ * http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt.
  *
  * SPDX-License-Identifier: GPL-2.0-only
  */
 package org.uyuni.search.query;
-
-import java.util.StringTokenizer;
 
 import org.apache.lucene.document.Document;
 import org.apache.lucene.search.BooleanClause;
@@ -13,6 +18,8 @@ import org.apache.lucene.search.Query;
 import org.apache.lucene.search.QueryVisitor;
 import org.uyuni.search.index.Analyzers;
 import org.uyuni.search.index.NumberCodec;
+
+import java.util.StringTokenizer;
 
 /** Finds the field a query matched on, so the UI can show why a result was found. */
 final class MatchingField {
@@ -73,8 +80,8 @@ final class MatchingField {
         public boolean acceptField(String candidate) {
             if (field == null) {
                 // a hit of the whole words of a field is a hit of the field
-                field = candidate.endsWith(Analyzers.WORD_SUFFIX)
-                        ? candidate.substring(0, candidate.length() - Analyzers.WORD_SUFFIX.length()) : candidate;
+                field = candidate.endsWith(Analyzers.WORD_SUFFIX) ?
+                        candidate.substring(0, candidate.length() - Analyzers.WORD_SUFFIX.length()) : candidate;
             }
             return true;
         }

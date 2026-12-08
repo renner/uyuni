@@ -1,9 +1,22 @@
 /*
- * SPDX-FileCopyrightText: 2026 SUSE LLC
+ * Copyright (c) 2026 SUSE LLC
+ *
+ * This software is licensed to you under the GNU General Public License,
+ * version 2 (GPLv2). There is NO WARRANTY for this software, express or
+ * implied, including the implied warranties of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. You should have received a copy of GPLv2
+ * along with this software; if not, see
+ * http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt.
  *
  * SPDX-License-Identifier: GPL-2.0-only
  */
 package org.uyuni.search.rpc;
+
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,12 +26,6 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.Executors;
 import java.util.function.Supplier;
-
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 /**
  * HTTP/1.1 {@code POST /RPC2} with an XML-RPC body. Any other path is a 404 with a small HTML page, except
@@ -76,8 +83,8 @@ public class HttpTransport implements AutoCloseable {
                 LOG.info("Invalid request from {} to {}", exchange.getRemoteAddress(), path);
                 String escaped = path.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
                         .replace("\"", "&quot;");
-                respond(exchange, 404, "text/html", "<html><body><title>Page not found</title>"
-                        + "<b>" + escaped + " not found</b></body></html>\n");
+                respond(exchange, 404, "text/html", "<html><body><title>Page not found</title>" +
+                        "<b>" + escaped + " not found</b></body></html>\n");
             }
         }
     }

@@ -1,32 +1,39 @@
 /*
- * SPDX-FileCopyrightText: 2026 SUSE LLC
+ * Copyright (c) 2026 SUSE LLC
+ *
+ * This software is licensed to you under the GNU General Public License,
+ * version 2 (GPLv2). There is NO WARRANTY for this software, express or
+ * implied, including the implied warranties of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. You should have received a copy of GPLv2
+ * along with this software; if not, see
+ * http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt.
  *
  * SPDX-License-Identifier: GPL-2.0-only
  */
 package org.uyuni.search.index;
 
-import java.util.Map;
-
 import org.apache.lucene.analysis.Analyzer;
-import org.apache.lucene.analysis.DelegatingAnalyzerWrapper;
 import org.apache.lucene.analysis.CharArraySet;
+import org.apache.lucene.analysis.DelegatingAnalyzerWrapper;
 import org.apache.lucene.analysis.LowerCaseFilter;
-import org.apache.lucene.analysis.miscellaneous.ConditionalTokenFilter;
-import org.apache.lucene.analysis.tokenattributes.CharTermAttribute;
 import org.apache.lucene.analysis.TokenStream;
 import org.apache.lucene.analysis.Tokenizer;
 import org.apache.lucene.analysis.core.KeywordAnalyzer;
+import org.apache.lucene.analysis.miscellaneous.ConditionalTokenFilter;
 import org.apache.lucene.analysis.ngram.NGramTokenFilter;
 import org.apache.lucene.analysis.standard.StandardAnalyzer;
 import org.apache.lucene.analysis.standard.StandardTokenizer;
+import org.apache.lucene.analysis.tokenattributes.CharTermAttribute;
 import org.apache.lucene.analysis.util.CharTokenizer;
+
+import java.util.Map;
 
 /** The analyzers of the text analysis described in section 5.1 of the specification. */
 public final class Analyzers {
 
     /**
-     * Every field that is expanded into n-grams has a companion with this suffix that holds its whole words. The n-grams
-     * cannot tell the word {@code vi} from the letters in {@code device}, the words can.
+     * Every field that is expanded into n-grams has a companion with this suffix that holds its whole words. The
+     * n-grams cannot tell the word {@code vi} from the letters in {@code device}, the words can.
      */
     public static final String WORD_SUFFIX = "_word";
 

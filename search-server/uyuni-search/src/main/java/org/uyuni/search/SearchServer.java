@@ -1,16 +1,16 @@
 /*
- * SPDX-FileCopyrightText: 2026 SUSE LLC
+ * Copyright (c) 2026 SUSE LLC
+ *
+ * This software is licensed to you under the GNU General Public License,
+ * version 2 (GPLv2). There is NO WARRANTY for this software, express or
+ * implied, including the implied warranties of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. You should have received a copy of GPLv2
+ * along with this software; if not, see
+ * http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt.
  *
  * SPDX-License-Identifier: GPL-2.0-only
  */
 package org.uyuni.search;
-
-import java.io.IOException;
-import java.net.InetAddress;
-import java.nio.file.Path;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -28,6 +28,13 @@ import org.uyuni.search.indexing.IndexStatus;
 import org.uyuni.search.query.SearchService;
 import org.uyuni.search.rpc.HttpTransport;
 import org.uyuni.search.rpc.XmlRpcHandler;
+
+import java.io.IOException;
+import java.net.InetAddress;
+import java.nio.file.Path;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Wires the parts together: indexes, indexing jobs, search, transport. The database does not have to be
@@ -129,8 +136,8 @@ public class SearchServer implements AutoCloseable {
                 .append("\"documents\":").append(documents)
                 .append(",\"running\":").append(status.isRunning())
                 .append(",\"firstRunComplete\":").append(status.hasCompletedFirstRun())
-                .append(",\"lastError\":").append(status.getLastError() == null ? "null"
-                        : '"' + status.getLastError().replace("\\", "\\\\").replace("\"", "'")
+                .append(",\"lastError\":").append(status.getLastError() == null ? "null" :
+                        '"' + status.getLastError().replace("\\", "\\\\").replace("\"", "'")
                                 .replaceAll("\\p{Cntrl}", " ") + '"')
                 .append('}');
             first = false;

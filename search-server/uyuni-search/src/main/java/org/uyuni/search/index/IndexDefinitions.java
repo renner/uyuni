@@ -1,5 +1,12 @@
 /*
- * SPDX-FileCopyrightText: 2026 SUSE LLC
+ * Copyright (c) 2026 SUSE LLC
+ *
+ * This software is licensed to you under the GNU General Public License,
+ * version 2 (GPLv2). There is NO WARRANTY for this software, express or
+ * implied, including the implied warranties of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. You should have received a copy of GPLv2
+ * along with this software; if not, see
+ * http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt.
  *
  * SPDX-License-Identifier: GPL-2.0-only
  */
@@ -8,19 +15,18 @@ package org.uyuni.search.index;
 import static org.uyuni.search.index.IndexDefinition.Param.LAST_ID;
 import static org.uyuni.search.index.IndexDefinition.Param.LAST_MODIFIED;
 
+import org.apache.lucene.document.DateTools;
+import org.apache.lucene.document.Document;
+import org.apache.lucene.document.Field;
+import org.apache.lucene.document.StringField;
+import org.apache.lucene.document.TextField;
+import org.uyuni.search.Hit;
+
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-
-import org.apache.lucene.document.Document;
-import org.apache.lucene.document.Field;
-import org.apache.lucene.document.StringField;
-import org.apache.lucene.document.TextField;
-import org.apache.lucene.document.DateTools;
-import org.uyuni.search.Hit;
-import org.uyuni.search.db.Row;
 
 /**
  * The seven searchable object types. The SQL is carried over from the mappers of the old server
@@ -86,8 +92,8 @@ public final class IndexDefinitions {
                     doc.keyword("epoch", row.string("epoch"));
                     doc.keyword("version", row.string("version"));
                     doc.keyword("release", row.string("release"));
-                    doc.keyword("filename", row.string("name") + "-" + row.string("version") + "-"
-                            + row.string("release") + "." + row.string("arch"));
+                    doc.keyword("filename", row.string("name") + "-" + row.string("version") + "-" +
+                            row.string("release") + "." + row.string("arch"));
                     return doc.build();
                 },
                 doc -> new Hit(doc.get(ID), doc.get("name")));

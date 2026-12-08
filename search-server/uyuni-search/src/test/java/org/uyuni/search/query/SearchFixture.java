@@ -1,16 +1,16 @@
 /*
- * SPDX-FileCopyrightText: 2026 SUSE LLC
+ * Copyright (c) 2026 SUSE LLC
+ *
+ * This software is licensed to you under the GNU General Public License,
+ * version 2 (GPLv2). There is NO WARRANTY for this software, express or
+ * implied, including the implied warranties of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. You should have received a copy of GPLv2
+ * along with this software; if not, see
+ * http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt.
  *
  * SPDX-License-Identifier: GPL-2.0-only
  */
 package org.uyuni.search.query;
-
-import java.io.IOException;
-import java.nio.file.Path;
-import java.time.Instant;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
 
 import org.uyuni.search.config.Settings;
 import org.uyuni.search.db.Row;
@@ -19,12 +19,19 @@ import org.uyuni.search.index.IndexDefinition;
 import org.uyuni.search.index.IndexDefinitions;
 import org.uyuni.search.index.IndexStore;
 
+import java.io.IOException;
+import java.nio.file.Path;
+import java.time.Instant;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
 /** All indexes in a directory, filled with a few objects, and a search service on them. */
 final class SearchFixture implements AutoCloseable {
 
-    final List<IndexDefinition> definitions = IndexDefinitions.all();
-    final Map<String, IndexStore> stores = new LinkedHashMap<>();
-    final SearchService service;
+    private final List<IndexDefinition> definitions = IndexDefinitions.all();
+    private final Map<String, IndexStore> stores = new LinkedHashMap<>();
+    private final SearchService service;
 
     SearchFixture(Path dir, Settings settings) throws IOException {
         Analyzers analyzers = new Analyzers(1, 5);
@@ -38,6 +45,10 @@ final class SearchFixture implements AutoCloseable {
 
     SearchFixture(Path dir) throws IOException {
         this(dir, new Settings(Map.of()));
+    }
+
+    SearchService service() {
+        return service;
     }
 
     void add(String index, Row row) throws IOException {

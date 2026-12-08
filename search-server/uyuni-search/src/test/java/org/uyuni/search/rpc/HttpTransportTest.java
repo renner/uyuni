@@ -1,5 +1,12 @@
 /*
- * SPDX-FileCopyrightText: 2026 SUSE LLC
+ * Copyright (c) 2026 SUSE LLC
+ *
+ * This software is licensed to you under the GNU General Public License,
+ * version 2 (GPLv2). There is NO WARRANTY for this software, express or
+ * implied, including the implied warranties of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. You should have received a copy of GPLv2
+ * along with this software; if not, see
+ * http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt.
  *
  * SPDX-License-Identifier: GPL-2.0-only
  */
@@ -7,6 +14,14 @@ package org.uyuni.search.rpc;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.uyuni.search.Hit;
+import org.uyuni.search.SearchApi;
+import org.uyuni.search.SearchException;
+import org.uyuni.search.SearchException.Kind;
 
 import java.io.IOException;
 import java.net.InetAddress;
@@ -17,19 +32,11 @@ import java.net.http.HttpResponse;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.uyuni.search.Hit;
-import org.uyuni.search.SearchApi;
-import org.uyuni.search.SearchException;
-import org.uyuni.search.SearchException.Kind;
-
 class HttpTransportTest {
 
     /** Records the calls and answers with canned data. */
     private static final class FakeApi implements SearchApi {
-        final List<String> calls = new ArrayList<>();
+        private final List<String> calls = new ArrayList<>();
 
         @Override
         public List<Hit> search(long sessionId, String indexName, String query, boolean fineGrained)

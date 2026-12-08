@@ -1,9 +1,23 @@
 /*
- * SPDX-FileCopyrightText: 2026 SUSE LLC
+ * Copyright (c) 2026 SUSE LLC
+ *
+ * This software is licensed to you under the GNU General Public License,
+ * version 2 (GPLv2). There is NO WARRANTY for this software, express or
+ * implied, including the implied warranties of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. You should have received a copy of GPLv2
+ * along with this software; if not, see
+ * http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt.
  *
  * SPDX-License-Identifier: GPL-2.0-only
  */
 package org.uyuni.search.indexing;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.uyuni.search.db.Database;
+import org.uyuni.search.index.IndexDefinition;
+import org.uyuni.search.index.IndexDefinitions;
+import org.uyuni.search.index.IndexStore;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -12,13 +26,6 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
-
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.uyuni.search.db.Database;
-import org.uyuni.search.index.IndexDefinition;
-import org.uyuni.search.index.IndexDefinitions;
-import org.uyuni.search.index.IndexStore;
 
 /**
  * Runs the indexing jobs: all at the start, then every {@code search.schedule.interval} milliseconds, and on

@@ -1,15 +1,16 @@
 /*
- * SPDX-FileCopyrightText: 2026 SUSE LLC
+ * Copyright (c) 2026 SUSE LLC
+ *
+ * This software is licensed to you under the GNU General Public License,
+ * version 2 (GPLv2). There is NO WARRANTY for this software, express or
+ * implied, including the implied warranties of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. You should have received a copy of GPLv2
+ * along with this software; if not, see
+ * http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt.
  *
  * SPDX-License-Identifier: GPL-2.0-only
  */
 package org.uyuni.search.query;
-
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.function.UnaryOperator;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -30,6 +31,12 @@ import org.uyuni.search.config.Settings;
 import org.uyuni.search.index.IndexDefinition;
 import org.uyuni.search.index.IndexDefinitions;
 import org.uyuni.search.index.IndexStore;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.function.UnaryOperator;
 
 /**
  * Parses and runs a query on one index, drops hits below the score thresholds and returns the hits ordered by
@@ -86,8 +93,8 @@ public class SearchService {
         for (String key : List.of("search.score_threshold", "search.system_score_threshold",
                 "search.errata_score_threshold", "search.errata.advisory_score_threshold")) {
             if (settings.getString(key) != null) {
-                LOG.warn("{} of the old search server is ignored. Near matches are cut by search.near_match_ratio "
-                        + "(and .system, .errata, .errata_advisory), a fraction of the best score", key);
+                LOG.warn("{} of the old search server is ignored. Near matches are cut by search.near_match_ratio " +
+                        "(and .system, .errata, .errata_advisory), a fraction of the best score", key);
             }
         }
     }

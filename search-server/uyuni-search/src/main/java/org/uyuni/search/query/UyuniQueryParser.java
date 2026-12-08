@@ -1,18 +1,16 @@
 /*
- * SPDX-FileCopyrightText: 2026 SUSE LLC
+ * Copyright (c) 2026 SUSE LLC
+ *
+ * This software is licensed to you under the GNU General Public License,
+ * version 2 (GPLv2). There is NO WARRANTY for this software, express or
+ * implied, including the implied warranties of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. You should have received a copy of GPLv2
+ * along with this software; if not, see
+ * http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt.
  *
  * SPDX-License-Identifier: GPL-2.0-only
  */
 package org.uyuni.search.query;
-
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.regex.Pattern;
 
 import org.apache.lucene.analysis.Analyzer;
 import org.apache.lucene.analysis.TokenStream;
@@ -29,6 +27,15 @@ import org.apache.lucene.search.TermQuery;
 import org.apache.lucene.search.TermRangeQuery;
 import org.uyuni.search.index.Analyzers;
 import org.uyuni.search.index.NumberCodec;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * The classic Lucene query syntax, with the behavior of the old server (specification sections 5.2 to 5.4):
@@ -60,10 +67,10 @@ public class UyuniQueryParser extends QueryParser {
     /**
      * @param defaultField field of terms that name none
      * @param analyzer analyzer of the index
-     * @param fineGrained true to require all n-grams of a term
+     * @param fineGrainedIn true to require all n-grams of a term
      */
-    public UyuniQueryParser(String defaultField, Analyzer analyzer, boolean fineGrained) {
-        this(defaultField, analyzer, fineGrained, 0);
+    public UyuniQueryParser(String defaultField, Analyzer analyzer, boolean fineGrainedIn) {
+        this(defaultField, analyzer, fineGrainedIn, 0);
     }
 
     /**
@@ -83,10 +90,10 @@ public class UyuniQueryParser extends QueryParser {
         return new UyuniQueryParser(defaultField, analyzer, true, minCompleteWordLength);
     }
 
-    private UyuniQueryParser(String defaultField, Analyzer analyzer, boolean fineGrained,
+    private UyuniQueryParser(String defaultField, Analyzer analyzer, boolean fineGrainedIn,
             int minCompleteWordLengthIn) {
         super(defaultField, analyzer);
-        this.fineGrained = fineGrained;
+        this.fineGrained = fineGrainedIn;
         this.minCompleteWordLength = minCompleteWordLengthIn;
         // Lucene 2 split unquoted text at white space and combined the words with OR. Without this, the
         // words of name:(nginx static) would be analyzed together and all their n-grams required at once.
@@ -99,15 +106,15 @@ public class UyuniQueryParser extends QueryParser {
      */
     @Override
     protected Query getBooleanQuery(List<BooleanClause> clauses) throws ParseException {
-        if (minCompleteWordLength > 0 && clauses.size() > 1
-                && clauses.stream().allMatch(clause -> clause.getOccur() == BooleanClause.Occur.SHOULD)) {
+        if (minCompleteWordLength > 0 && clauses.size() > 1 &&
+                clauses.stream().allMatch(clause -> clause.getOccur() == BooleanClause.Occur.SHOULD)) {
             Set<String> fields = new HashSet<>();
             for (BooleanClause clause : clauses) {
                 clause.getQuery().visit(new QueryVisitor() {
                     @Override
                     public boolean acceptField(String field) {
-                        fields.add(field.endsWith(Analyzers.WORD_SUFFIX)
-                                ? field.substring(0, field.length() - Analyzers.WORD_SUFFIX.length()) : field);
+                        fields.add(field.endsWith(Analyzers.WORD_SUFFIX) ?
+                                field.substring(0, field.length() - Analyzers.WORD_SUFFIX.length()) : field);
                         return true;
                     }
                 });

@@ -1,5 +1,12 @@
 /*
- * SPDX-FileCopyrightText: 2026 SUSE LLC
+ * Copyright (c) 2026 SUSE LLC
+ *
+ * This software is licensed to you under the GNU General Public License,
+ * version 2 (GPLv2). There is NO WARRANTY for this software, express or
+ * implied, including the implied warranties of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. You should have received a copy of GPLv2
+ * along with this software; if not, see
+ * http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt.
  *
  * SPDX-License-Identifier: GPL-2.0-only
  */
@@ -9,6 +16,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.junit.jupiter.api.io.TempDir;
+import org.uyuni.search.SearchException.Kind;
+import org.uyuni.search.config.Settings;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -21,14 +36,6 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.List;
 import java.util.stream.Collectors;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
-import org.junit.jupiter.api.io.TempDir;
-import org.uyuni.search.SearchException.Kind;
-import org.uyuni.search.config.Settings;
 
 /**
  * Runs the indexing jobs and searches against a PostgreSQL database with the Uyuni schema (the tables are
@@ -105,7 +112,7 @@ class DatabaseIntegrationTest {
             "rhnErrata", "rhnPackage", "rhnPackageArch", "rhnPackageEVR", "rhnPackageName", "rhnIndexerWork");
 
     @TempDir
-    Path indexDir;
+    private Path indexDir;
 
     private Connection admin;
     private SearchServer server;
@@ -427,8 +434,8 @@ class DatabaseIntegrationTest {
 
     private long checkpointId(String objectType) throws SQLException {
         try (Statement statement = admin.createStatement();
-             var rs = statement.executeQuery("SELECT last_id FROM rhnIndexerWork WHERE object_type = '"
-                     + objectType + "'")) {
+             var rs = statement.executeQuery("SELECT last_id FROM rhnIndexerWork WHERE object_type = '" +
+                     objectType + "'")) {
             assertTrue(rs.next(), "no checkpoint for " + objectType);
             return rs.getLong(1);
         }
